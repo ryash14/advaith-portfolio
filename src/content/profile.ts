@@ -4,22 +4,22 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://advaith-siddhartha.vercel.app"
 ).replace(/\/$/, "");
 
+const aboutStatement =
+  "I question everything and think deeply about complex systems. I’m passionate about AI, physics, and building impactful solutions. I see challenges as opportunities to learn, grow, and leave a meaningful mark through technology, creativity, and perseverance.";
+
 export const profile = {
   /** Full name as it appears on publications. */
   name: "Krishna Advaith Siddhartha Rangavajjula",
   /** Name used in running text. */
   shortName: "Advaith",
   citationName: "K. A. S. Rangavajjula",
-  field: "Machine learning for Earth observation",
+  field: "AI, physics & applied technology",
   location: "Hyderabad, India",
   email: "krishnaadvaith23@gmail.com",
   description:
-    "Krishna Advaith Siddhartha Rangavajjula builds machine-learning methods for Earth observation: hourly surface CO₂ from a single satellite overpass, kilometre-scale NO₂ reconstruction, and satellite-imagery AI.",
+    "Krishna Advaith Siddhartha Rangavajjula thinks deeply about complex systems and builds impactful technology across artificial intelligence, physics and software.",
   /** Hero statement, one paragraph per entry. */
-  statement: [
-    "I build machine-learning methods that recover what satellites do not measure directly.",
-    "At ISRO’s National Remote Sensing Centre I developed AETHER-CO₂, which reconstructs the full 24-hour cycle of surface CO₂ from a single daily satellite overpass by combining machine learning with boundary-layer physics. Earlier, my first-author paper in Discover Artificial Intelligence reconstructed surface NO₂ at kilometre scale from coarse satellite retrievals. I now work on satellite computer vision and edge inference on neural-processor hardware at Dhruva Space.",
-  ],
+  statement: [aboutStatement],
   now: {
     role: "Software Engineer, AI",
     org: "Dhruva Space",
@@ -31,22 +31,15 @@ export const profile = {
   },
   /** Research interests in plain words. */
   interests: [
-    "Machine learning for Earth observation",
-    "Hybrid machine-learning and physics models",
-    "Downscaling and reconstruction of atmospheric trace gases",
-    "Satellite computer vision and edge inference",
-    "State estimation and multi-sensor tracking",
+    "Artificial intelligence and machine learning",
+    "Physics-informed and data-driven modeling",
+    "Complex systems and computational methods",
+    "Computer vision and intelligent sensing",
+    "Efficient software and edge deployment",
   ],
   english: { test: "IELTS", result: "8.5", detail: "Overall band" },
-  /** Opening sentence; [[double brackets]] mark the highlighted phrase (at most one). */
-  headline:
-    "I build [[machine-learning methods for satellite data]] and test them against physics and independent measurements.",
-  headlineNote:
-    "Hybrid machine-learning and physics models for surface CO₂ at ISRO’s National Remote Sensing Centre; satellite computer vision and edge inference at Dhruva Space.",
-  about: [
-    "I am a computer-science graduate of MVSR Engineering College, Hyderabad (CGPA 9.12), working on machine learning for satellite data. At ISRO’s National Remote Sensing Centre I developed AETHER-CO₂, which combines machine learning with boundary-layer physics to reconstruct the 24-hour cycle of surface CO₂ from one satellite observation a day, and validated it at five stations in different atmospheric regimes. My first-author paper in Discover Artificial Intelligence downscales Sentinel-5P NO₂ to roughly 1 km. I now work at Dhruva Space on segmentation models for satellite imagery, their deployment on neural-processor hardware, and state estimation for matching ships in images to their AIS records.",
-    "Alongside research I was the first student president of my college’s R&D Club, which grew to more than 600 members and ran five hackathons and ideathons, and I led a 20-member team that rebuilt the college’s official website. I have completed internships across government laboratories, industry and education, including ISRO, DRDO, CSIR-IICT and Dhruva Space.",
-  ],
+  headline: aboutStatement,
+  about: [aboutStatement],
   city: { name: "Hyderabad", timeZone: "Asia/Kolkata", location: [17.385, 78.4867] as [number, number] },
 } as const;
 

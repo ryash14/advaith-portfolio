@@ -18,7 +18,7 @@ const offset = (
 export function Contact() {
   return (
     <section id="contact" className="page section" aria-labelledby="contact-title">
-      <SectionHead num="7" id="contact-title" title="Contact" />
+      <SectionHead num="6" id="contact-title" title="Contact" />
 
       <div className={`grid ${styles.body}`}>
         <div className={`g-margin ${styles.margin}`}>
@@ -31,7 +31,7 @@ export function Contact() {
 
         <div className={`g-wide ${styles.main}`}>
           <p className={styles.sentence}>
-            To talk about research, graduate study or anything to do with satellites, write to me at{" "}
+            For thoughtful conversations about technology, research, or collaboration, write to me at{" "}
             <a className={`link ${styles.email}`} href={links.email.href}>
               {profile.email}
             </a>

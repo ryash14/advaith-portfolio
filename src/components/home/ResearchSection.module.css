@@ -7,7 +7,7 @@
   the organisation on the outcome's first line.
 */
 .list > li + li {
-  margin-top: var(--s-9);
+  margin-top: var(--s-6);
 }
 
 .entry:global(.grid) {

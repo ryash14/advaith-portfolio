@@ -6,6 +6,10 @@
   padding-block: var(--s-5) calc(var(--s-5) + 2px);
 }
 
+.row[data-compact] {
+  padding-block: var(--s-4);
+}
+
 /* Deep-link landing: a wash that bleeds a little past the text edges and fades.
    Replaces the global .target-flash background so the text never touches its edge. */
 .row:global(.target-flash):target {
@@ -60,6 +64,14 @@
   color: var(--ink-2);
 }
 
+.contribution {
+  color: var(--ink);
+  font-size: var(--t-label);
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+
 /* Main column */
 .main {
   display: flex;
@@ -90,6 +102,10 @@
 .cite {
   margin-top: var(--s-2);
   color: var(--ink-2);
+}
+
+.row[data-compact] .cite {
+  margin-top: var(--s-1);
 }
 
 .authors {

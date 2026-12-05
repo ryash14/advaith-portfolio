@@ -67,14 +67,11 @@
   max-width: var(--measure);
 }
 
-.quiet {
-  margin-top: 2px;
-  color: var(--ink-3);
-  max-width: var(--measure);
-}
-
-.nowrap {
-  white-space: nowrap;
+.highlight {
+  margin-top: var(--s-2);
+  max-width: 58ch;
+  color: var(--ink);
+  line-height: 1.48;
 }
 
 /* Bullets: the en dash hangs in the gutter so every line starts on the text edge */

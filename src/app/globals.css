@@ -295,25 +295,25 @@ sup {
 }
 
 .section {
-  padding-top: var(--s-9);
+  padding-top: var(--s-8);
 }
 
 @media (max-width: 39.99rem) {
   .section {
-    padding-top: var(--s-8);
+    padding-top: var(--s-7);
   }
 }
 
-/* Section heading: "1  Research" in the margin, hairline across */
+/* Section titles read clearly at a glance; the numeral remains supporting detail. */
 .section-head {
   align-items: baseline;
-  margin-bottom: var(--s-7);
+  margin-bottom: var(--s-6);
 }
 
 .section-head .g-margin {
   display: flex;
   align-items: baseline;
-  gap: var(--s-3);
+  gap: var(--s-4);
 }
 
 .section-num {
@@ -324,12 +324,11 @@ sup {
 }
 
 .section-title {
-  font-size: var(--t-label);
-  line-height: 1.5;
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
-  font-feature-settings: "case";
+  font-size: clamp(1.5rem, 1.35rem + 0.5vw, 1.875rem);
+  line-height: 1.15;
+  font-weight: 500;
+  font-variant-caps: normal;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -351,7 +350,7 @@ sup {
 
 @media (max-width: 39.99rem) {
   .section-head {
-    margin-bottom: var(--s-6);
+    margin-bottom: var(--s-5);
   }
 
   .section-rule {

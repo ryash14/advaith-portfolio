@@ -31,24 +31,29 @@ export function PublicationRow({
   item,
   showResearchLink = true,
   headingLevel = 3,
+  compact = false,
 }: {
   item: PublicationItem;
   showResearchLink?: boolean;
   headingLevel?: 3 | 4;
+  compact?: boolean;
 }) {
   const { data } = item;
   const titleId = `pub-${data.id}-title`;
   const H = headingLevel === 4 ? "h4" : "h3";
+  const displayTitle = compact ? data.shortTitle ?? data.title : data.title;
   const research = showResearchLink ? data.research : undefined;
 
   return (
-    <article id={`pub-${data.id}`} className={`grid target-flash ${styles.row}`} aria-labelledby={titleId}>
+    <article id={`pub-${data.id}`} className={`grid target-flash ${styles.row}`} data-compact={compact || undefined} aria-labelledby={titleId}>
       <div className={`g-margin ${styles.margin}`}>
         {item.kind === "publication" ? (
           <>
             <span className={`meta ${styles.year}`}>{item.data.year}</span>
-            <span className="label">{item.data.kind === "journal" ? "Journal" : "Proceedings"}</span>
-            {item.data.openAccess && <span className="label">Open access</span>}
+            <span className={compact ? styles.contribution : "label"}>
+              {compact ? item.data.role : item.data.kind === "journal" ? "Journal" : "Proceedings"}
+            </span>
+            {!compact && item.data.openAccess && <span className="label">Open access</span>}
           </>
         ) : (
           <span className={`label ${styles.status}`}>{item.data.status ?? "In progress"}</span>
@@ -56,26 +61,28 @@ export function PublicationRow({
       </div>
 
       <div className={`g-main ${styles.main}`}>
-        <H id={titleId} className={`h3 ${styles.title}`}>
+        <H id={titleId} className={`h3 ${styles.title}`} aria-label={compact ? data.title : undefined}>
           {item.kind === "publication" ? (
             <a className={styles.titleLink} href={doiUrl(item.data.doi)}>
-              <Rich>{item.data.title}</Rich>
+              <Rich>{displayTitle}</Rich>
             </a>
           ) : (
-            <Rich>{item.data.title}</Rich>
+            <Rich>{displayTitle}</Rich>
           )}
         </H>
 
         {item.kind === "publication" ? (
           <div className={`small ${styles.cite}`}>
-            <p className={styles.authors}>
-              {item.data.authors.map((a, i) => (
-                <span key={a.name}>
-                  {a.self ? <span className={styles.self}>{a.name}</span> : a.name}
-                  {i < item.data.authors.length - 1 ? ", " : ""}
-                </span>
-              ))}
-            </p>
+            {!compact && (
+              <p className={styles.authors}>
+                {item.data.authors.map((a, i) => (
+                  <span key={a.name}>
+                    {a.self ? <span className={styles.self}>{a.name}</span> : a.name}
+                    {i < item.data.authors.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </p>
+            )}
             <p className={styles.venue}>
               <i>{item.data.venue}</i>
               {item.data.locator && <> {item.data.locator}</>}
@@ -86,15 +93,15 @@ export function PublicationRow({
           <p className={`small ${styles.role}`}>{item.data.role}</p>
         )}
 
-        {data.summary && (
+        {!compact && data.summary && (
           <p className={`small ${styles.summary}`}>
             <Rich>{data.summary}</Rich>
           </p>
         )}
 
-        {(item.kind === "publication" || research) && (
+        {(compact ? research : item.kind === "publication" || research) && (
           <div className={styles.actions}>
-            {item.kind === "publication" && (
+            {!compact && item.kind === "publication" && (
               <>
                 <a className={`action ${styles.doi}`} href={doiUrl(item.data.doi)}>
                   DOI <span className={styles.doiValue}>{item.data.doi}</span>

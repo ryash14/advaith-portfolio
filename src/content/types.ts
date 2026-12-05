@@ -18,6 +18,8 @@ export type Author = {
 export type Publication = {
   id: string;
   title: string;
+  /** Short homepage label; the DOI and CV retain the formal title. */
+  shortTitle?: string;
   authors: Author[];
   /** Journal or proceedings name, as on the DOI record. */
   venue: string;
@@ -41,6 +43,8 @@ export type Publication = {
 export type Manuscript = {
   id: string;
   title: string;
+  /** Short homepage label for scanning long working titles. */
+  shortTitle?: string;
   role: string;
   /** Only set when the status is known; never guessed. */
   status?: "Under review" | "In preparation" | "Accepted";
@@ -67,6 +71,8 @@ export type Research = {
   slug: string;
   /** Which illustration the card uses. */
   visual: "co2" | "no2" | "maritime";
+  /** Concise homepage result; the full outcome remains on the research page. */
+  homeOutcome?: string;
   /** One sentence for the card; [[double brackets]] mark the highlighted phrase. */
   outcome: string;
   tags: Tag[];
@@ -103,6 +109,8 @@ export type Experience = {
   /** Omitted when dates are not confirmed. */
   period?: DateRange;
   group: ExperienceGroup;
+  /** Concise outcome for homepage scanning; full points remain available in the CV. */
+  highlight?: string;
   points: string[];
   supervisor?: string;
   research?: string;

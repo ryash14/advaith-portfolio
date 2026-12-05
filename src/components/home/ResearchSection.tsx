@@ -2,7 +2,6 @@ import Link from "next/link";
 import { research } from "@/content/research";
 import { formatRange } from "@/lib/format";
 import { ResearchFigure } from "../research/ResearchFigure";
-import { researchStatus } from "../research/status";
 import { Rich } from "../Rich";
 import { SectionHead } from "../SectionHead";
 import styles from "./ResearchSection.module.css";
@@ -18,13 +17,11 @@ export function ResearchSection() {
       <SectionHead
         num="1"
         id="research-title"
-        title="Research"
-        intro="Three problems I have worked on, from atmospheric gases to ships at sea."
+        title="Selected work"
       />
 
       <ol className={styles.list}>
         {research.map((r, i) => {
-          const status = researchStatus(r);
           const href = `/research/${r.slug}`;
           return (
             <li key={r.slug} id={`note-${r.slug}`} className={`grid ${styles.entry}`}>
@@ -41,17 +38,11 @@ export function ResearchSection() {
               <ul className={styles.facts}>
                 <li className={styles.org}>{r.org}</li>
                 <li className={styles.date}>{formatRange(r.period)}</li>
-                <li className={styles.role}>{r.role}</li>
-                {status ? (
-                  <li className={styles.status} data-ongoing={status.ongoing || undefined}>
-                    {status.text}
-                  </li>
-                ) : null}
               </ul>
 
               <div className={styles.body}>
                 <p className={styles.outcome}>
-                  <Rich>{r.outcome}</Rich>
+                  <Rich>{r.homeOutcome ?? r.outcome}</Rich>
                 </p>
                 <p>
                   <Link href={href} className={styles.more} aria-describedby={`research-${r.slug}-title`}>
@@ -63,7 +54,7 @@ export function ResearchSection() {
                 </p>
               </div>
 
-              <ResearchFigure research={r} num={i + 1} className={styles.figure} />
+              {i === 0 && <ResearchFigure research={r} num={i + 1} className={styles.figure} />}
             </li>
           );
         })}

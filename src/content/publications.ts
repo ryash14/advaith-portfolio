@@ -9,6 +9,7 @@ export const publications: Publication[] = [
     id: "no2-discover-ai-2026",
     title:
       "Regionally adaptive representation learning for surface-level nitrogen dioxide reconstruction from satellite and auxiliary data",
+    shortTitle: "Kilometre-scale NO₂ reconstruction from satellite and ground data",
     authors: [
       { name: "Krishna Advaith Siddhartha Rangavajjula", self: true },
       { name: "Shivanaga Venkata Sai Hari Subhash Vadrevu" },
@@ -30,6 +31,7 @@ export const publications: Publication[] = [
     id: "swinunet3d-procedia-2026",
     title:
       "Integrating Global Multi-Head Self Attention into SwinUNet3D for Enhanced Long-Range Feature Modeling in 3D Medical Images",
+    shortTitle: "Global attention for long-range features in 3D medical images",
     authors: [
       { name: "B. Sirisha" },
       { name: "Adavi Surya Lalith Shourie" },
@@ -51,6 +53,7 @@ export const publications: Publication[] = [
     id: "zero-shot-ijca-2024",
     title:
       "A Supervised Approach to Zero-Shot Learning for Field Classification of Texts: Leveraging File Data for Improved Text Categorization",
+    shortTitle: "Zero-shot text classification for unseen subject areas",
     authors: [
       { name: "Krishna Advaith Siddhartha Rangavajjula", self: true },
       { name: "Anil Kumar Pulipaka" },
@@ -72,6 +75,7 @@ export const manuscripts: Manuscript[] = [
     id: "regime-aware-co2",
     title:
       "A Regime-Aware Hybrid Machine Learning–Physics Framework for Hourly Surface CO₂ Reconstruction from Single-Overpass Satellite and FTIR Observations Across India",
+    shortTitle: "A regime-aware framework for hourly surface CO₂ reconstruction",
     role: "First author",
     status: "Under review",
     summary:
@@ -82,6 +86,7 @@ export const manuscripts: Manuscript[] = [
     id: "aether-co2",
     title:
       "Satellite-based Surface CO₂ at Hourly Interval: Atmospheric Estimation Through Hybrid Ensemble Reconstruction of Surface CO₂ (AETHER-CO₂)",
+    shortTitle: "AETHER-CO₂: hourly surface estimates from one overpass",
     role: "Corresponding author",
     research: "hourly-surface-co2",
   },
@@ -89,6 +94,7 @@ export const manuscripts: Manuscript[] = [
     id: "indo-pacific-hotspots",
     title:
       "Remarkable Intensification of Atmospheric Hotspots Using Remote Sensing over the Indo-Pacific Region: Status of India’s Air Quality",
+    shortTitle: "Atmospheric hotspot trends across the Indo-Pacific",
     role: "Third author",
     summary:
       "A 20-year satellite study of tropospheric NO₂ hotspots across Indo-Pacific countries, in which I was the second-highest computational contributor.",

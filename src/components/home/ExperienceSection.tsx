@@ -28,10 +28,8 @@ function ledgerRange({ start, end }: DateRange): string {
 }
 
 function Entry({ e }: { e: Experience }) {
-  const quiet = e.unit || e.supervisor;
-
   return (
-    <li id={`exp-${e.id}`} className={`grid ${styles.row}`} data-compact={e.points.length === 0 || undefined}>
+    <li id={`exp-${e.id}`} className={`grid ${styles.row}`} data-compact={e.highlight || e.points.length === 0 || undefined}>
       <p className={`g-margin ${styles.margin}`}>
         {e.period && <span className={`meta ${styles.dates}`}>{ledgerRange(e.period)}</span>}
         {e.place && <span className="label">{e.place}</span>}
@@ -40,19 +38,11 @@ function Entry({ e }: { e: Experience }) {
       <div className={`g-main ${styles.main}`}>
         <h4 className={`h3 ${styles.org}`}>{e.org}</h4>
         <p className={styles.role}>{e.role}</p>
-        {quiet && (
-          <p className={`small ${styles.quiet}`}>
-            {e.unit}
-            {e.supervisor && (
-              <>
-                {e.unit ? ", supervised by " : "Supervised by "}
-                <span className={styles.nowrap}>{e.supervisor}</span>
-              </>
-            )}
+        {e.highlight ? (
+          <p className={`small ${styles.highlight}`}>
+            <Rich>{e.highlight}</Rich>
           </p>
-        )}
-
-        {e.points.length > 0 && (
+        ) : e.points.length > 0 ? (
           <ul className={`small ${styles.points}`}>
             {e.points.map((pt) => (
               <li key={pt}>
@@ -60,7 +50,7 @@ function Entry({ e }: { e: Experience }) {
               </li>
             ))}
           </ul>
-        )}
+        ) : null}
 
         {e.research && (
           <Link className={`action ${styles.note}`} href={`/research/${e.research}`}>

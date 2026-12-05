@@ -1,6 +1,6 @@
 # Design spec (v3): "Technical report, typeset by hand"
 
-The reader is a professor or an admissions committee. They live in PDFs and journals. The site should feel like **the best-typeset paper they have read this year**, with a design engineer's polish on top: numbered sections, a margin column for metadata, figures with real captions, true small caps, correct chemical subscripts, and a few precise, quiet interactions.
+The reader is evaluating research, engineering and leadership at a glance. The site should feel like **a precise technical portfolio**, with strong section hierarchy, concise evidence, figures with real captions, correct chemical subscripts, and a few quiet interactions.
 
 v1 and v2 were rejected as generic and "AI-generated". v2 failed because it used stock template parts: rounded cards, pills, highlight marks, stat tiles, a status pill, bento tiles, a floating pill nav and a globe. **None of those come back.**
 
@@ -44,7 +44,7 @@ v1 and v2 were rejected as generic and "AI-generated". v2 failed because it used
 | accent             | #255F73           | #7DB8C6           | state, focus, highlight in figures |
 | plate / plate-ink  | #182126 / #E8EEF1 | #0B1013 / #E8EEF1 | figure plates                      |
 
-Warm neutrals only. Pure black and white are never used.
+Cool neutrals only. Pure black and white are never used.
 
 ## Grid
 
@@ -62,14 +62,14 @@ Rows are `display: grid` with `align-items: baseline`, so the margin date aligns
 
 Vertical rhythm:
 
-- 96px between sections (64px on mobile)
+- 64px between sections (48px on mobile)
 - 48px after a section head
 - 24–32px between list items
 - 8px between an item's lines
 
 ## Components
 
-- **Section head** (`<SectionHead num id title intro?>`): mono numeral and small-caps title in the margin. With no intro, a hairline fading to the right fills the row; with an intro, a one-sentence lede sits in the main column.
+- **Section head** (`<SectionHead num id title intro?>`): a readable serif title with a quiet mono numeral. With no intro, a hairline fading to the right fills the row; with an intro, a one-sentence lede sits in the main column.
 - **Links:**
   - prose and inline links use `.link`: ink colour, a 1px underline in `--rule-strong` that turns to ink on hover
   - `.ext` adds a trailing ↗ for files and external sites
@@ -88,29 +88,32 @@ Vertical rhythm:
 ## Home page
 
 1. **Opening** (`Hero`):
-   - margin: a small-caps field label
-   - main + aside: the full name (display), one-sentence lede, a note in ink-2, and a link row: CV (PDF) in weight 600, email with Copy, Semantic Scholar, GitHub and LinkedIn as underlined text
-   - below: **front matter** as a hairline-ruled definition list (Currently / Previously / Degree / English / Based in, with coordinates in mono; the live IST clock is said once, in Contact)
-2. **1 Research:** three entries.
-   - margin: index ("1.1"), organisation in small caps, dates in mono, role and status in small caps
-   - main: title (`.h3`, linked), the outcome sentence, and a "Read more →" link
-   - below, spanning main + aside: the numbered `<Figure>` with its live illustration
+
+- a broad statement of curiosity, AI, physics and building useful technology; keep detailed research claims in Selected work
+- full name, CV (PDF), email with Copy, Semantic Scholar, GitHub and LinkedIn
+- below: three compact facts (Current role / Degree and result / English score); location and local time appear once in Contact
+
+2. **1 Selected work:** three concise entries.
+
+- margin: index ("1.1"), organisation and dates
+- main: title, a short outcome, and a research-note link
+- one lead `<Figure>` on the homepage; each research note retains its own full illustration and detail
+
 3. **2 Publications:**
    - controls: text filter tabs (All / Peer-reviewed / In progress / First author) with a sliding accent underline, a count in mono ("3 of 6"), and the state in the URL hash or query
    - groups: "Peer-reviewed" then "Manuscripts", each with a small-caps sub-label and a mono count
-   - each row:
-     - margin: year in mono, venue abbreviation and status in small caps
-     - main: title linked to the DOI, authors with own name in ink weight 600 (others ink-2), the venue in italics, a one-line plain-language summary, and actions (DOI in mono, Copy BibTeX, Research note)
+   - homepage rows use concise display titles, with year and author role in the margin and venue beneath; the DOI and CV retain the formal title and full citation
    - deep link: `#pub-<id>`, with a brief accent wash on arrival
    - presentations follow as a short list
-4. **3 Experience:** a ledger, always visible, in groups (Research, Industry, Leadership and early work) with small-caps sub-labels.
+4. **3 Experience:** a compact ledger, always visible, in groups (Research, Industry, Leadership and early work) with small-caps sub-labels.
    - margin: dates in mono ("2025 — 26"), place in small caps
-   - main: organisation (`.h3`) and role (ink-2), then 2–4 bullets in `.small` with hanging en-dash markers
-   - no accordion, initials badges or tabs
-5. **4 Honours:** grouped by year, newest first, a full-width hairline between years and space between honours. Margin: year in mono. Featured honours: title (`.h3`) and a sentence. The rest: one run-in paragraph each (title in ink weight 560, then the detail), so the list stays short.
-6. **5 Education:** rows (MVSR, junior college, school, IELTS) with the result in lining figures.
-7. **6 Projects and skills:** two groups with the same margin sub-label grammar as Experience; project rows (name, one line, stack in mono, link); skills as a definition list (label in the margin, comma-separated values).
-8. **7 Contact:**
+
+- main: organisation and role, followed by one concise achievement; full bullets remain in the CV
+- no accordion, initials badges or tabs
+
+5. **4 Achievements:** grouped by year, newest first, with concise outcomes and verifiable results.
+6. **5 Projects and skills:** two groups with the same margin sub-label grammar as Experience; project rows (name, one line, stack in mono, link); skills as a definition list (label in the margin, comma-separated values).
+7. **6 Contact:**
    - main: one large serif sentence with the email address as a link, Copy, CV and profiles
    - margin: place and time
    - no globe

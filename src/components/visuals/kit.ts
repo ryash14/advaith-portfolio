@@ -8,9 +8,9 @@ import { clamp, lerp } from "./useCanvas";
 
 export type RGB = readonly [number, number, number];
 
-/** Plate ink (warm off-white) and the "infrared" accent, brightened for dark plates. */
-export const INK: RGB = [236, 234, 228];
-export const ACCENT: RGB = [240, 125, 94];
+/** Plate ink and the blue-teal accent, brightened for dark plates. */
+export const INK: RGB = [232, 238, 241];
+export const ACCENT: RGB = [125, 184, 198];
 
 export const rgba = (c: RGB, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
@@ -26,7 +26,7 @@ export const ink = {
 export const accent = rgba(ACCENT, 1);
 export const accentSoft = rgba(ACCENT, 0.55);
 
-const PLATE_FALLBACK = { light: "#1b1a17", dark: "#0b0b0a" };
+const PLATE_FALLBACK = { light: "#182126", dark: "#0b1013" };
 const plateCache: Record<string, string> = {};
 
 /** The plate colour of the current theme, read once from the CSS tokens. */

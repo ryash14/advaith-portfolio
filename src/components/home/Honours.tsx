@@ -12,7 +12,7 @@ import styles from "./Honours.module.css";
 export function Honours() {
   return (
     <section id="honours" className="page section" aria-labelledby="honours-title">
-      <SectionHead num="4" id="honours-title" title="Honours" />
+      <SectionHead num="4" id="honours-title" title="Achievements" />
 
       <ol className={styles.years}>
         {groupByYear(honours).map(({ year, items }) => (

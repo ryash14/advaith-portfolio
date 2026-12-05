@@ -9,14 +9,14 @@ import styles from "./ProjectsSkills.module.css";
 const interests = joinPhrases(profile.interests);
 
 /**
- * 6 Projects and skills: project rows (period in the margin; name, one line,
+ * 5 Projects and skills: project rows (period in the margin; name, one line,
  * stack in mono), then interests and skills as a definition list with the
  * group in the margin and the values as comma-separated prose.
  */
 export function ProjectsSkills() {
   return (
     <section id="projects" className="page section" aria-labelledby="projects-title">
-      <SectionHead num="6" id="projects-title" title="Projects and skills" />
+      <SectionHead num="5" id="projects-title" title="Projects and skills" />
 
       <h3 className={`grid ${styles.groupHead}`} id="projects-list">
         <span className="g-margin label">Projects</span>

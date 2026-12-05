@@ -1,5 +1,4 @@
 import { Contact } from "@/components/home/Contact";
-import { Education } from "@/components/home/Education";
 import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { Hero } from "@/components/home/Hero";
 import { Honours } from "@/components/home/Honours";
@@ -16,7 +15,6 @@ export default function Home() {
       <PublicationsSection />
       <ExperienceSection />
       <Honours />
-      <Education />
       <ProjectsSkills />
       <Contact />
       <JsonLd data={publicationsJsonLd()} />

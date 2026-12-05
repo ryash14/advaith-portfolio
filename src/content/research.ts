@@ -4,6 +4,7 @@ export const research: Research[] = [
   {
     slug: "hourly-surface-co2",
     visual: "co2",
+    homeOutcome: "AETHER-CO₂ reconstructs the full daily surface CO₂ cycle from one satellite observation.",
     outcome:
       "Reconstructed the [[24-hour cycle of surface CO₂]] from a single daily satellite overpass by combining machine learning with boundary-layer physics, weighted by each site’s atmospheric regime.",
     tags: [{ label: "First author", tone: "accent" }, { label: "Under review", tone: "warn" }, { label: "ISRS ICON 2026" }],
@@ -63,6 +64,7 @@ export const research: Research[] = [
   {
     slug: "no2-reconstruction",
     visual: "no2",
+    homeOutcome: "A first-author model maps surface NO₂ at roughly 1 km from coarser imagery.",
     outcome:
       "Downscaled Sentinel-5P NO₂ from 3.5 × 5.5 km to [[roughly 1 km]], with separate urban and rural models and a method chosen by distance to the nearest ground station. Published as a first-author paper in Discover Artificial Intelligence.",
     tags: [{ label: "First author", tone: "accent" }, { label: "Published 2026", tone: "ok" }, { label: "SIH 2024 national top 5" }],
@@ -115,6 +117,7 @@ export const research: Research[] = [
   {
     slug: "satellite-ai",
     visual: "maritime",
+    homeOutcome: "Builds efficient vision models and vessel-tracking methods for edge deployment.",
     outcome:
       "Made satellite-imagery segmentation models run within a sub-second budget on neural-processor hardware, and designed a Kalman-based method that [[matches ships in images to their AIS tracks]] to help find dark vessels.",
     tags: [{ label: "Industry R&D" }, { label: "SAR and optical" }, { label: "Edge AI" }],

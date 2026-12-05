@@ -7,16 +7,14 @@ export const honours: Honour[] = [
     featured: true,
     title: "ISRS ICON Awards 2026, selected nominee",
     date: "2026",
-    detail:
-      "Selected by the Indian Society of Remote Sensing for contributions to satellite-based atmospheric intelligence, and competed against professional scientists for the national Gold, Silver and Bronze distinctions in New Delhi.",
+    detail: "Selected as a nominee for the Indian Society of Remote Sensing’s national awards.",
   },
   {
     id: "acrs-2026",
     featured: true,
     title: "Asian Conference on Remote Sensing (ACRS 2026), presenter",
     date: "2026-10",
-    detail:
-      "Presented satellite-based atmospheric intelligence research in New Delhi to an international audience, including senior leadership from ISRO and the Japanese space agency.",
+    detail: "Presented research in New Delhi to an international remote-sensing audience.",
   },
   {
     id: "sih-2024",
@@ -24,16 +22,14 @@ export const honours: Honour[] = [
     stat: { value: "Top 5", label: "of 80,000+ teams" },
     title: "Smart India Hackathon 2024, national top five",
     date: "2024-12",
-    detail:
-      "Led the only finalist team from MVSR Engineering College to the national top five of more than 80,000 teams, on an ISRO problem statement on satellite-based air-quality mapping, and interacted with the Prime Minister of India.",
+    detail: "Led MVSR’s only finalist team to the national top five among 80,000+ teams.",
   },
   {
     id: "cosmocon-2025",
     stat: { value: "1st", label: "national expo" },
     title: "COSMOCON 2025, first prize",
     date: "2025",
-    detail:
-      "First prize at a national space-technology expo organised by ASTRA and evaluated by ISRO scientists; an ISRO Associate Director on the jury invited the team to continue the work at ISRO, which led to the NRSC project.",
+    detail: "Won first place; an ISRO jury member invited the team to continue the work at NRSC.",
   },
   {
     id: "csi-expo-2025",
@@ -47,33 +43,32 @@ export const honours: Honour[] = [
     stat: { value: "2nd", label: "of 100+ teams" },
     title: "Encode 2025, second place",
     date: "2025",
-    detail: "Second among more than 100 teams.",
+    detail: "Placed second among 100+ teams.",
   },
   {
     id: "drdo-hackathon",
     stat: { value: "2nd", label: "of 50 teams" },
     title: "College hackathon with DRDO, second place",
     date: "2024",
-    detail:
-      "Second of 50 teams; led to a DRDO research internship on an explainable-AI framework for C/C++ source code.",
+    detail: "Placed second among 50 teams and was selected to lead a DRDO research internship.",
   },
   {
     id: "sih-jury",
     title: "Smart India Hackathon jury member, MVSR Engineering College",
-    detail: "Invited back by the college to evaluate student teams in its internal selection round.",
+    detail: "Invited back to evaluate teams in the college’s internal selection round.",
   },
   {
     id: "nsdc",
     stat: { value: "1st", label: "of 600+ students" },
     title: "Nextwave–NSDC placement examination, first in college",
     date: "2025",
-    detail: "Ranked first among more than 600 students.",
+    detail: "Ranked first among 600+ students.",
   },
   {
     id: "algorithms",
     stat: { value: "400+", label: "problems solved" },
     title: "Competitive programming",
-    detail: "Solved more than 400 algorithmic problems on LeetCode and other platforms.",
+    detail: "Solved 400+ algorithmic problems on LeetCode and other platforms.",
   },
 ];
 

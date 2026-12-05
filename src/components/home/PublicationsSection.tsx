@@ -162,7 +162,7 @@ export function PublicationsSection() {
             <ol className={styles.list}>
               {g.items.map((item) => (
                 <li key={item.data.id} hidden={!test(item)}>
-                  <PublicationRow item={item} headingLevel={4} />
+                  <PublicationRow item={item} headingLevel={4} compact />
                 </li>
               ))}
             </ol>
