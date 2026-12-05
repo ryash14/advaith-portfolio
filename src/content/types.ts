@@ -78,7 +78,13 @@ export type Research = {
   period: DateRange;
   role: string;
   supervisor?: string;
+  /** Academic mentor, where the work was mentored rather than supervised. */
+  mentor?: string;
   summary: string;
+  /** "What I did": 3–5 first-person bullets. */
+  contributions: string[];
+  /** One-sentence caption for the card's animated illustration (schematic, not data). */
+  figure: string;
   keywords: string[];
   sections: ResearchSection[];
   /** Publication and manuscript ids. */

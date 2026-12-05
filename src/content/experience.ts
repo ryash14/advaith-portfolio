@@ -11,17 +11,18 @@ export const experience: Experience[] = [
   {
     id: "isro-nrsc",
     org: "Indian Space Research Organisation",
-    unit: "National Remote Sensing Centre (NRSC), Atmospheric Science Division",
-    role: "Project Student, Atmospheric Intelligence and Remote Sensing",
+    unit: "National Remote Sensing Centre (NRSC)",
+    role: "Project Student, Atmospheric Science Division",
     place: "Hyderabad",
     period: { start: "2025-10", end: "2026-05" },
     group: "research",
     supervisor: "Dr. Mahesh Pathakoti",
     research: "hourly-surface-co2",
     points: [
-      "Developed AETHER-CO₂, a satellite-driven framework that uses NASA OCO-2/OCO-3 and GOSAT observations to reconstruct spatiotemporal CO₂ distributions, with downscaling, gap-filling and temporal reconstruction pipelines.",
-      "Combined machine learning with boundary-layer physics and regime-aware blending to recover the 24-hour surface CO₂ cycle from a single daily overpass.",
-      "Selected for the ISRS I-CON Awards 2026 and presented at ACRS 2026; recognised by NRSC leadership for potential national-scale deployment.",
+      "Joined after first place at COSMOCON 2025, when an ISRO Associate Director on the jury introduced the team to NRSC.",
+      "Developed AETHER-CO₂, a hybrid machine-learning and boundary-layer-physics framework that reconstructs hourly surface CO₂ from OCO-2, OCO-3 and GOSAT overpasses, with regime-aware blending learned from elevation and season.",
+      "Validated it at five independent stations across distinct atmospheric regimes, and downscaled NOAA CarbonTracker CO₂ over India from more than 600,000 satellite observations using spatial block cross-validation.",
+      "First author of the manuscript on the framework (under review). Selected for the ISRS ICON Awards 2026 and presented at ACRS 2026, New Delhi.",
     ],
   },
   {
@@ -32,8 +33,8 @@ export const experience: Experience[] = [
     period: { start: "2024-05", end: "2024-10" },
     group: "research",
     points: [
-      "Built AI-driven research software for CSIR scientists, using zero-shot learning for automated storage, retrieval and analysis of publications and large datasets.",
-      "Led first-author research on supervised zero-shot text classification with pretrained language models (BERT, ALBERT, RoBERTa, T5, GPT-3), published in the International Journal of Computer Applications.",
+      "Built AI research software for CSIR scientists that uses zero-shot learning to store, retrieve and analyse publications and large datasets.",
+      "Published the work as first author in the International Journal of Computer Applications (2024), comparing pretrained language models including BERT, ALBERT, RoBERTa and T5.",
     ],
   },
   {
@@ -44,8 +45,8 @@ export const experience: Experience[] = [
     period: { start: "2023", end: "2024" },
     group: "research",
     points: [
-      "Selected through a hackathon to lead an explainable-AI framework for C/C++ source-code analysis, combining CodeBERT embeddings, graph-based code representations and machine-learning classifiers for bug prediction and vulnerability-pattern identification.",
-      "Designed the end-to-end pipeline and an interactive interface that turns model predictions into interpretable, code-level explanations.",
+      "Selected through a college hackathon (second of 50 teams) to lead an explainable-AI framework for C/C++ source code.",
+      "Combined CodeBERT embeddings, graph-based code representations and machine-learning classifiers for bug prediction and identification of vulnerability-related patterns, with an interactive interface that explains predictions at code level.",
     ],
   },
   // Industry
@@ -58,10 +59,10 @@ export const experience: Experience[] = [
     group: "industry",
     research: "satellite-ai",
     points: [
-      "Joined as an AI Engineering Intern and was converted to a full-time role in June 2026.",
-      "Developed satellite-imagery models for mining-site segmentation, cloud detection and vessel identification across SAR and optical imagery.",
-      "Built an edge-inference pipeline for a neural processor, benchmarking more than ten ONNX variants across FP32, FP16 and INT8 with operator-level NPU profiling and sliding-window inference.",
-      "Designed Kalman-filter-based AIS–satellite vessel correlation and tracking to support detection of non-broadcasting (dark) vessels.",
+      "Joined as an AI Engineering Intern and was offered a full-time role within five weeks (June 2026).",
+      "Built benchmarking pipelines for segmentation of mining sites and clouds in SAR and optical imagery, so that the team’s model choices rest on measured accuracy, F1 and runtime.",
+      "Distilled, quantised and profiled models for a neural-processor platform (ONNX FP32, FP16 and INT8), and redesigned large-scene inference as a memory-efficient sliding window.",
+      "Designed a Kalman-based state-estimation method that associates satellite vessel detections with AIS tracks, to help identify non-broadcasting (“dark”) vessels.",
     ],
   },
   {
@@ -72,7 +73,8 @@ export const experience: Experience[] = [
     period: { start: "2025-04", end: "2025-09" },
     group: "industry",
     points: [
-      "Built and deployed a multilingual (English, Hindi, Telugu) document-intelligence platform using OCR, transformer-based NLP (named-entity recognition, clause classification, semantic search) and learning from user feedback, improving retrieval precision by 60%.",
+      "Built and deployed a document-intelligence platform for English, Hindi and Telugu using OCR, transformer-based NLP (named-entity recognition, clause classification, semantic search) and learning from user feedback.",
+      "Delivered it as Docker microservices with a secure web dashboard.",
     ],
   },
   {
@@ -83,7 +85,8 @@ export const experience: Experience[] = [
     period: { start: "2025-05", end: "2025-07" },
     group: "industry",
     points: [
-      "Developed AI features for Insyte360, a corporate survey-analytics platform, and built Conwisely, a role-play chatbot for HR training with personality analysis and instant feedback.",
+      "Developed AI analytics for Insyte360, a corporate survey platform built on Supabase.",
+      "Built Conwisely, a role-play chatbot for HR training with personality analysis and instant feedback.",
     ],
   },
   // Leadership and early work
@@ -94,7 +97,8 @@ export const experience: Experience[] = [
     place: "Hyderabad",
     group: "leadership",
     points: [
-      "Grew the club to more than 600 members, ran five hackathons and ideathons, and led the development of Serenity, a ROS-based autonomous rover for lunar-habitat exploration.",
+      "Joined as one of the club’s first members; as its first Student President, grew it to more than 600 members and ran five hackathons and ideathons.",
+      "Team lead and main builder of Serenity, an autonomous ROS rover for exploring and mapping unknown terrain, extended with a lunar-terrain simulation built from NASA elevation data.",
     ],
   },
   {
@@ -105,7 +109,7 @@ export const experience: Experience[] = [
     period: { start: "2023" },
     group: "leadership",
     points: [
-      "Selected from more than 350 candidates, then led a 20-member team that redesigned the college’s official website, which the college adopted.",
+      "Selected from more than 350 candidates, then led a 20-member team of juniors, peers and senior students that redesigned the college’s official website, which the college adopted.",
     ],
   },
   {

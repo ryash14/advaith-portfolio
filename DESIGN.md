@@ -1,87 +1,168 @@
-# Design spec (v2)
+# Design spec (v3): "Technical report, typeset by hand"
 
-Goal: a premium, interactive, minimal personal site that makes an admissions committee think "this person already does research" within 10 seconds, and rewards anyone who scrolls.
+The reader is a professor or an admissions committee. They live in PDFs and journals. The site should feel like **the best-typeset paper they have read this year**, with a design engineer's polish on top: numbered sections, a margin column for metadata, figures with real captions, true small caps, correct chemical subscripts, and a few precise, quiet interactions.
 
-Reference: saatvik.space. **We borrow a few widgets and ideas, not its template.**
+v1 and v2 were rejected as generic and "AI-generated". v2 failed because it used stock template parts: rounded cards, pills, highlight marks, stat tiles, a status pill, bento tiles, a floating pill nav and a globe. **None of those come back.**
 
-Borrowed:
-- floating rounded navbar with icon buttons and a theme switch
-- highlighted phrase in key sentences
-- tag pills on work
-- bento tiles
-- live local clock
+## Principles
 
-Our own:
-- **Layout:** research-first, with an academic CV structure underneath. The opening section has the full name, positioning line, bio, calls to action, and a column of "now" widgets.
-- **Featured research:** each project is presented like a paper, with a live interactive illustration.
-- **Publications:** formatted the way academics expect, with filters and BibTeX.
-- **Experience:** a timeline with expandable details.
-- **Typography:** one modern sans throughout.
-
-## Identity
-
-- **Subject:** Earth observation. The visual language comes from satellite data: colour-mapped fields, scan swaths, coarse pixels resolving into fine ones, orbits, ocean SAR.
-- **Page chrome:** neutral and quiet. Each research card carries its own colour world, so the visuals do the talking.
-- **No India map outlines anywhere.** Border depictions are legally sensitive in India; illustrations are abstract fields.
-
-## Tokens
-
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| bg | #FAFAF8 | #0D0E10 | page |
-| surface | #FFFFFF | #15171A | cards, nav |
-| surface-2 | #F3F3F0 | #1C1F23 | pills, inputs, hover |
-| line | #E8E7E3 | #25282D | 1px borders |
-| text | #17181A | #EDEDEB | primary |
-| text-2 | #64656A | #A2A4AA | secondary |
-| text-3 | #8E8F93 | #797B81 | tertiary (≥ 18px only, or decorative) |
-| accent | #2450D3 | #82A0FF | links, highlights, focus |
-| accent-wash | #EAEFFD | #1A2547 | highlight phrase background |
-| ok | #1D7A4B | #63D39C | "Published" pill |
-| warn | #8F5500 | #F0B35A | "Under review" pill |
-
-Radius: 10–14px on small elements, 22px on cards, 999px on pills. Shadows: none at rest, with one soft shadow on the floating nav.
+1. **Structure is space first, hairlines second.** No cards, no shadows, no gradients, no glass. Rows are separated by 1px `--rule` lines or by space.
+2. **Metadata is typeset, not decorated.** Dates, venues and statuses go in the margin column as small caps or mono. There are no pills or badges anywhere.
+3. **Few sizes; hierarchy comes from weight, colour, small caps and space.**
+4. **One accent, used rarely.** "Infrared" vermilion (false-colour imagery shows what the eye cannot). It marks state (active nav, focus, a copied check, a figure's highlight), never links or fills. At most about three uses per viewport.
+5. **Motion is fast, ease-out and mostly absent.** Nothing staggers, there are no scroll reveals, and nothing loops in the page chrome. Figures animate only on screen and can be paused.
+6. **Every fact is said once.** No repeated CGPA, social icon rows or clocks.
 
 ## Type
 
-- Instrument Sans, variable, for everything; tabular numbers for dates.
-- Scale: 13 / 15 / 17 (body) / 20 / 28 / 40 / 56px.
-- Hero sentence: 40–56px, weight 500, tracking −0.02em, line height 1.12.
-- Sentence case everywhere; no all-caps labels.
+- **Source Serif 4 Variable**, self-hosted (`src/app/fonts.ts`, subset in `src/app/fonts/`), for everything textual. It has true small caps, old-style figures and the ₂ glyph; the Google build lacks all three.
+- **IBM Plex Mono** for data only: dates in the margin, coordinates, DOIs, times and counts.
 
-## Layout
+| Role | Class / token | Size / line height | Notes |
+|---|---|---|---|
+| Display (name, page titles) | `.display` | 34–48px / 1.06, −0.022em | weight 400, balanced |
+| Lede (key sentences, section intros) | `.lede`, `.section-intro` | 21–24px / 1.38 | |
+| Item title | `.h3` | 19px / 1.38, weight 560 | paper titles, roles, research titles on home |
+| Body | body | 17–18px / 1.58 | `onum pnum`; measure `--measure` (34em) |
+| Small | `.small` | 15px / 1.47 | authors, descriptions, bullets |
+| Label | `.label` | 13px all-small-caps, +0.07em, weight 500, `--ink-3` | section labels, venues, statuses, margin labels |
+| Meta | `.meta` | 12.5px Plex Mono, tabular | dates, DOIs, coordinates |
+| Caption | `.caption` | 14px italic, `--ink-3` | figure captions: "Fig. 2. …" |
 
-- Content width 1040px; reading text max 640px. Gutters 20px on mobile, 32px on tablet, 40px on desktop.
-- Sections separated by whitespace (120px desktop, 80px mobile); no rules between sections.
-- Section title: 15px, weight 500, in text-2, followed by a one-line headline. This replaces large CV-style headings.
+`[[phrase]]` in content renders as a quiet italic `<em>` via `<Rich>`. Unicode ₂/² render as `<sub>/<sup>`.
 
-## Page structure (home)
+## Colour (`src/app/globals.css`)
 
-1. **Nav:** a floating rounded bar, sticky, with no logo or wordmark. Left: Research, Publications, Experience and About, with a sliding pill under the active section. Right: icon buttons for CV, LinkedIn and GitHub, then the theme switch. On mobile, only the menu button, the CV icon and the theme switch remain; the links open in a sheet.
-2. **Opening section** (two columns from 60rem, stacked below):
-   - left: status pill "Applying to master's programmes", the full name as the h1, the sentence "I build [machine learning for Earth observation], recovering what satellites cannot measure directly." with the phrase highlighted, a one-line note, calls to action (Download CV, Email me) and profile icons
-   - right: a "Now" card (current role, a live Hyderabad clock, the previous role) above a 2×2 facts grid: 3 peer-reviewed papers, CGPA 9.12, IELTS 8.5, top 5 at SIH
-   - below: a "Research with" row of ISRO, Dhruva Space, DRDO and CSIR-IICT
-3. **Selected research:** three large cards. Each has an interactive illustration (on top on mobile, beside the text from 52rem, alternating sides), then the organisation, pills for role and status, and a one-sentence outcome with a highlighted phrase. Each links to its research page.
-   - **CO₂:** a sky that cycles from night to day; one satellite pass samples the field, and 24 hourly cells light up outward from it.
-   - **NO₂:** a coarse pixel grid; a lens that follows the cursor (or drifts on its own) shows the same field at fine resolution.
-   - **Satellite AI:** dark ocean with vessels, a satellite swath, detection boxes, AIS tracks with Kalman uncertainty ellipses, and dark vessels flagged.
-4. **Publications:** filter chips with counts (All, Peer-reviewed, In progress, First author). Each row shows year, title, authors, venue, status pill, and actions: DOI, copy BibTeX, research page.
-5. **Experience:** a list inside one card. Each row shows organisation, role and dates, and expands to its details on click (accordion). An "All / Research / Industry / Leadership" segmented control filters the list. The ISRO row starts open.
-6. **Recognition:** a bento grid. Large tiles for I-CON 2026, ACRS 2026 and SIH 2024 (top 5 of 80,000+ teams); small tiles for the rest.
-7. **About:** a short narrative paragraph, an education grid (MVSR, Sri Chaitanya, Gautami, IELTS), skills as pill groups, and projects as small bento cards.
-8. **Contact and footer:** a dotted globe (cobe) centred on Hyderabad that can be dragged, a live Hyderabad clock, an email copy button, and links. A small footer line.
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| paper | #F7F5F0 | #111110 | page |
+| paper-2 | #EFECE5 | #191917 | hover tints only |
+| ink | #1A1916 | #ECEAE4 | text |
+| ink-2 | #4F4B44 | #B3AEA4 | secondary text |
+| ink-3 | #6E695F | #8F8A80 | metadata (passes AA) |
+| rule / rule-strong | #E3DFD6 / #CBC6BB | #262522 / #3A3834 | hairlines; underline at rest |
+| accent | #B4381F | #F07D5E | state, focus, highlight in figures |
+| plate / plate-ink | #1B1A17 / #ECEBE6 | #0B0B0A / #ECEAE4 | figure plates |
+
+Warm neutrals only. Pure black and white are never used.
+
+## Grid
+
+`.page` sets the 1120px max width and the side padding. `.grid` has three named columns:
+
+```
+[margin 216px] gap 48 [main 624px] gap 48 [aside: rest]
+```
+
+- **Children:** `.g-margin` (dates, labels), `.g-main` (text), `.g-wide` (main + aside: figures, wide lists), `.g-full`.
+- **640–1023px:** the margin column is 152px and the gap 32px.
+- **Below 640px:** one column. Margin content sits above the main content as a small-caps or mono line.
+
+Rows are `display: grid` with `align-items: baseline`, so the margin date aligns with the first line of the title.
+
+Vertical rhythm:
+- 96px between sections (64px on mobile)
+- 48px after a section head
+- 24–32px between list items
+- 8px between an item's lines
+
+## Components
+
+- **Section head** (`<SectionHead num id title intro?>`): mono numeral and small-caps title in the margin. With no intro, a hairline fading to the right fills the row; with an intro, a one-sentence lede sits in the main column.
+- **Links:**
+  - prose and inline links use `.link`: ink colour, a 1px underline in `--rule-strong` that turns to ink on hover
+  - `.ext` adds a trailing ↗ for files and external sites
+- **Text actions** (`.action`): small-caps controls such as Copy BibTeX, Copy email, Pause and filters. `<CopyButton>` crossfades the label with a 2px blur and draws an accent check, announces the change through `role="status"`, and shows no toast.
+- **Figure** (`<Figure num caption ratio animated>`): a dark plate (2px radius, inset hairline) with the caption set as "**Fig. n.** text", and a Pause/Play control that pauses the canvas through `PlaybackContext`.
+  - Plates are 16:7 on wide screens and 4:3 on phones.
+  - Overlays inside plates use 11px Plex Mono in plate-ink at about 70% opacity, with no chips or blurred pills.
+- **Nav:** a full-width sticky bar on paper at 88% with blur.
+  - A hairline appears once the page has scrolled.
+  - The running name ("Advaith Rangavajjula", small caps) fades in only after the large name has scrolled away on the home page.
+  - Links: Research, Publications, Experience, Contact and CV ↗. The active section shows a 4px accent square before its label.
+  - Theme switch: a half-filled disc that rotates.
+  - Mobile: a "Menu" text button opens a sheet of large, numbered serif links.
+- **Footer:** a hairline, © in the margin, the name, the "last updated" date (build date), a colophon line and plain links.
+
+## Home page
+
+1. **Opening** (`Hero`):
+   - margin: a small-caps field label
+   - main + aside: the full name (display), one-sentence lede, a note in ink-2, and a link row: CV (PDF) in weight 600, email with Copy, Semantic Scholar, GitHub and LinkedIn as underlined text
+   - below: **front matter** as a hairline-ruled definition list (Currently / Previously / Degree / English / Based in, with coordinates and a live IST clock in mono)
+2. **1 Research:** three entries.
+   - margin: index ("1.1"), organisation in small caps, dates in mono, role and status in small caps
+   - main: title (`.h3`, linked), the outcome sentence, and a "Read more →" link
+   - below, spanning main + aside: the numbered `<Figure>` with its live illustration
+3. **2 Publications:**
+   - controls: text filter tabs (All / Peer-reviewed / In progress / First author) with a sliding accent underline, a count in mono ("3 of 6"), and the state in the URL hash or query
+   - groups: "Peer-reviewed" then "Manuscripts", each with a small-caps sub-label and a mono count
+   - each row:
+     - margin: year in mono, venue abbreviation and status in small caps
+     - main: title linked to the DOI, authors with own name in ink weight 600 (others ink-2), the venue in italics, a one-line plain-language summary, and actions (DOI in mono, Copy BibTeX, Research note)
+   - deep link: `#pub-<id>`, with a brief accent wash on arrival
+   - presentations follow as a short list
+4. **3 Experience:** a ledger, always visible, in groups (Research, Industry, Leadership and early work) with small-caps sub-labels.
+   - margin: dates in mono ("2025 — 26"), place in small caps
+   - main: organisation (`.h3`) and role (ink-2), then 2–4 bullets in `.small` with hanging en-dash markers
+   - no accordion, initials badges or tabs
+5. **4 Honours:** a hairline list, newest first. Margin: year in mono. Main: title, an inline stat in prose ("first of 139 teams"), and a one-line detail.
+6. **5 Education:** rows (MVSR, junior college, school, IELTS) with the result in lining figures.
+7. **6 Projects and skills:** project rows (name, one line, stack in mono, link); skills as a definition list (label in the margin, comma-separated values).
+8. **7 Contact:**
+   - main: one large serif sentence with the email address as a link, Copy, CV and profiles
+   - margin: place and time
+   - no globe
+
+## Research page (`/research/[slug]`)
+
+An article in the Tufte/Distill manner:
+- **Header:** back link, title (display), summary (lede), and a margin fact list (organisation, period, role, supervisor or mentor)
+- **Figure:** the same numbered figure, at wide width
+- **Body:**
+  - margin: a sticky "On this page" index with the active section marked and a thin progress rail
+  - main: prose sections
+- **After the body:**
+  - "What I did": the contributions list
+  - Outputs: publication rows reusing the home row component
+  - Recognition
+  - Methods: comma-separated, not pills
+  - Next research note
+
+## Figures (`src/components/visuals/`)
+
+Three canvas schematics, labelled "Schematic, not data". They share one visual system on dark plates:
+- **CO₂:** a day–night cycle; a satellite pass samples the field; 24 hourly estimates fill outward from the overpass hour
+- **NO₂:** coarse pixels; a lens that follows the pointer or drifts shows the field at about 1 km
+- **Maritime:** a SAR-like sea; a swath sweeps; detections, AIS tracks with uncertainty ellipses, and vessels without AIS flagged in accent
+
+Rules:
+- palettes are restrained (warm greys, one sequential ramp per figure, accent for the key event)
+- overlays are 11px mono text with no chips
+- clear the canvas every frame
+- never clip on phones
+- respect reduced motion and the Pause control
+- no India outlines
 
 ## Motion
 
-- Opening section: one staggered fade on load (sentence, note, row).
-- Research visuals animate only while on screen, and show a static frame under `prefers-reduced-motion`.
-- Hover: cards lift 2px and their borders darken; illustrations respond to the cursor.
-- Accordion and filter changes animate height and opacity in 200–250ms.
-- Nothing loops in the page chrome.
+| Kind | Duration | Easing |
+|---|---|---|
+| Hover colour or underline | 150ms | `--ease-out` (0.23, 1, 0.32, 1) |
+| Copy crossfade | 150ms, 2px blur | ease-out |
+| Filter underline slide | 250ms | ease-out |
+| Theme switch | 220ms crossfade (View Transition) | |
+| Opening section | one 700ms fade | ease-out |
 
-## Rules carried over
+Never use ease-in, never animate from `scale(0)`, keep everything interruptible, and set everything to about 0ms under reduced motion.
 
-- All facts come from `src/content/`; CONTENT-NOTES.md tracks open questions.
-- Published work is never shown as unpublished, and vice versa.
-- WCAG AA contrast in both themes, visible focus, everything keyboard-operable, no horizontal scroll from 360px wide upwards.
+## Quality floor
+
+- no axe violations in either theme (`npm run check`)
+- no horizontal overflow from 360px up
+- WCAG AA contrast; visible focus everywhere; keyboard-operable
+- correct typography:
+  - CO₂ with a real subscript
+  - en dashes for ranges, × for dimensions
+  - curly quotes, and no-break spaces before units
+- a print stylesheet on `/cv`; a clean one-page-feel print for home is a nice-to-have

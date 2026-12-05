@@ -1,8 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MoonIcon, SunIcon } from "./Icons";
-import styles from "./Nav.module.css";
+import styles from "./ThemeToggle.module.css";
 
 type Theme = "light" | "dark";
 
@@ -13,15 +12,25 @@ function subscribe(cb: () => void) {
 }
 const getTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
+/** A half-filled disc: the lit side turns as the theme changes. */
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getTheme, () => "light" as Theme);
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   function toggle() {
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (!reduce && doc.startViewTransition) {
+      document.documentElement.dataset.themeSwitch = "";
+      const vt = doc.startViewTransition(apply) as { finished?: Promise<void> };
+      vt.finished?.finally(() => delete document.documentElement.dataset.themeSwitch);
+    } else apply();
   }
 
   return (
@@ -32,9 +41,12 @@ export function ThemeToggle() {
       role="switch"
       aria-checked={theme === "dark"}
       aria-label="Dark theme"
-      data-on={theme === "dark"}
+      title={theme === "dark" ? "Switch to light" : "Switch to dark"}
     >
-      <span className={styles.toggleKnob}>{theme === "dark" ? <MoonIcon width={13} height={13} /> : <SunIcon width={13} height={13} />}</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden data-theme-icon={theme}>
+        <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.25" />
+        <path className={styles.half} d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
+      </svg>
     </button>
   );
 }

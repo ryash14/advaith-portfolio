@@ -90,7 +90,8 @@ export const manuscripts: Manuscript[] = [
     title:
       "Remarkable Intensification of Atmospheric Hotspots Using Remote Sensing over the Indo-Pacific Region: Status of India’s Air Quality",
     role: "Third author",
-    summary: "A 20-year satellite study of tropospheric NO₂ hotspots across Indo-Pacific countries.",
+    summary:
+      "A 20-year satellite study of tropospheric NO₂ hotspots across Indo-Pacific countries, in which I was the second-highest computational contributor.",
   },
 ];
 

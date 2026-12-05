@@ -1,0 +1,23 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: calc(-1 * var(--s-2));
+  color: var(--ink-2);
+  border-radius: 50%;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.toggle:hover {
+  color: var(--ink);
+}
+
+.half {
+  transform-origin: 8px 8px;
+  transition: transform 500ms var(--ease-out-expo);
+}
+
+[data-theme-icon="dark"] .half {
+  transform: rotate(180deg);
+}

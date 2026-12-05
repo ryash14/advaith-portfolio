@@ -15,7 +15,7 @@ function chem(text: string, keyBase: string): ReactNode[] {
 
 /**
  * Rich text for content strings:
- * - [[phrase]] becomes a highlighted <mark>
+ * - [[phrase]] becomes a quiet italic emphasis (<em>)
  * - Unicode subscripts/superscripts become <sub>/<sup>
  */
 export function Rich({ children }: { children: string }) {
@@ -24,9 +24,7 @@ export function Rich({ children }: { children: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <mark key={i} className="hl">
-            {chem(part, `m${i}`)}
-          </mark>
+          <em key={i}>{chem(part, `m${i}`)}</em>
         ) : (
           <Fragment key={i}>{chem(part, `t${i}`)}</Fragment>
         ),

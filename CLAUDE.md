@@ -25,12 +25,18 @@ Personal academic website for master's admissions (ML for Earth observation). Ne
 
 ## Design rules
 
-- **DESIGN.md is the source of truth:** tokens, type, layout, page structure and motion. Read it before any UI change and keep it updated.
+- **DESIGN.md is the source of truth:** tokens, type, grid, page structure and motion. Read it before any UI change and keep it updated.
 - **Skills in `.claude/skills/`:** `frontend-design` (direction) and `web-design-guidelines` (review checklist). Run the guidelines review after UI changes.
-- **Look:** premium and minimal. Instrument Sans throughout, neutral chrome with one cobalt accent, cards with 22px radius and 1px borders, and a light/dark theme switch stored in localStorage.
-- **Research illustrations** (`src/components/visuals/`) are canvas sketches, not data, and are labelled as such. They animate only while on screen and show a still frame under `prefers-reduced-motion`. Never draw India map outlines.
-- **Widgets borrowed from the reference:** floating nav, highlighted phrases (`[[...]]` in content strings), pills, bento tiles, live clock. Do not copy the reference's layout.
+- **Look:** "technical report, typeset by hand".
+  - Source Serif 4 (self-hosted, true small caps) with IBM Plex Mono for data only.
+  - Warm paper and ink, with one rare "infrared" accent.
+  - A margin column for metadata; hairline rules.
+- **Banned (v2 was rejected as templated):** cards, pills or badges, highlight marks, stat tiles, status pills, bento grids, floating pill navs, globes, icon rows, staggered scroll reveals.
+- **Research illustrations** (`src/components/visuals/`):
+  - canvas schematics on dark plates inside `<Figure>`, captioned "Schematic, not data"
+  - animate only on screen, pausable, still frame under `prefers-reduced-motion`
+  - never draw India map outlines
 - **Quality floor:**
   - no axe violations in either theme (`npm run check`)
   - no horizontal overflow from 360px wide upwards
-  - WCAG AA contrast (`--text-3` only for non-text or large text)
+  - WCAG AA contrast

@@ -1,0 +1,62 @@
+.copy {
+  cursor: copy;
+}
+
+.icon {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet {
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.check {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0s;
+}
+
+.copy[data-copied] .sheet {
+  opacity: 0;
+}
+
+.copy[data-copied] .check {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms var(--ease-out) 40ms;
+}
+
+/* Both labels share one cell, so the width never jumps */
+.labels {
+  display: inline-grid;
+}
+
+.idle,
+.done {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    filter var(--dur-2) var(--ease-out);
+}
+
+.done {
+  opacity: 0;
+  filter: blur(2px);
+  color: var(--ink);
+}
+
+.copy[data-copied] .idle {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.copy[data-copied] .done {
+  opacity: 1;
+  filter: none;
+}

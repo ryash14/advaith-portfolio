@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePlayback } from "./playback";
 
 export type Frame = {
   ctx: CanvasRenderingContext2D;
@@ -21,6 +22,7 @@ export type Frame = {
 export function useCanvas(draw: (f: Frame) => void, opts: { stillAt?: number } = {}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
+  const { paused } = usePlayback();
   useEffect(() => {
     drawRef.current = draw;
   });
@@ -31,13 +33,15 @@ export function useCanvas(draw: (f: Frame) => void, opts: { stillAt?: number } =
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Paused figures behave like reduced motion: one still frame, pointer still works.
+    const reduce = paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0;
     let h = 0;
     let raf = 0;
     let running = false;
     let last = 0;
-    let t = opts.stillAt ?? 0;
+    const saved = canvas.dataset.t ? Number(canvas.dataset.t) : NaN;
+    let t = Number.isFinite(saved) ? saved : (opts.stillAt ?? 0);
     let pointer: Frame["pointer"] = null;
 
     const dark = () => document.documentElement.dataset.theme === "dark";
@@ -70,6 +74,7 @@ export function useCanvas(draw: (f: Frame) => void, opts: { stillAt?: number } =
     const stop = () => {
       running = false;
       cancelAnimationFrame(raf);
+      canvas.dataset.t = String(t); // resume or freeze from the same moment
     };
 
     const ro = new ResizeObserver(resize);
@@ -100,7 +105,7 @@ export function useCanvas(draw: (f: Frame) => void, opts: { stillAt?: number } =
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
     };
-  }, [opts.stillAt]);
+  }, [opts.stillAt, paused]);
 
   return ref;
 }

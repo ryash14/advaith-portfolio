@@ -18,7 +18,7 @@ export const profile = {
   /** Hero statement, one paragraph per entry. */
   statement: [
     "I build machine-learning methods that recover what satellites do not measure directly.",
-    "At ISRO’s National Remote Sensing Centre I developed AETHER-CO₂, which reconstructs the full 24-hour cycle of surface CO₂ across India from a single daily satellite overpass, by combining machine learning with boundary-layer physics. Earlier, my first-author paper in Discover Artificial Intelligence reconstructed surface NO₂ at kilometre scale from coarse satellite retrievals. I now work on satellite-imagery and on-board AI at Dhruva Space.",
+    "At ISRO’s National Remote Sensing Centre I developed AETHER-CO₂, which reconstructs the full 24-hour cycle of surface CO₂ from a single daily satellite overpass by combining machine learning with boundary-layer physics. Earlier, my first-author paper in Discover Artificial Intelligence reconstructed surface NO₂ at kilometre scale from coarse satellite retrievals. I now work on satellite computer vision and edge inference on neural-processor hardware at Dhruva Space.",
   ],
   now: {
     role: "Software Engineer, AI",
@@ -26,37 +26,26 @@ export const profile = {
     place: "Hyderabad",
   },
   previously: {
-    role: "Project Student, Atmospheric Science",
+    role: "Project Student, Atmospheric Science Division",
     org: "ISRO National Remote Sensing Centre",
   },
+  /** Research interests in plain words. */
   interests: [
     "Machine learning for Earth observation",
     "Hybrid machine-learning and physics models",
-    "Spatiotemporal reconstruction and downscaling of atmospheric trace gases",
-    "Satellite computer vision and on-board inference",
+    "Downscaling and reconstruction of atmospheric trace gases",
+    "Satellite computer vision and edge inference",
     "State estimation and multi-sensor tracking",
   ],
   english: { test: "IELTS", result: "8.5", detail: "Overall band" },
-  status: "Applying to master’s programmes",
-  /** Opening sentence; [[double brackets]] mark the highlighted phrase. */
-  headline: "I build [[machine learning for Earth observation]], recovering what satellites cannot measure directly.",
+  /** Opening sentence; [[double brackets]] mark the highlighted phrase (at most one). */
+  headline:
+    "I build [[machine-learning methods for satellite data]] and test them against physics and independent measurements.",
   headlineNote:
-    "From hourly CO₂ at ISRO’s National Remote Sensing Centre to AI for satellite imagery at Dhruva Space. B.E. Computer Science, CGPA 9.12.",
-  affiliations: [
-    { name: "ISRO", detail: "National Remote Sensing Centre" },
-    { name: "Dhruva Space", detail: "Satellite AI" },
-    { name: "DRDO", detail: "Research intern" },
-    { name: "CSIR-IICT", detail: "Project intern" },
-  ],
-  facts: [
-    { value: "3", label: "peer-reviewed papers, 2 as first author" },
-    { value: "9.12", label: "CGPA in Computer Science" },
-    { value: "8.5", label: "IELTS overall band" },
-    { value: "Top 5", label: "of 80,000+ teams, Smart India Hackathon" },
-  ],
+    "Hybrid machine-learning and physics models for surface CO₂ at ISRO’s National Remote Sensing Centre; satellite computer vision and edge inference at Dhruva Space.",
   about: [
-    "I am a computer-science graduate from MVSR Engineering College, Hyderabad, working where machine learning meets remote sensing. My research reconstructs atmospheric fields that satellites cannot observe directly, and I care as much about validation and physical consistency as about accuracy.",
-    "I have worked across government research labs, industry and education, including eight internships at organisations such as ISRO, DRDO, CSIR-IICT and Dhruva Space. Outside research, I was the first student president of my college’s R&D Club, which grew to more than 600 members, and I build tools that people use every day.",
+    "I am a computer-science graduate of MVSR Engineering College, Hyderabad (CGPA 9.12), working on machine learning for satellite data. At ISRO’s National Remote Sensing Centre I developed AETHER-CO₂, which combines machine learning with boundary-layer physics to reconstruct the 24-hour cycle of surface CO₂ from one satellite observation a day, and validated it at five stations in different atmospheric regimes. My first-author paper in Discover Artificial Intelligence downscales Sentinel-5P NO₂ to roughly 1 km. I now work at Dhruva Space on segmentation models for satellite imagery, their deployment on neural-processor hardware, and state estimation for matching ships in images to their AIS records.",
+    "Alongside research I was the first student president of my college’s R&D Club, which grew to more than 600 members and ran five hackathons and ideathons, and I led a 20-member team that rebuilt the college’s official website. I have completed internships across government laboratories, industry and education, including ISRO, DRDO, CSIR-IICT and Dhruva Space.",
   ],
   city: { name: "Hyderabad", timeZone: "Asia/Kolkata", location: [17.385, 78.4867] as [number, number] },
 } as const;

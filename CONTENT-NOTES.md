@@ -16,7 +16,7 @@ Open questions about the site's content. Everything here is either shown conserv
 2. **Regime-aware CO₂ paper (Research 2):** shown as "First author, Under review". Add the journal name if it may be disclosed.
 3. **Indo-Pacific hotspots (Research 3):** shown as "Third author" (from the supervisor's letter) with no status.
 4. **ACRS 2026:** Advaith's name is not in the public abstract list or programme. Confirm the form of participation (co-authored abstract, talk, poster) and the exact title.
-5. **ISRS I-CON 2026:** no public results yet. The site says "selected nominee"; update it if he won a distinction.
+5. **ISRS ICON Awards 2026:** no public results yet. The site now uses the "ICON" styling from the resume and supervisor's letter (previously "I-CON"); check the official styling. The site says "selected nominee"; update it if he won a distinction.
 6. **NRSC ATBD and national deployment:** the CO₂ research page mentions both. Confirm both may be public.
 7. **Patent in preparation:** mentioned in a letter; not on the site.
 8. **Unpublished numbers:** results such as 15–30% and 28% error reductions (CO₂) and the 0.29 s NPU runtime and 56/80 dark-vessel matches (Dhruva) are left out until the work is published or the organisation clears them.
@@ -32,3 +32,26 @@ Open questions about the site's content. Everything here is either shown conserv
 14. **Photo:** none yet. Optional; academic sites often skip one.
 15. **IELTS:** only the overall band (8.5) is shown. Add the test date or sub-scores if you want them.
 16. **Encode 2025** (second of 100+ teams) and **CSI Project Expo** (139 teams per the resume, 140 per a letter): shown as on the resume.
+17. **Dr. Pathakoti's grade:** his letter's body says "Scientist-F", his stamp says "Scientist-SF". The site shows no grade; confirm before adding one.
+18. **ACRS ordinal and month:** "47th" and October 2026 are on the site, but neither the resume nor the letters give them. Record where they come from (programme page, certificate) or remove them.
+19. **NSDC "600+" and 2025:** the resume says only "Ranked 1st in College". The site's "of 600+ students" and the 2025 date are unsupported by the resume or letters.
+20. **Serenity "SLAM", "path planning" and "Gazebo":** the sources say ROS, exploring and mapping unknown terrain, and a lunar-terrain simulation from NASA elevation data. The project entry's SLAM, path-planning and Gazebo details are plausible but unconfirmed.
+21. **NO₂ research end date (2026-08):** no source gives August 2026. SIH ran July–December 2024 and the paper is 2026. Confirm or change the end date.
+22. **What won COSMOCON 2025:** a letter implies the team's SIH work (Pavan.AI) won it; the resume links COSMOCON only to Mars-plantation talks with the ISRO Chairman. The site lists COSMOCON under the NO₂ research and says it led to the NRSC project. Confirm which project won.
+23. **SIH centre name:** the resume's SIH entry names "Sarabhai Space Center, Ahmedabad". The ISRO centre in Ahmedabad is the Space Applications Centre. The site names no centre; check before adding one.
+24. **Dhruva Space method detail:** the satellite-AI research page now describes distillation and quantisation, the INT8 fall-back diagnosis, the streaming sliding window, a bidirectional Kalman-based estimator with a probabilistic region, and a speed-and-course baseline comparison. These are qualitative (no figures), but they go beyond the resume. Confirm Dhruva is comfortable with them, and with naming the NXP eIQ Neutron SDK.
+25. **Dhruva start vs ISRO end:** the resume gives May 2026 for both the end of the ISRO placement and the Dhruva start; the Dhruva letter says supervision began in June 2026 and the full-time offer came within five weeks. Confirm the exact start month (see also item 10).
+26. **DRDO hackathon date:** the site says 2024, but the DRDO internship it led to started in 2023, so 2023 seems more likely. No source gives the date.
+27. **Optional attributed quotations:** short quotations from the three letters, checked against the scans, are kept in a private working note outside the repo. They are not on the site. Use them only if Advaith opts in, ideally with each recommender's consent.
+
+## Changes on 5 Dec 2026 (copy rewrite from the resume and letters)
+
+The letters were used only as a factual source. Nothing is quoted from them, and no unpublished figure was added.
+
+- **Schema:** `Research` gained `contributions` (first-person "What I did" bullets), `figure` (caption for the schematic illustration, ending "Schematic, not data.") and an optional `mentor`. The profile's `facts` stat grid and `affiliations` strip were removed with the design that used them.
+- **Profile:** new headline, headline note and two-paragraph bio, more specific about methods and validation. "On-board AI" / "on-board inference" became "edge inference on neural-processor hardware" (no source says the models run on board a satellite). The previous role now reads "Project Student, Atmospheric Science Division", matching the research and experience entries. The bio no longer gives a count of internships ("eight" comes from a letter and is hard to reconcile with the resume).
+- **Research:** new one-line outcomes, contribution bullets and figure captions. The NO₂ item now names Dr. Sandhya Banda as mentor (she is thanked as a mentor in the paper). The CO₂ validation text no longer says the ML-only and linear-interpolation comparisons are among the five baselines. "Presented the work to the Prime Minister" became "interacted with the Prime Minister", the better-supported wording. The ATBD and deployment sentence is unchanged (item 6), and R² 0.76 is kept (item 9).
+- **Experience:** bullets rewritten and tightened. The ISRO role is now "Project Student, Atmospheric Science Division" (the resume's "Atmospheric Intelligence and Remote Sensing" is no longer used), and the bullet calls the CO₂ paper a manuscript under review rather than a peer-reviewed paper. The deployment line was dropped from the ISRO entry. Rugved Soft's "60%" retrieval-precision figure was removed as an unverified resume number. SIH jury moved out of the R&D Club entry (it is in Honours).
+- **Honours:** "I-CON" became "ICON". SIH 2024 adds "the only finalist team from MVSR Engineering College". COSMOCON 2025 now says the jury's ISRO Associate Director invited the team to continue at ISRO, leading to the NRSC project; the Mars-plantation conversation with the ISRO Chairman was dropped to keep the detail to one sentence. The DRDO hackathon now says it led to an explainable-AI internship, matching the experience entry, instead of "a real-time LLM research project".
+- **Manuscripts:** the Indo-Pacific study adds "second-highest computational contributor". Titles, roles and statuses are unchanged.
+- **Projects:** HeyKrishna's tagline now describes it as a well-being chatbot over the 700 verses of the Bhagavad Gita (item 12 still applies).
