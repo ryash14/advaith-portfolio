@@ -14,6 +14,9 @@ export function generateStaticParams() {
   return research.map((r) => ({ slug: r.slug }));
 }
 
+/** Only the research pages listed in content exist; anything else is a 404. */
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: PageProps<"/research/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const r = getResearch(slug);

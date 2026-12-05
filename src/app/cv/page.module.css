@@ -107,12 +107,17 @@
   }
 
   .row {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: 9rem minmax(0, 1fr);
     break-inside: avoid;
   }
 
-  .block h2 {
+  .block h2,
+  .block h3 {
     break-after: avoid;
+  }
+
+  .newPage {
+    break-before: page;
   }
 
   .cv a {

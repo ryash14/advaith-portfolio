@@ -89,7 +89,7 @@ export default function CvPage() {
         ))}
       </section>
 
-      <section className={styles.block} aria-labelledby="cv-exp">
+      <section className={`${styles.block} ${styles.newPage}`} aria-labelledby="cv-exp">
         <h2 id="cv-exp">Experience</h2>
         {experienceGroups.map((g) => (
           <div key={g.id}>

@@ -13,7 +13,7 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={`wrap ${styles.inner}`}>
-        <Link href="/" className={styles.name} aria-label={`${profile.name}, home`}>
+        <Link href="/" className={styles.name}>
           {profile.citationName}
         </Link>
         <nav aria-label="Main">

@@ -9,10 +9,20 @@ import "./globals.css";
 
 const serif = Source_Serif_4({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: "normal",
   axes: ["opsz"],
   variable: "--font-serif",
   display: "swap",
+});
+
+// Italics appear only below the fold (roles, journal names), so they are not preloaded.
+const serifItalic = Source_Serif_4({
+  subsets: ["latin"],
+  style: "italic",
+  axes: ["opsz"],
+  variable: "--font-serif-italic",
+  display: "swap",
+  preload: false,
 });
 
 const sans = IBM_Plex_Sans({
@@ -54,7 +64,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en-GB" className={`${serif.variable} ${serifItalic.variable} ${sans.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

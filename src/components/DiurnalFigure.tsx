@@ -96,7 +96,7 @@ export function DiurnalFigure({ caption = true }: { caption?: boolean }) {
           ))}
         </g>
 
-        <text className={`${styles.label} ${styles.curveLabel}`} x={x(6.7)} y={Y_BOT - 6}>
+        <text className={`${styles.label} ${styles.curveLabel}`} x={X1} y={y(24) - 30} textAnchor="end">
           Reconstructed, hour by hour
         </text>
 
