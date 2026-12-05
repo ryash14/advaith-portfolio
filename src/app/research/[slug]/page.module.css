@@ -1,0 +1,100 @@
+.header {
+  padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+.crumb {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+}
+
+.title {
+  margin-top: 1rem;
+  max-width: 22ch;
+  font-size: var(--step-4);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 60;
+}
+
+.summary {
+  margin-top: 1.5rem;
+  max-width: 40rem;
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+  margin: 2.25rem 0 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 40rem) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.figure {
+  margin-top: 3rem;
+  max-width: 46rem;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p + p {
+  margin-top: 0.9em;
+}
+
+.list {
+  max-width: var(--measure);
+  padding-left: 1.1rem;
+}
+
+.list li + li {
+  margin-top: 0.35rem;
+}
+
+.keywords {
+  max-width: var(--measure);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+.next {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 2.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.next a {
+  font-size: var(--step-2);
+  line-height: 1.25;
+  max-width: 30ch;
+}

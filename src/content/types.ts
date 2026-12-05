@@ -1,0 +1,125 @@
+/** Year-month string, e.g. "2025-10". Rendered with Intl.DateTimeFormat. */
+export type YearMonth = `${number}-${number}`;
+
+/** A date that may be only a year, a year-month, or ongoing. */
+export type PartialDate = YearMonth | `${number}` | "present";
+
+export type DateRange = { start: PartialDate; end?: PartialDate };
+
+export type Link = { label: string; href: string };
+
+export type Author = {
+  name: string;
+  /** Marks Advaith in an author list. */
+  self?: boolean;
+};
+
+/** Peer-reviewed, published work with a DOI. */
+export type Publication = {
+  id: string;
+  title: string;
+  authors: Author[];
+  /** Journal or proceedings name, as on the DOI record. */
+  venue: string;
+  /** Volume, issue, article or pages. */
+  locator?: string;
+  /** Conference the proceedings come from, if any. */
+  conference?: string;
+  year: number;
+  doi: string;
+  kind: "journal" | "proceedings";
+  openAccess?: boolean;
+  /** Plain-language role, e.g. "First author". */
+  role: string;
+  /** One-sentence summary in plain language. */
+  summary: string;
+  /** Slug of a research page this paper belongs to. */
+  research?: string;
+};
+
+/** Work that is not yet published. Kept strictly apart from Publication. */
+export type Manuscript = {
+  id: string;
+  title: string;
+  role: string;
+  /** Only set when the status is known; never guessed. */
+  status?: "Under review" | "In preparation" | "Accepted";
+  summary?: string;
+  research?: string;
+};
+
+export type Presentation = {
+  id: string;
+  /** Plain description of what was presented (not a paper title). */
+  topic: string;
+  event: string;
+  place: string;
+  date: PartialDate;
+  detail?: string;
+};
+
+export type ResearchSection = { heading: string; paragraphs: string[] };
+
+export type Research = {
+  slug: string;
+  title: string;
+  /** Short label used in lists. */
+  short: string;
+  org: string;
+  place: string;
+  period: DateRange;
+  role: string;
+  supervisor?: string;
+  summary: string;
+  keywords: string[];
+  sections: ResearchSection[];
+  /** Publication and manuscript ids. */
+  outputs: string[];
+  recognition?: string[];
+  /** Whether the hero diurnal figure illustrates this work. */
+  diurnalFigure?: boolean;
+};
+
+export type ExperienceGroup = "research" | "industry" | "leadership";
+
+export type Experience = {
+  id: string;
+  org: string;
+  unit?: string;
+  role: string;
+  place?: string;
+  /** Omitted when dates are not confirmed. */
+  period?: DateRange;
+  group: ExperienceGroup;
+  points: string[];
+  supervisor?: string;
+  research?: string;
+};
+
+export type Education = {
+  institution: string;
+  qualification: string;
+  detail?: string;
+  result: string;
+  place: string;
+  period: DateRange;
+};
+
+export type Honour = {
+  id: string;
+  title: string;
+  date?: PartialDate;
+  detail: string;
+};
+
+export type Project = {
+  id: string;
+  name: string;
+  tagline: string;
+  period: DateRange;
+  points: string[];
+  stack: string[];
+  url?: string;
+};
+
+export type SkillGroup = { label: string; items: string[] };
