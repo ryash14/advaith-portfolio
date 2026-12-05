@@ -9,7 +9,7 @@ v1 and v2 were rejected as generic and "AI-generated". v2 failed because it used
 1. **Structure is space first, hairlines second.** No cards, no shadows, no gradients, no glass. Rows are separated by 1px `--rule` lines or by space.
 2. **Metadata is typeset, not decorated.** Dates, venues and statuses go in the margin column as small caps or mono. There are no pills or badges anywhere.
 3. **Few sizes; hierarchy comes from weight, colour, small caps and space.**
-4. **One accent, used rarely.** "Infrared" vermilion (false-colour imagery shows what the eye cannot). It marks state (active nav, focus, a copied check, a figure's highlight), never links or fills. At most about three uses per viewport.
+4. **One accent, used rarely.** A restrained blue-teal marks state (active nav, focus, a copied check, a figure's highlight), never links or fills. At most about three uses per viewport.
 5. **Motion is fast, ease-out and mostly absent.** Nothing staggers, there are no scroll reveals, and nothing loops in the page chrome. Figures animate only on screen and can be paused.
 6. **Every fact is said once.** No repeated CGPA, social icon rows or clocks.
 
@@ -18,31 +18,31 @@ v1 and v2 were rejected as generic and "AI-generated". v2 failed because it used
 - **Source Serif 4 Variable**, self-hosted (`src/app/fonts.ts`, subset in `src/app/fonts/`), for everything textual. It has true small caps, old-style figures and the ₂ glyph; the Google build lacks all three.
 - **IBM Plex Mono** for data only: dates in the margin, coordinates, DOIs, times and counts.
 
-| Role | Class / token | Size / line height | Notes |
-|---|---|---|---|
-| Display (name, page titles) | `.display` | 34–48px / 1.06, −0.022em | weight 400, balanced |
-| Lede (key sentences, section intros) | `.lede`, `.section-intro` | 21–24px / 1.38 | |
-| Item title | `.h3` | 19px / 1.38, weight 560 | paper titles, roles, research titles on home |
-| Body | body | 17–18px / 1.58 | `onum pnum`; measure `--measure` (34em) |
-| Small | `.small` | 15px / 1.47 | authors, descriptions, bullets |
-| Label | `.label` | 13px all-small-caps, +0.07em, weight 500, `--ink-3` | section labels, venues, statuses, margin labels |
-| Meta | `.meta` | 12.5px Plex Mono, tabular | dates, DOIs, coordinates |
-| Caption | `.caption` | 14px italic, `--ink-3` | figure captions: "Fig. 2. …" |
+| Role                                 | Class / token             | Size / line height                                  | Notes                                           |
+| ------------------------------------ | ------------------------- | --------------------------------------------------- | ----------------------------------------------- |
+| Display (name, page titles)          | `.display`                | 34–48px / 1.06, −0.022em                            | weight 400, balanced                            |
+| Lede (key sentences, section intros) | `.lede`, `.section-intro` | 21–24px / 1.38                                      |                                                 |
+| Item title                           | `.h3`                     | 19px / 1.38, weight 560                             | paper titles, roles, research titles on home    |
+| Body                                 | body                      | 17–18px / 1.58                                      | `onum pnum`; measure `--measure` (34em)         |
+| Small                                | `.small`                  | 15px / 1.47                                         | authors, descriptions, bullets                  |
+| Label                                | `.label`                  | 13px all-small-caps, +0.07em, weight 500, `--ink-3` | section labels, venues, statuses, margin labels |
+| Meta                                 | `.meta`                   | 12.5px Plex Mono, tabular                           | dates, DOIs, coordinates                        |
+| Caption                              | `.caption`                | 14px italic, `--ink-3`                              | figure captions: "Fig. 2. …"                    |
 
 `[[phrase]]` in content renders as a quiet italic `<em>` via `<Rich>`. Unicode ₂/² render as `<sub>/<sup>`.
 
 ## Colour (`src/app/globals.css`)
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| paper | #F7F5F0 | #111110 | page |
-| paper-2 | #EFECE5 | #191917 | hover tints only |
-| ink | #1A1916 | #ECEAE4 | text |
-| ink-2 | #4F4B44 | #B3AEA4 | secondary text |
-| ink-3 | #6E695F | #8F8A80 | metadata (passes AA) |
-| rule / rule-strong | #E3DFD6 / #CBC6BB | #262522 / #3A3834 | hairlines; underline at rest |
-| accent | #B4381F | #F07D5E | state, focus, highlight in figures |
-| plate / plate-ink | #1B1A17 / #ECEBE6 | #0B0B0A / #ECEAE4 | figure plates |
+| Token              | Light             | Dark              | Use                                |
+| ------------------ | ----------------- | ----------------- | ---------------------------------- |
+| paper              | #F5F7F8           | #11171B           | page                               |
+| paper-2            | #EDF1F3           | #1A2228           | hover tints only                   |
+| ink                | #20272D           | #E8EEF1           | text                               |
+| ink-2              | #46535D           | #B3C0C8           | secondary text                     |
+| ink-3              | #65737D           | #9AA8B1           | metadata (passes AA)               |
+| rule / rule-strong | #DCE3E7 / #C4CFD5 | #28343B / #3A4851 | hairlines; underline at rest       |
+| accent             | #255F73           | #7DB8C6           | state, focus, highlight in figures |
+| plate / plate-ink  | #182126 / #E8EEF1 | #0B1013 / #E8EEF1 | figure plates                      |
 
 Warm neutrals only. Pure black and white are never used.
 
@@ -61,6 +61,7 @@ Warm neutrals only. Pure black and white are never used.
 Rows are `display: grid` with `align-items: baseline`, so the margin date aligns with the first line of the title.
 
 Vertical rhythm:
+
 - 96px between sections (64px on mobile)
 - 48px after a section head
 - 24–32px between list items
@@ -82,14 +83,14 @@ Vertical rhythm:
   - Links: Research, Publications, Experience, Contact and CV ↗. The active section shows a 4px accent square before its label.
   - Theme switch: a half-filled disc that rotates.
   - Mobile: a "Menu" text button opens a sheet of large, numbered serif links.
-- **Footer:** a hairline, © in the margin, the name, the "last updated" date (build date), a colophon line and plain links.
+- **Footer:** one quiet line under a hairline: © in the margin; the name, the "last updated" date (build date) and a short colophon. No links: they live in the opening and Contact.
 
 ## Home page
 
 1. **Opening** (`Hero`):
    - margin: a small-caps field label
    - main + aside: the full name (display), one-sentence lede, a note in ink-2, and a link row: CV (PDF) in weight 600, email with Copy, Semantic Scholar, GitHub and LinkedIn as underlined text
-   - below: **front matter** as a hairline-ruled definition list (Currently / Previously / Degree / English / Based in, with coordinates and a live IST clock in mono)
+   - below: **front matter** as a hairline-ruled definition list (Currently / Previously / Degree / English / Based in, with coordinates in mono; the live IST clock is said once, in Contact)
 2. **1 Research:** three entries.
    - margin: index ("1.1"), organisation in small caps, dates in mono, role and status in small caps
    - main: title (`.h3`, linked), the outcome sentence, and a "Read more →" link
@@ -106,9 +107,9 @@ Vertical rhythm:
    - margin: dates in mono ("2025 — 26"), place in small caps
    - main: organisation (`.h3`) and role (ink-2), then 2–4 bullets in `.small` with hanging en-dash markers
    - no accordion, initials badges or tabs
-5. **4 Honours:** a hairline list, newest first. Margin: year in mono. Main: title, an inline stat in prose ("first of 139 teams"), and a one-line detail.
+5. **4 Honours:** grouped by year, newest first, a full-width hairline between years and space between honours. Margin: year in mono. Featured honours: title (`.h3`) and a sentence. The rest: one run-in paragraph each (title in ink weight 560, then the detail), so the list stays short.
 6. **5 Education:** rows (MVSR, junior college, school, IELTS) with the result in lining figures.
-7. **6 Projects and skills:** project rows (name, one line, stack in mono, link); skills as a definition list (label in the margin, comma-separated values).
+7. **6 Projects and skills:** two groups with the same margin sub-label grammar as Experience; project rows (name, one line, stack in mono, link); skills as a definition list (label in the margin, comma-separated values).
 8. **7 Contact:**
    - main: one large serif sentence with the email address as a link, Copy, CV and profiles
    - margin: place and time
@@ -117,6 +118,7 @@ Vertical rhythm:
 ## Research page (`/research/[slug]`)
 
 An article in the Tufte/Distill manner:
+
 - **Header:** back link, title (display), summary (lede), and a margin fact list (organisation, period, role, supervisor or mentor)
 - **Figure:** the same numbered figure, at wide width
 - **Body:**
@@ -132,11 +134,13 @@ An article in the Tufte/Distill manner:
 ## Figures (`src/components/visuals/`)
 
 Three canvas schematics, labelled "Schematic, not data". They share one visual system on dark plates:
+
 - **CO₂:** a day–night cycle; a satellite pass samples the field; 24 hourly estimates fill outward from the overpass hour
 - **NO₂:** coarse pixels; a lens that follows the pointer or drifts shows the field at about 1 km
 - **Maritime:** a SAR-like sea; a swath sweeps; detections, AIS tracks with uncertainty ellipses, and vessels without AIS flagged in accent
 
 Rules:
+
 - palettes are restrained (warm greys, one sequential ramp per figure, accent for the key event)
 - overlays are 11px mono text with no chips
 - clear the canvas every frame
@@ -146,13 +150,13 @@ Rules:
 
 ## Motion
 
-| Kind | Duration | Easing |
-|---|---|---|
-| Hover colour or underline | 150ms | `--ease-out` (0.23, 1, 0.32, 1) |
-| Copy crossfade | 150ms, 2px blur | ease-out |
-| Filter underline slide | 250ms | ease-out |
-| Theme switch | 220ms crossfade (View Transition) | |
-| Opening section | one 700ms fade | ease-out |
+| Kind                      | Duration                          | Easing                          |
+| ------------------------- | --------------------------------- | ------------------------------- |
+| Hover colour or underline | 150ms                             | `--ease-out` (0.23, 1, 0.32, 1) |
+| Copy crossfade            | 150ms, 2px blur                   | ease-out                        |
+| Filter underline slide    | 250ms                             | ease-out                        |
+| Theme switch              | 220ms crossfade (View Transition) |                                 |
+| Opening section           | one 700ms fade                    | ease-out                        |
 
 Never use ease-in, never animate from `scale(0)`, keep everything interruptible, and set everything to about 0ms under reduced motion.
 

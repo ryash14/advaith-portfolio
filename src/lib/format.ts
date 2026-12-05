@@ -7,7 +7,8 @@ export function formatDate(d: PartialDate): string {
   if (d === "present") return "Present";
   const [y, m] = d.split("-").map(Number);
   if (!m) return String(y);
-  return monthYear.format(new Date(Date.UTC(y, m - 1, 1)));
+  // en-GB writes "Sept"; the mono date column wants three letters throughout
+  return monthYear.format(new Date(Date.UTC(y, m - 1, 1))).replace("Sept", "Sep");
 }
 
 /** Machine-readable value for <time dateTime>. */

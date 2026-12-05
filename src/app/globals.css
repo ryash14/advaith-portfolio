@@ -2,18 +2,18 @@
    v3 — "Technical report, typeset by hand". See DESIGN.md.
    ================================================================== */
 :root {
-  /* Colour: warm paper and ink, one rare "infrared" accent */
-  --paper: #f7f5f0;
-  --paper-2: #efece5;
-  --ink: #1a1916;
-  --ink-2: #4f4b44;
-  --ink-3: #6e695f;
-  --rule: #e3dfd6;
-  --rule-strong: #cbc6bb;
-  --accent: #b4381f;
+  /* Colour: cool paper and graphite, with a restrained blue-teal accent */
+  --paper: #f5f7f8;
+  --paper-2: #edf1f3;
+  --ink: #20272d;
+  --ink-2: #46535d;
+  --ink-3: #65737d;
+  --rule: #dce3e7;
+  --rule-strong: #c4cfd5;
+  --accent: #255f73;
   --accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
-  --plate: #1b1a17; /* figure plates: imagery reads best on a dark ground */
-  --plate-ink: #ecebe6;
+  --plate: #182126; /* figure plates: imagery reads best on a dark ground */
+  --plate-ink: #e8eef1;
 
   /* Type */
   --serif: var(--font-serif), "Iowan Old Style", Palatino, Georgia, serif;
@@ -66,23 +66,23 @@
 }
 
 [data-theme="dark"] {
-  --paper: #111110;
-  --paper-2: #191917;
-  --ink: #eceae4;
-  --ink-2: #b3aea4;
-  --ink-3: #8f8a80;
-  --rule: #262522;
-  --rule-strong: #3a3834;
-  --accent: #f07d5e;
+  --paper: #11171b;
+  --paper-2: #1a2228;
+  --ink: #e8eef1;
+  --ink-2: #b3c0c8;
+  --ink-3: #9aa8b1;
+  --rule: #28343b;
+  --rule-strong: #3a4851;
+  --accent: #7db8c6;
   --accent-wash: color-mix(in srgb, var(--accent) 16%, transparent);
-  --plate: #0b0b0a;
-  --plate-ink: #eceae4;
+  --plate: #0b1013;
+  --plate-ink: #e8eef1;
   color-scheme: dark;
 }
 
 @supports (color: color(display-p3 1 1 1)) {
   :root:not([data-theme="dark"]) {
-    --accent: color(display-p3 0.66 0.24 0.14);
+    --accent: color(display-p3 0.19 0.39 0.46);
   }
 }
 
@@ -244,7 +244,8 @@ sup {
   width: 100%;
   max-width: calc(var(--page-max) + 2 * var(--page-pad));
   margin-inline: auto;
-  padding-inline: max(var(--page-pad), env(safe-area-inset-left)) max(var(--page-pad), env(safe-area-inset-right));
+  padding-inline: max(var(--page-pad), env(safe-area-inset-left))
+    max(var(--page-pad), env(safe-area-inset-right));
 }
 
 /*
@@ -555,4 +556,9 @@ html[data-theme-switch]::view-transition-old(root),
 html[data-theme-switch]::view-transition-new(root) {
   animation-duration: 220ms;
   animation-timing-function: var(--ease-out);
+}
+
+/* Keeps a separator with the value it introduces, so no line ends in "·" */
+.nowrap {
+  white-space: nowrap;
 }

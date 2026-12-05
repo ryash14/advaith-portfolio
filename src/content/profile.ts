@@ -94,11 +94,11 @@ export const skills: SkillGroup[] = [
     label: "Methods",
     items: [
       "Spatiotemporal deep learning (LSTM, transformers)",
-      "Gradient boosting and ensembles",
+      "gradient boosting and ensembles",
       "Gaussian processes and kriging",
       "Kalman filtering and data association",
-      "Semantic segmentation",
-      "Retrieval-augmented generation",
+      "semantic segmentation",
+      "retrieval-augmented generation",
     ],
   },
   {

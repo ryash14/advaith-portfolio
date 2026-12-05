@@ -80,6 +80,15 @@
     margin-bottom: var(--s-3);
   }
 
+  /* The result takes its own line rather than starting one with "·" */
+  .result {
+    display: block;
+  }
+
+  .result > [aria-hidden] {
+    display: none;
+  }
+
   .front > div {
     display: grid;
     grid-template-columns: 6.5rem minmax(0, 1fr);

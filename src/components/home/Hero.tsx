@@ -1,6 +1,5 @@
 import { education, links, profile } from "@/content/profile";
 import { CopyButton } from "../CopyButton";
-import { LiveClock } from "../LiveClock";
 import { Rich } from "../Rich";
 import styles from "./Hero.module.css";
 
@@ -10,7 +9,7 @@ const degree = education[0];
 
 /**
  * Opening: the name, one sentence of substance, and front matter set like a
- * paper's title page (role, affiliation, degree, place and local time).
+ * paper's title page (role, affiliation, degree and place; the local time is kept for Contact).
  */
 export function Hero() {
   return (
@@ -75,7 +74,11 @@ export function Hero() {
         <div className="grid">
           <dt className="g-margin label">Degree</dt>
           <dd className="g-main">
-            B.E. Computer Science, {degree.institution} <span className="ink-3 lining">· {degree.result}</span>
+            B.E. Computer Science, {degree.institution.replace(/ (?=\S+$)/, "\u00a0")}{" "}
+            <span className={`ink-3 lining nowrap ${styles.result}`}>
+              <span aria-hidden="true">· </span>
+              {degree.result}
+            </span>
           </dd>
         </div>
         <div className="grid">
@@ -90,9 +93,6 @@ export function Hero() {
           <dd className={`g-main ${styles.place}`}>
             <span>{profile.location}</span>
             <span className="meta">{coords}</span>
-            <span className="meta">
-              <LiveClock timeZone={profile.city.timeZone} /> IST
-            </span>
           </dd>
         </div>
       </dl>

@@ -25,7 +25,7 @@ export const research: Research[] = [
     ],
     figure:
       "A day–night cycle in which one satellite overpass samples the CO₂ field and 24 hourly estimates are filled in outward from it. Schematic, not data.",
-    keywords: ["OCO-2 / OCO-3", "GOSAT", "LSTM", "Gradient boosting", "Boundary-layer physics", "Regime-aware blending"],
+    keywords: ["OCO-2 / OCO-3", "GOSAT", "LSTM", "gradient boosting", "boundary-layer physics", "regime-aware blending"],
     sections: [
       {
         heading: "The problem",
@@ -84,7 +84,7 @@ export const research: Research[] = [
     ],
     figure:
       "Coarse 3.5 × 5.5 km satellite pixels, with a lens that shows the same field at about 1 km. Schematic, not data.",
-    keywords: ["Sentinel-5P TROPOMI", "Downscaling", "Random forests", "LSTM", "Kriging", "Google Earth Engine"],
+    keywords: ["Sentinel-5P TROPOMI", "downscaling", "random forests", "LSTM", "kriging", "Google Earth Engine"],
     sections: [
       {
         heading: "The problem",
@@ -134,7 +134,7 @@ export const research: Research[] = [
     ],
     figure:
       "A SAR-like sea with a satellite swath, ship detections, AIS tracks with uncertainty ellipses, and vessels with no AIS record flagged. Schematic, not data.",
-    keywords: ["SAR and optical imagery", "Segmentation", "ONNX quantisation", "NPU inference", "Kalman filtering", "AIS"],
+    keywords: ["SAR and optical imagery", "segmentation", "ONNX quantisation", "NPU inference", "Kalman filtering", "AIS"],
     sections: [
       {
         heading: "Imagery models",

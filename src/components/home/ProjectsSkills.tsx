@@ -18,11 +18,9 @@ export function ProjectsSkills() {
     <section id="projects" className="page section" aria-labelledby="projects-title">
       <SectionHead num="6" id="projects-title" title="Projects and skills" />
 
-      <div className="grid">
-        <h3 className={`g-main label ${styles.sub}`} id="projects-list">
-          Projects
-        </h3>
-      </div>
+      <h3 className={`grid ${styles.groupHead}`} id="projects-list">
+        <span className="g-margin label">Projects</span>
+      </h3>
       <ul className={`rows ${styles.list}`} aria-labelledby="projects-list">
         {projects.map((p) => (
           <li key={p.id} className={`grid ${styles.row}`}>
@@ -51,11 +49,9 @@ export function ProjectsSkills() {
         ))}
       </ul>
 
-      <div className={`grid ${styles.skillsHead}`}>
-        <h3 className={`g-main label ${styles.sub}`} id="skills-list">
-          Interests and skills
-        </h3>
-      </div>
+      <h3 className={`grid ${styles.groupHead} ${styles.skillsHead}`} id="skills-list">
+        <span className="g-margin label">Interests and skills</span>
+      </h3>
       <dl className={`rows ${styles.list} ${styles.skills}`} aria-labelledby="skills-list">
         <div className={`grid ${styles.def}`}>
           <dt className="g-margin label">Research interests</dt>

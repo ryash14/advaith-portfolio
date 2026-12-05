@@ -14,10 +14,9 @@ import styles from "./ExperienceSection.module.css";
  *   May 2026 → present    "May 2026 – Present"
  */
 function ledgerRange({ start, end }: DateRange): string {
-  if (!end || end === start) return formatDate(start).replace("Sept", "Sep");
-  // en-GB writes "Sept"; journals and the mono column want three letters
-  const s = formatDate(start).replace("Sept", "Sep");
-  const e = formatDate(end).replace("Sept", "Sep");
+  if (!end || end === start) return formatDate(start);
+  const s = formatDate(start);
+  const e = formatDate(end);
   const yearOnly = /^\d{4}$/;
   if (yearOnly.test(start) && yearOnly.test(end) && start.slice(0, 2) === end.slice(0, 2)) {
     return `${start} – ${end.slice(2)}`;

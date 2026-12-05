@@ -14,11 +14,11 @@ export const contentType = "image/png";
 */
 const font = (file: string) => readFile(join(process.cwd(), "src/app/og", file));
 
-const PAPER = "#F7F5F0";
-const INK = "#1A1916";
-const INK_2 = "#4F4B44";
-const INK_3 = "#6E695F";
-const RULE = "#CBC6BB";
+const PAPER = "#F5F7F8";
+const INK = "#20272D";
+const INK_2 = "#46535D";
+const INK_3 = "#65737D";
+const RULE = "#C4CFD5";
 
 /**
  * The headline as word boxes (satori lays out flex boxes, not inline runs),
