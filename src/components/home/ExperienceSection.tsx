@@ -1,109 +1,104 @@
-"use client";
-
 import Link from "next/link";
-import { useId, useState } from "react";
 import { experience, experienceGroups } from "@/content/experience";
-import type { Experience, ExperienceGroup } from "@/content/types";
-import { formatRange } from "@/lib/format";
-import { ArrowRight, ChevronDown } from "../Icons";
+import type { DateRange, Experience } from "@/content/types";
+import { formatDate } from "@/lib/format";
 import { Rich } from "../Rich";
+import { SectionHead } from "../SectionHead";
 import styles from "./ExperienceSection.module.css";
 
-function initials(org: string) {
-  const words = org.replace(/[^A-Za-z\s-]/g, "").split(/[\s-]+/).filter(Boolean);
-  if (org.length <= 5) return org.slice(0, 4);
-  return words
-    .filter((w) => w[0] === w[0].toUpperCase())
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("");
+/**
+ * Journal-style ranges for the ledger margin:
+ *   2023 → 2024           "2023 – 24"
+ *   May 2024 → Oct 2024   "May – Oct 2024"
+ *   Oct 2025 → May 2026   "Oct 2025 – May 2026"
+ *   May 2026 → present    "May 2026 – Present"
+ */
+function ledgerRange({ start, end }: DateRange): string {
+  if (!end || end === start) return formatDate(start).replace("Sept", "Sep");
+  // en-GB writes "Sept"; journals and the mono column want three letters
+  const s = formatDate(start).replace("Sept", "Sep");
+  const e = formatDate(end).replace("Sept", "Sep");
+  const yearOnly = /^\d{4}$/;
+  if (yearOnly.test(start) && yearOnly.test(end) && start.slice(0, 2) === end.slice(0, 2)) {
+    return `${start} – ${end.slice(2)}`;
+  }
+  const [sm, sy] = s.split(" ");
+  const [em, ey] = e.split(" ");
+  if (sy && ey && sy === ey) return `${sm} – ${em} ${ey}`;
+  return `${s} – ${e}`;
 }
 
-const shortOrg: Record<string, string> = {
-  "Indian Space Research Organisation": "ISRO",
-  "Defence Research and Development Organisation": "DRDO",
-  "CSIR-Indian Institute of Chemical Technology": "IICT",
-};
+function Entry({ e }: { e: Experience }) {
+  const quiet = e.unit || e.supervisor;
 
-function Row({ e, open, onToggle }: { e: Experience; open: boolean; onToggle: () => void }) {
-  const id = useId();
-  const hasDetails = e.points.length > 0;
-  const mono = shortOrg[e.org] ?? initials(e.org);
   return (
-    <li className={styles.row} data-open={open}>
-      <button
-        type="button"
-        className={styles.head}
-        aria-expanded={hasDetails ? open : undefined}
-        aria-controls={hasDetails ? id : undefined}
-        onClick={hasDetails ? onToggle : undefined}
-        disabled={!hasDetails}
-      >
-        <span className={styles.mono} data-group={e.group} aria-hidden>
-          {mono}
-        </span>
-        <span className={styles.who}>
-          <span className={styles.org}>{e.org}</span>
-          <span className={styles.role}>{e.role}</span>
-        </span>
-        <span className={`${styles.date} tabular`}>{e.period ? formatRange(e.period) : ""}</span>
-        {hasDetails && <ChevronDown className={styles.chev} />}
-      </button>
-      {hasDetails && (
-        <div id={id} className={styles.panel} hidden={!open}>
-          <div className={styles.panelInner}>
-            {(e.unit || e.supervisor) && (
-              <p className={styles.sub}>
-                {[e.unit, e.supervisor ? `Supervisor: ${e.supervisor}` : null].filter(Boolean).join(". ")}
-              </p>
+    <li id={`exp-${e.id}`} className={`grid ${styles.row}`} data-compact={e.points.length === 0 || undefined}>
+      <p className={`g-margin ${styles.margin}`}>
+        {e.period && <span className={`meta ${styles.dates}`}>{ledgerRange(e.period)}</span>}
+        {e.place && <span className="label">{e.place}</span>}
+      </p>
+
+      <div className={`g-main ${styles.main}`}>
+        <h4 className={`h3 ${styles.org}`}>{e.org}</h4>
+        <p className={styles.role}>{e.role}</p>
+        {quiet && (
+          <p className={`small ${styles.quiet}`}>
+            {e.unit}
+            {e.supervisor && (
+              <>
+                {e.unit ? ", supervised by " : "Supervised by "}
+                <span className={styles.nowrap}>{e.supervisor}</span>
+              </>
             )}
-            <ul className={styles.points}>
-              {e.points.map((p) => (
-                <li key={p}>
-                  <Rich>{p}</Rich>
-                </li>
-              ))}
-            </ul>
-            {e.research && (
-              <Link href={`/research/${e.research}`} className={styles.more}>
-                Read the research <ArrowRight />
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
+          </p>
+        )}
+
+        {e.points.length > 0 && (
+          <ul className={`small ${styles.points}`}>
+            {e.points.map((pt) => (
+              <li key={pt}>
+                <Rich>{pt}</Rich>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {e.research && (
+          <Link className={`action ${styles.note}`} href={`/research/${e.research}`}>
+            Research note <span aria-hidden>→</span>
+            <span className="visually-hidden">: {e.org}</span>
+          </Link>
+        )}
+      </div>
     </li>
   );
 }
 
+/**
+ * 3 Experience: a ledger, always open. Dates and place in the margin; organisation,
+ * role and what was done in the main column, so the page scans like a CV.
+ */
 export function ExperienceSection() {
-  const [group, setGroup] = useState<ExperienceGroup | "all">("all");
-  const [open, setOpen] = useState<string | null>("isro-nrsc");
-  const shown = experience.filter((e) => group === "all" || e.group === group);
-  const tabs = [{ id: "all" as const, label: "All" }, ...experienceGroups];
-
   return (
-    <section id="experience" className="section container" aria-labelledby="exp-title">
-      <header className="section-head">
-        <p className="section-label">Experience</p>
-        <h2 id="exp-title" className="section-title">
-          Eight internships and roles across research labs, industry and education
-        </h2>
-      </header>
+    <section id="experience" className="page section" aria-labelledby="experience-title">
+      <SectionHead num="3" id="experience-title" title="Experience" />
 
-      <div className={styles.tabs} role="group" aria-label="Filter experience">
-        {tabs.map((t) => (
-          <button key={t.id} type="button" aria-pressed={group === t.id} onClick={() => setGroup(t.id)}>
-            {t.id === "leadership" ? "Leadership" : t.label}
-          </button>
-        ))}
-      </div>
-
-      <ul className={`card ${styles.list}`}>
-        {shown.map((e) => (
-          <Row key={e.id} e={e} open={open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />
-        ))}
-      </ul>
+      {experienceGroups.map((g) => {
+        const items = experience.filter((e) => e.group === g.id);
+        if (items.length === 0) return null;
+        return (
+          <div key={g.id} className={styles.group} role="group" aria-labelledby={`exp-group-${g.id}`}>
+            <h3 id={`exp-group-${g.id}`} className={`grid ${styles.groupHead}`}>
+              <span className="g-margin label">{g.label}</span>
+            </h3>
+            <ol className={styles.list}>
+              {items.map((e) => (
+                <Entry key={e.id} e={e} />
+              ))}
+            </ol>
+          </div>
+        );
+      })}
     </section>
   );
 }

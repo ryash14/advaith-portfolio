@@ -1,196 +1,308 @@
 "use client";
 
 import { useRef } from "react";
-import { lerp, noise2, useCanvas, type Frame } from "./useCanvas";
+import { clamp, lerp, noise2, useCanvas, type Frame } from "./useCanvas";
+import { accent, clearPlate, hash1, hline, ink, measure, neatline, text, vline } from "./kit";
 import styles from "./visuals.module.css";
 
-let cachedFont = "";
-const bodyFont = () => (cachedFont ||= getComputedStyle(document.body).fontFamily);
-
 /*
- * Illustration (not data): ships on a SAR-like sea. A satellite swath sweeps
- * across; detections are matched to AIS tracks, whose positions are propagated
- * to the image time with an uncertainty ellipse. Ships with no AIS are flagged.
+ * Schematic, not data. A SAR image of open sea builds up as the swath scans
+ * across. Ships broadcasting AIS are known everywhere: their reports trail
+ * behind them. When the scan reaches a ship it is detected; an AIS ship's
+ * reported track is propagated to image time as an uncertainty ellipse, and
+ * the detection inside it is matched. A detection with no AIS behind it is
+ * a dark vessel, flagged in the accent.
  */
 
-type Ship = { x: number; y: number; vx: number; vy: number; ais: boolean; seed: number };
+type Ship = { x: number; y: number; vx: number; vy: number; ais: boolean; big: boolean };
 
+// positions in unit coordinates of the image; velocities in units per second
 const SHIPS: Ship[] = [
-  { x: 0.12, y: 0.28, vx: 0.012, vy: 0.004, ais: true, seed: 1 },
-  { x: 0.34, y: 0.62, vx: 0.01, vy: -0.006, ais: true, seed: 2 },
-  { x: 0.52, y: 0.22, vx: -0.006, vy: 0.008, ais: false, seed: 3 },
-  { x: 0.66, y: 0.7, vx: 0.008, vy: 0.002, ais: true, seed: 4 },
-  { x: 0.82, y: 0.42, vx: -0.01, vy: -0.004, ais: true, seed: 5 },
-  { x: 0.24, y: 0.84, vx: 0.006, vy: -0.002, ais: false, seed: 6 },
-  { x: 0.9, y: 0.78, vx: -0.004, vy: -0.008, ais: true, seed: 7 },
-  { x: 0.46, y: 0.44, vx: 0.004, vy: 0.009, ais: true, seed: 8 },
+  { x: 0.12, y: 0.3, vx: 0.006, vy: 0.002, ais: true, big: true },
+  { x: 0.29, y: 0.5, vx: -0.004, vy: -0.003, ais: false, big: false },
+  { x: 0.45, y: 0.24, vx: 0.005, vy: 0.003, ais: true, big: false },
+  { x: 0.56, y: 0.74, vx: -0.006, vy: 0.002, ais: false, big: true },
+  { x: 0.72, y: 0.3, vx: -0.005, vy: 0.004, ais: true, big: false },
+  { x: 0.8, y: 0.66, vx: 0.004, vy: -0.004, ais: true, big: true },
+  { x: 0.93, y: 0.42, vx: -0.004, vy: -0.002, ais: true, big: false },
 ];
 
-const SWEEP = 7; // seconds per pass
-const CYAN = "110,226,255";
-const AMBER = "255,184,77";
+const SWEEP = 10; // seconds per cycle
+const SCAN = 7.6; // of which the scan takes this long, then holds, then fades
+const STILL = SCAN * 0.7; // most ships imaged, both dark vessels flagged, scan still visible
 
-function wrap(v: number) {
-  return ((v % 1) + 1) % 1;
+/** Warm grey SAR amplitude ramp, from calm sea to bright return. */
+function speckleLayer(w: number, h: number): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  const g = c.getContext("2d")!;
+  const img = g.createImageData(c.width, c.height);
+  const d = img.data;
+  let seed = 7;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let y = 0; y < c.height; y++) {
+    for (let x = 0; x < c.width; x++) {
+      // wind streaks: low-frequency texture stretched along one direction
+      const u = x * 0.9 + y * 0.45;
+      const v = -x * 0.45 + y * 0.9;
+      const mean = 0.12 + noise2(u * 0.006, v * 0.03) * 0.2 + noise2(x * 0.015, y * 0.015) * 0.08;
+      // three-look speckle: mean of three exponential draws
+      const look = -(Math.log(rnd() + 1e-6) + Math.log(rnd() + 1e-6) + Math.log(rnd() + 1e-6)) / 3;
+      const a = Math.sqrt(clamp(mean * look, 0, 1.4)); // amplitude
+      const i = (y * c.width + x) * 4;
+      d[i] = 30 + a * 64;
+      d[i + 1] = 29 + a * 61;
+      d[i + 2] = 26 + a * 55;
+      d[i + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  return c;
+}
+
+/** Corner brackets around a detection. */
+function brackets(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, l: number) {
+  const x0 = Math.round(x - r) + 0.5;
+  const y0 = Math.round(y - r) + 0.5;
+  const x1 = Math.round(x + r) + 0.5;
+  const y1 = Math.round(y + r) + 0.5;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0 + l);
+  ctx.lineTo(x0, y0);
+  ctx.lineTo(x0 + l, y0);
+  ctx.moveTo(x1 - l, y0);
+  ctx.lineTo(x1, y0);
+  ctx.lineTo(x1, y0 + l);
+  ctx.moveTo(x1, y1 - l);
+  ctx.lineTo(x1, y1);
+  ctx.lineTo(x1 - l, y1);
+  ctx.moveTo(x0 + l, y1);
+  ctx.lineTo(x0, y1);
+  ctx.lineTo(x0, y1 - l);
+  ctx.stroke();
+}
+
+/** A label on a short leader from (x, y), placed toward the side with room. */
+function leader(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, r: number, right0: number, colour: string) {
+  const lw = measure(ctx, s);
+  const right = x + r + 22 + lw < right0 - 4;
+  const sx = right ? x + r : x - r;
+  const ex = right ? sx + 8 : sx - 8;
+  const ey = y - r - 6;
+  ctx.strokeStyle = colour;
+  ctx.beginPath();
+  ctx.moveTo(Math.round(sx) + 0.5, Math.round(y - r) + 0.5);
+  ctx.lineTo(Math.round(ex) + 0.5, Math.round(ey) + 0.5);
+  ctx.lineTo(Math.round(ex + (right ? 6 : -6)) + 0.5, Math.round(ey) + 0.5);
+  ctx.stroke();
+  text(ctx, s, right ? ex + 9 : ex - 9, ey + 4, { colour, align: right ? "left" : "right" });
 }
 
 export function MaritimeVisual() {
   const speckle = useRef<HTMLCanvasElement | null>(null);
 
   const ref = useCanvas(
-    ({ ctx, w, h, t }: Frame) => {
-      // Sea with SAR-like speckle (pre-rendered once per size)
-      if (!speckle.current || speckle.current.width !== Math.round(w) || speckle.current.height !== Math.round(h)) {
-        const c = document.createElement("canvas");
-        c.width = Math.max(1, Math.round(w));
-        c.height = Math.max(1, Math.round(h));
-        const g = c.getContext("2d")!;
-        const img = g.createImageData(c.width, c.height);
-        for (let i = 0; i < img.data.length; i += 4) {
-          const p = i / 4;
-          const x = p % c.width;
-          const y = Math.floor(p / c.width);
-          const n = noise2(x * 0.012, y * 0.012) * 0.5 + noise2(x * 0.05, y * 0.05) * 0.25;
-          const s = Math.random() * 18 + n * 26;
-          img.data[i] = 6 + s * 0.35;
-          img.data[i + 1] = 16 + s * 0.55;
-          img.data[i + 2] = 30 + s * 0.8;
-          img.data[i + 3] = 255;
-        }
-        g.putImageData(img, 0, 0);
-        speckle.current = c;
-      }
-      ctx.drawImage(speckle.current, 0, 0, w, h);
-
-      // Swath sweeping left to right, slightly tilted
-      const k = (t % SWEEP) / SWEEP;
-      const sx = lerp(-0.25, 1.25, k) * w;
-      const tilt = h * 0.18;
-      const band = Math.max(70, w * 0.12);
-      const grad = ctx.createLinearGradient(sx - band, 0, sx + band, 0);
-      grad.addColorStop(0, `rgba(${CYAN},0)`);
-      grad.addColorStop(0.5, `rgba(${CYAN},0.10)`);
-      grad.addColorStop(1, `rgba(${CYAN},0)`);
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(sx - band - tilt, 0);
-      ctx.lineTo(sx + band - tilt, 0);
-      ctx.lineTo(sx + band + tilt, h);
-      ctx.lineTo(sx - band + tilt, h);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = `rgba(${CYAN},0.35)`;
+    ({ ctx, w, h, t, pointer, dark }: Frame) => {
+      clearPlate(ctx, w, h, dark);
       ctx.lineWidth = 1;
+
+      // ---- Layout: header row, image inside a neatline, legend row --------
+      const pad = Math.round(clamp(w * 0.035, 14, 28));
+      const narrow = w < 480;
+      const yHead = pad + 8;
+      const yFoot = h - pad + 1;
+      const x0 = pad;
+      const x1 = w - pad;
+      const y0 = yHead + 10;
+      const y1 = yFoot - 18;
+      const mw = x1 - x0;
+      const mh = y1 - y0;
+      const unit = Math.min(mw, mh * 1.6);
+
+      if (!speckle.current || speckle.current.width !== Math.round(mw) || speckle.current.height !== Math.round(mh)) {
+        speckle.current = speckleLayer(mw, mh);
+      }
+
+      const tc = t % SWEEP;
+      const k = clamp(tc / SCAN);
+      const fade = tc > SWEEP - 0.8 ? clamp((SWEEP - tc) / 0.8) : 1;
+      const tilt = mh * 0.14;
+      const scanX0 = x0 - tilt;
+      const scanX1 = x1 + tilt;
+      // the scan line's x at height y, for scan progress kk
+      const scanAt = (y: number, kk: number) => lerp(scanX0, scanX1, kk) + tilt * (1 - (2 * (y - y0)) / mh);
+      const sx = lerp(scanX0, scanX1, k);
+
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(sx - tilt, 0);
-      ctx.lineTo(sx + tilt, h);
-      ctx.stroke();
+      ctx.rect(x0, y0, mw, mh);
+      ctx.clip();
 
-      const sweepXAt = (y: number) => sx - tilt + (2 * tilt * y) / h;
+      // ---- The image: speckle behind the scan line ------------------------
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(sx + tilt, y0);
+      ctx.lineTo(sx - tilt, y1);
+      ctx.lineTo(x0, y1);
+      ctx.closePath();
+      ctx.clip();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(speckle.current, x0, y0, mw, mh);
+      ctx.restore();
 
-      for (const s of SHIPS) {
-        const x = wrap(s.x + s.vx * t) * w;
-        const y = wrap(s.y + s.vy * t) * h;
-        const ang = Math.atan2(s.vy * h, s.vx * w);
+      if (k > 0 && k < 1) {
+        ctx.strokeStyle = ink.mid;
+        ctx.beginPath();
+        ctx.moveTo(sx + tilt, y0);
+        ctx.lineTo(sx - tilt, y1);
+        ctx.stroke();
+      }
 
-        // AIS track (past reports) and predicted uncertainty ellipse
+      // ---- Ships ----------------------------------------------------------
+      let hover: { x: number; y: number; ship: Ship; imaged: boolean } | null = null;
+      let detected = 0;
+      let dark0 = 0;
+      const b = Math.round(clamp(unit * 0.034, 8, 12));
+      for (let n = 0; n < SHIPS.length; n++) {
+        const s = SHIPS[n];
+        const px0 = (time: number) => x0 + (s.x + s.vx * time) * mw;
+        const py0 = (time: number) => y0 + (s.y + s.vy * time) * mh;
+        const x = px0(tc);
+        const y = py0(tc);
+        const ang = Math.atan2(s.vy * mh, s.vx * mw);
+        const cos = Math.cos(ang);
+        const sin = Math.sin(ang);
+
+        // Image time: when the scan line crossed this ship (fixed-point steps).
+        let ti = tc;
+        for (let i = 0; i < 3; i++) {
+          const kk = clamp((px0(ti) - tilt * (1 - (2 * (py0(ti) - y0)) / mh) - scanX0) / (scanX1 - scanX0));
+          ti = kk * SCAN;
+        }
+        const ix = px0(ti);
+        const iy = py0(ti);
+        const imaged = tc >= ti && scanAt(iy, k) >= ix;
+
+        // AIS: periodic reports trailing the ship, joined by a dotted hairline.
         if (s.ais) {
-          ctx.strokeStyle = `rgba(${CYAN},0.45)`;
-          ctx.setLineDash([2, 4]);
+          const step = unit * 0.05;
+          ctx.strokeStyle = ink.faint;
+          ctx.setLineDash([1, 3]);
           ctx.beginPath();
-          ctx.moveTo(x - Math.cos(ang) * 70, y - Math.sin(ang) * 70);
+          ctx.moveTo(x - cos * step * 4.5, y - sin * step * 4.5);
           ctx.lineTo(x, y);
           ctx.stroke();
           ctx.setLineDash([]);
-          for (let i = 1; i <= 3; i++) {
-            ctx.fillStyle = `rgba(${CYAN},${0.2 + i * 0.12})`;
+          for (let r = 1; r <= 4; r++) {
+            const d = step * r;
+            ctx.strokeStyle = r === 1 ? ink.strong : r === 2 ? ink.label : r === 3 ? ink.mid : ink.faint;
             ctx.beginPath();
-            ctx.arc(x - Math.cos(ang) * 22 * i, y - Math.sin(ang) * 22 * i, 1.6, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.arc(x - cos * d, y - sin * d, 1.8, 0, Math.PI * 2);
+            ctx.stroke();
           }
-          ctx.save();
-          ctx.translate(x + Math.cos(ang) * 10, y + Math.sin(ang) * 10);
-          ctx.rotate(ang);
-          ctx.strokeStyle = `rgba(${CYAN},0.55)`;
+          // latest report and its heading
+          ctx.strokeStyle = ink.mid;
           ctx.beginPath();
-          ctx.ellipse(0, 0, 22, 10, 0, 0, Math.PI * 2);
+          ctx.moveTo(x + cos * 4, y + sin * 4);
+          ctx.lineTo(x + cos * 11, y + sin * 11);
+          ctx.stroke();
+          ctx.fillStyle = ink.strong;
+          ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 3, 3);
+        }
+
+        if (!imaged) {
+          if (s.ais && pointer && Math.hypot(pointer.x - x, pointer.y - y) < 18) hover = { x, y, ship: s, imaged };
+          continue;
+        }
+        detected++;
+
+        // The SAR return at its image-time position: a bright core, and
+        // faint cross-shaped sidelobes on the larger ships.
+        ctx.globalAlpha = fade;
+        const len = s.big ? 5 : 3.5;
+        ctx.strokeStyle = "rgba(248,246,240,0.96)";
+        ctx.lineWidth = s.big ? 2.2 : 1.8;
+        ctx.beginPath();
+        ctx.moveTo(ix - cos * len, iy - sin * len);
+        ctx.lineTo(ix + cos * len, iy + sin * len);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        if (s.big) {
+          ctx.strokeStyle = ink.faint;
+          hline(ctx, ix - 15, ix + 15, iy);
+          vline(ctx, ix, iy - 10, iy + 10);
+        }
+
+        if (s.ais) {
+          // The AIS track propagated to image time: an uncertainty ellipse along the heading.
+          const off = (hash1(n) - 0.5) * 5;
+          ctx.save();
+          ctx.translate(ix + cos * 2 - sin * off, iy + sin * 2 + cos * off);
+          ctx.rotate(ang);
+          ctx.strokeStyle = ink.mid;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, b * 2.1, b * 1.05, 0, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
+          ctx.strokeStyle = ink.strong;
+          brackets(ctx, ix, iy, b * 0.7, 3);
+        } else {
+          dark0++;
+          ctx.strokeStyle = accent;
+          brackets(ctx, ix, iy, b, 4);
+          leader(ctx, "no AIS", ix, iy, b, x1, accent);
         }
-
-        // The vessel itself: a bright SAR return with a faint wake
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(ang);
-        const wake = ctx.createLinearGradient(-36, 0, 0, 0);
-        wake.addColorStop(0, "rgba(200,230,255,0)");
-        wake.addColorStop(1, "rgba(200,230,255,0.25)");
-        ctx.fillStyle = wake;
-        ctx.beginPath();
-        ctx.moveTo(0, -2);
-        ctx.lineTo(-36, -6);
-        ctx.lineTo(-36, 6);
-        ctx.lineTo(0, 2);
-        ctx.fill();
-        ctx.fillStyle = "rgba(240,248,255,0.95)";
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 6, 2.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Detection: appears once the swath has passed this ship
-        const passed = sweepXAt(y) > x;
-        if (passed) {
-          const age = (sweepXAt(y) - x) / w;
-          const a = Math.max(0, 1 - age * 1.4);
-          if (a > 0) {
-            const col = s.ais ? CYAN : AMBER;
-            const b = 13;
-            ctx.strokeStyle = `rgba(${col},${a})`;
-            ctx.lineWidth = 1.5;
-            corners(ctx, x - b, y - b, b * 2, b * 2, 5);
-            if (!s.ais) {
-              ctx.font = "600 10px " + bodyFont();
-              ctx.fillStyle = `rgba(${col},${a})`;
-              ctx.fillText("No AIS", x + b + 4, y - b + 8);
-            }
-          }
-        }
+        ctx.globalAlpha = 1;
+        if (pointer && Math.hypot(pointer.x - ix, pointer.y - iy) < 18) hover = { x: ix, y: iy, ship: s, imaged };
       }
+
+      if (hover && hover.ship.ais) {
+        leader(ctx, hover.imaged ? "AIS, matched" : "AIS", hover.x, hover.y, hover.imaged ? b * 0.7 : 5, x1, ink.strong);
+      }
+      ctx.restore(); // image clip
+      neatline(ctx, x0, y0, x1, y1);
+
+      // ---- Header: what this is, and a running count ----------------------
+      text(ctx, narrow ? "SAR, one pass" : "SAR image, one pass", x0, yHead);
+      const dw = text(ctx, String(dark0), x1, yHead, { align: "right", colour: accent });
+      const nw = text(ctx, "no AIS ", x1 - dw, yHead, { align: "right", colour: accent });
+      const cw = text(ctx, String(detected), x1 - dw - nw - 14, yHead, { align: "right", colour: ink.strong });
+      text(ctx, "detected ", x1 - dw - nw - 14 - cw, yHead, { align: "right" });
+
+      // ---- Legend ---------------------------------------------------------
+      let lx = x0;
+      const ly = yFoot - 4;
+      for (let i = 0; i < 3; i++) {
+        ctx.strokeStyle = i === 2 ? ink.strong : i === 1 ? ink.label : ink.mid;
+        ctx.beginPath();
+        ctx.arc(lx + 2 + i * 6, ly, 1.8, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      lx += 22;
+      lx += text(ctx, narrow ? "AIS" : "AIS reports", lx, yFoot) + 14;
+      ctx.strokeStyle = ink.label;
+      ctx.beginPath();
+      ctx.ellipse(lx + 8, ly, 8, 4, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      lx += 22;
+      lx += text(ctx, narrow ? "predicted" : "predicted at image time", lx, yFoot) + 14;
+      ctx.strokeStyle = ink.strong;
+      brackets(ctx, lx + 4, ly, 4, 2);
+      lx += 14;
+      text(ctx, "detection", lx, yFoot);
     },
-    { stillAt: SWEEP * 0.62 },
+    { stillAt: STILL },
   );
 
   return (
-    <div className={styles.frame} data-tone="dark">
-      <canvas ref={ref} className={styles.canvas} aria-hidden />
-      <div className={styles.overlay}>
-        <span className={styles.legend}>
-          <span>
-            <i className={styles.dotCyan} /> AIS match
-          </span>
-          <span>
-            <i className={styles.dotAmber} /> No AIS broadcast
-          </span>
-        </span>
-      </div>
+    <div className={styles.frame}>
+      <canvas ref={ref} className={`${styles.canvas} ${styles.interactive}`} aria-hidden />
     </div>
   );
-}
-
-function corners(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, l: number) {
-  ctx.beginPath();
-  ctx.moveTo(x, y + l);
-  ctx.lineTo(x, y);
-  ctx.lineTo(x + l, y);
-  ctx.moveTo(x + w - l, y);
-  ctx.lineTo(x + w, y);
-  ctx.lineTo(x + w, y + l);
-  ctx.moveTo(x + w, y + h - l);
-  ctx.lineTo(x + w, y + h);
-  ctx.lineTo(x + w - l, y + h);
-  ctx.moveTo(x + l, y + h);
-  ctx.lineTo(x, y + h);
-  ctx.lineTo(x, y + h - l);
-  ctx.stroke();
 }

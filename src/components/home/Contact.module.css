@@ -1,90 +1,61 @@
-.card {
-  position: relative;
+.body {
+  align-items: baseline;
+}
+
+.margin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.margin :global(.meta) {
+  line-height: 1.5;
+}
+
+.main {
   display: grid;
-  overflow: hidden;
-  background:
-    radial-gradient(90% 120% at 100% 100%, var(--accent-wash) 0%, transparent 60%),
-    var(--surface);
+  gap: var(--s-6);
 }
 
-.text {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  gap: 1rem;
-  padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+/* The one large sentence: between lede and display, set tight */
+.sentence {
+  max-width: 21em;
+  font-size: clamp(1.5rem, 1.05rem + 1.5vw, 2.25rem);
+  line-height: 1.24;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
 }
 
-.title {
-  font-size: var(--fs-2xl);
-  font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.12;
-  max-width: 18ch;
+.email {
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
 }
 
-.lede {
-  color: var(--text-2);
-  max-width: 30rem;
-}
-
-.actions {
+.links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--t-small);
 }
 
-.socials {
-  display: flex;
-  gap: 0.15rem;
-  margin-left: -0.5rem;
+.primary {
+  font-weight: 600;
 }
 
-.globe {
-  position: relative;
-  width: min(100%, 30rem);
-  margin: -2rem auto -6rem;
-}
-
-.place {
-  position: absolute;
-  left: 50%;
-  bottom: 8rem;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 99px;
-  background: var(--accent);
-}
-
-@media (min-width: 56rem) {
-  .card {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    min-height: 30rem;
+@media (max-width: 39.99rem) {
+  .margin {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s-3);
+    margin-bottom: var(--s-3);
   }
-  .globe {
-    width: 100%;
-    margin: 0 -3rem -9rem 0;
-    align-self: end;
-  }
-  .place {
-    bottom: 11rem;
+
+  .links > li {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
   }
 }

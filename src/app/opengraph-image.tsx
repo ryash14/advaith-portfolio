@@ -1,29 +1,50 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { profile } from "@/content/profile";
-import { unmark } from "@/components/Rich";
+import { SITE_URL, profile } from "@/content/profile";
 
 export const alt = `${profile.name}: ${profile.field}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const OVERPASS = 13;
-const words = (s?: string) => unmark(s ?? "").split(/\s+/).filter(Boolean);
+/*
+  Source Serif 4 as static TTF instances (satori reads neither WOFF2 nor
+  variable fonts): opsz 60 for the name, opsz 32 roman and italic for text.
+  Latin-only subsets, about 32 kB each, made from src/app/fonts with fontTools.
+*/
+const font = (file: string) => readFile(join(process.cwd(), "src/app/og", file));
 
-export default function OpengraphImage() {
-  // "I build [[...]], ..." -> highlight the bracketed phrase
-  const [before, phrase, after] = profile.headline.split(/\[\[(.+?)\]\]/);
-  const tokens: { text: string; hl?: boolean; tail?: string }[] = [
-    ...words(before).map((text) => ({ text })),
-    ...words(phrase).map((text) => ({ text, hl: true })),
-  ];
-  const rest = words(after);
-  // Keep trailing punctuation (", ") glued to the highlighted phrase.
-  if (rest[0] && /^[,.;:]$/.test(rest[0])) tokens[tokens.length - 1].tail = rest.shift();
-  else if (rest[0] && /^[,.;:]/.test(rest[0])) {
-    tokens[tokens.length - 1].tail = rest[0][0];
-    rest[0] = rest[0].slice(1);
-  }
-  tokens.push(...rest.filter(Boolean).map((text) => ({ text })));
+const PAPER = "#F7F5F0";
+const INK = "#1A1916";
+const INK_2 = "#4F4B44";
+const INK_3 = "#6E695F";
+const RULE = "#CBC6BB";
+
+/**
+ * The headline as word boxes (satori lays out flex boxes, not inline runs),
+ * with the [[phrase]] in italic as on the site.
+ */
+function headline() {
+  return profile.headline
+    .replace(/₂/g, "2")
+    .split(/\[\[(.+?)\]\]/)
+    .flatMap((part, i) => part.split(/\s+/).filter(Boolean).map((word) => ({ word, italic: i % 2 === 1 })))
+    .map(({ word, italic }, i) => (
+      <span key={i} style={{ marginRight: "0.25em", ...(italic ? { fontFamily: "Serif Italic", fontStyle: "italic" } : {}) }}>
+        {word}
+      </span>
+    ));
+}
+
+export default async function OpengraphImage() {
+  const [display, text, italic] = await Promise.all([
+    font("SourceSerif4-Display.ttf"),
+    font("SourceSerif4-Text.ttf"),
+    font("SourceSerif4-TextItalic.ttf"),
+  ]);
+  const host = SITE_URL.replace(/^https?:\/\//, "");
+  const smallCaps = { fontSize: 19, letterSpacing: 2.4, color: INK_3, textTransform: "uppercase" as const };
+
   return new ImageResponse(
     (
       <div
@@ -33,46 +54,63 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#fafaf8",
-          color: "#17181a",
-          padding: "72px 80px 64px",
+          background: PAPER,
+          color: INK,
+          fontFamily: "Serif",
+          padding: "84px 88px 72px",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#64656a" }}>{profile.name}</div>
-          <div style={{ display: "flex", flexWrap: "wrap", fontSize: 58, lineHeight: 1.18, letterSpacing: -1.4, marginTop: 28, maxWidth: 1000 }}>
-            {tokens.map((t, i) => (
-              <div key={i} style={{ display: "flex", marginRight: t.hl && tokens[i + 1]?.hl ? 0 : 14 }}>
-                <span
-                  style={
-                    t.hl
-                      ? { color: "#2450d3", background: "#eaeffd", padding: tokens[i + 1]?.hl ? "0 14px 0 6px" : "0 6px", borderRadius: `${tokens[i - 1]?.hl ? 0 : 10}px ${tokens[i + 1]?.hl ? 0 : 10}px ${tokens[i + 1]?.hl ? 0 : 10}px ${tokens[i - 1]?.hl ? 0 : 10}px`, marginLeft: tokens[i - 1]?.hl ? -6 : 0 }
-                      : {}
-                  }
-                >
-                  {t.text}
-                </span>
-                {t.tail ? <span>{t.tail}</span> : null}
-              </div>
-            ))}
+        {/* Margin column + main column, as on the site's grid */}
+        <div style={{ display: "flex" }}>
+          <div style={{ display: "flex", width: 236, flexShrink: 0, paddingTop: 28, paddingRight: 32, ...smallCaps, fontSize: 17, lineHeight: 1.5 }}>
+            {profile.field}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <div
+              style={{
+                fontFamily: "Serif Display",
+                fontSize: 66,
+                lineHeight: 1.06,
+                letterSpacing: -1.5,
+                maxWidth: 820,
+              }}
+            >
+              {profile.name}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                marginTop: 34,
+                fontSize: 33,
+                lineHeight: 1.36,
+                color: INK_2,
+                maxWidth: 800,
+              }}
+            >
+              {headline()}
+            </div>
           </div>
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
-          {Array.from({ length: 24 }, (_, h) => (
-            <div
-              key={h}
-              style={{
-                width: 34,
-                height: 34,
-                borderRadius: 10,
-                background: h === OVERPASS ? "#e0a100" : "#2450d3",
-                opacity: h === OVERPASS ? 1 : 0.18 + 0.6 * (1 - Math.abs(h - OVERPASS) / 14),
-              }}
-            />
-          ))}
+
+        <div style={{ display: "flex", borderTop: `1px solid ${RULE}`, paddingTop: 24 }}>
+          <div style={{ display: "flex", width: 236, flexShrink: 0, ...smallCaps, fontSize: 17, paddingTop: 4 }}>
+            {profile.city.name}
+          </div>
+          <div style={{ display: "flex", flex: 1, justifyContent: "space-between", fontSize: 24, color: INK_2 }}>
+            <div style={{ display: "flex" }}>{`${profile.now.role}, ${profile.now.org}`}</div>
+            <div style={{ display: "flex", color: INK_3 }}>{host}</div>
+          </div>
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Serif Display", data: display, style: "normal", weight: 400 },
+        { name: "Serif", data: text, style: "normal", weight: 400 },
+        { name: "Serif Italic", data: italic, style: "italic", weight: 400 },
+      ],
+    },
   );
 }

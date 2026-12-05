@@ -1,46 +1,68 @@
 import { links, profile } from "@/content/profile";
-import { GitHubIcon, LinkedInIcon, ScholarIcon } from "../Icons";
+import { CopyButton } from "../CopyButton";
 import { LiveClock } from "../LiveClock";
-import { CopyEmail } from "./CopyEmail";
-import { Globe } from "./Globe";
+import { SectionHead } from "../SectionHead";
 import styles from "./Contact.module.css";
 
-const NEW_DELHI: [number, number][] = [[28.6139, 77.209]];
+/** "UTC+5:30" for the profile's time zone, so readers abroad can work out the hour. */
+const offset = (
+  new Intl.DateTimeFormat("en-GB", { timeZone: profile.city.timeZone, timeZoneName: "shortOffset" })
+    .formatToParts(new Date())
+    .find((p) => p.type === "timeZoneName")?.value ?? ""
+).replace("GMT", "UTC");
 
+/**
+ * 7 Contact: one sentence with the address in it, then the plain links.
+ * The margin keeps the place and the local time.
+ */
 export function Contact() {
   return (
-    <section id="contact" className="section container" aria-labelledby="contact-title">
-      <div className={`card ${styles.card}`}>
-        <div className={styles.text}>
-          <p className="section-label">Contact</p>
-          <h2 id="contact-title" className={styles.title}>
-            Happy to talk about research, graduate study or anything satellites.
-          </h2>
-          <p className={styles.lede}>Email is the quickest way to reach me. I usually reply within a day.</p>
-          <div className={styles.actions}>
-            <CopyEmail email={profile.email} />
-            <a className="btn" href={links.cv.href}>
-              Download CV
-            </a>
-          </div>
-          <div className={styles.socials}>
-            <a className="icon-btn" href={links.linkedin.href} aria-label="LinkedIn">
-              <LinkedInIcon />
-            </a>
-            <a className="icon-btn" href={links.github.href} aria-label="GitHub">
-              <GitHubIcon />
-            </a>
-            <a className="icon-btn" href={links.semanticScholar.href} aria-label="Semantic Scholar">
-              <ScholarIcon />
-            </a>
-          </div>
-        </div>
-        <div className={styles.globe}>
-          <Globe location={profile.city.location} others={NEW_DELHI} />
-          <p className={styles.place}>
-            <span className={styles.dot} aria-hidden />
-            {profile.city.name}, India <LiveClock timeZone={profile.city.timeZone} className="tabular" /> IST
+    <section id="contact" className="page section" aria-labelledby="contact-title">
+      <SectionHead num="7" id="contact-title" title="Contact" />
+
+      <div className={`grid ${styles.body}`}>
+        <div className={`g-margin ${styles.margin}`}>
+          <p className="label">{profile.location}</p>
+          <p className="meta">
+            <LiveClock timeZone={profile.city.timeZone} /> IST
           </p>
+          <p className="meta">{offset}</p>
+        </div>
+
+        <div className={`g-wide ${styles.main}`}>
+          <p className={styles.sentence}>
+            To talk about research, graduate study or anything to do with satellites, write to me at{" "}
+            <a className={`link ${styles.email}`} href={links.email.href}>
+              {profile.email}
+            </a>
+            .
+          </p>
+
+          <ul className={styles.links} aria-label="Contact links">
+            <li>
+              <CopyButton text={profile.email} label="Copy email" copiedLabel="Copied" />
+            </li>
+            <li>
+              <a className={`link ${styles.primary}`} href={links.cv.href}>
+                Curriculum vitae<span className="ink-3"> (PDF)</span>
+              </a>
+            </li>
+            <li>
+              <a className="link ext" href={links.semanticScholar.href}>
+                Semantic Scholar
+              </a>
+            </li>
+            <li>
+              <a className="link ext" href={links.github.href}>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a className="link ext" href={links.linkedin.href}>
+                LinkedIn
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

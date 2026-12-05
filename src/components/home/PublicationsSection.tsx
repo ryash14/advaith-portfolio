@@ -1,173 +1,204 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { manuscripts, presentations, publications } from "@/content/publications";
-import type { Manuscript, Publication } from "@/content/types";
-import { doiUrl, formatDate, toBibtex } from "@/lib/format";
-import { ArrowUpRight, CheckIcon, CopyIcon } from "../Icons";
+import { formatDate, isoDate } from "@/lib/format";
+import { PublicationRow, type PublicationItem } from "../PublicationRow";
 import { Rich } from "../Rich";
+import { SectionHead } from "../SectionHead";
 import styles from "./PublicationsSection.module.css";
 
-type Row = { kind: "pub"; item: Publication } | { kind: "ms"; item: Manuscript };
-
-const rows: Row[] = [
-  ...publications.map((item) => ({ kind: "pub" as const, item })),
-  ...manuscripts.map((item) => ({ kind: "ms" as const, item })),
-];
-
-const filters = [
+/* ------------------------------------------------------------------
+   Filter state lives in the URL (?pubs=first-author), read through
+   useSyncExternalStore so the server renders "all" and the client
+   picks up a shared link without a scroll jump or a hydration mismatch.
+   ------------------------------------------------------------------ */
+const FILTERS = [
   { id: "all", label: "All", test: () => true },
-  { id: "published", label: "Peer-reviewed", test: (r: Row) => r.kind === "pub" },
-  { id: "progress", label: "In progress", test: (r: Row) => r.kind === "ms" },
-  { id: "first", label: "First author", test: (r: Row) => r.item.role === "First author" },
+  { id: "peer-reviewed", label: "Peer-reviewed", test: (i: PublicationItem) => i.kind === "publication" },
+  { id: "in-progress", label: "In progress", test: (i: PublicationItem) => i.kind === "manuscript" },
+  { id: "first-author", label: "First author", test: (i: PublicationItem) => i.data.role === "First author" },
 ] as const;
 
-type FilterId = (typeof filters)[number]["id"];
+type FilterId = (typeof FILTERS)[number]["id"];
 
-function CopyBib({ pub }: { pub: Publication }) {
-  const [done, setDone] = useState(false);
-  return (
-    <button
-      type="button"
-      className={styles.action}
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(toBibtex(pub));
-          setDone(true);
-          window.setTimeout(() => setDone(false), 1800);
-        } catch {}
-      }}
-    >
-      {done ? <CheckIcon /> : <CopyIcon />}
-      <span aria-live="polite">{done ? "Copied" : "BibTeX"}</span>
-    </button>
-  );
+const PARAM = "pubs";
+const CHANGE = "pubs-filter-change";
+
+const isFilter = (v: string | null): v is FilterId => FILTERS.some((f) => f.id === v);
+
+function readFilter(): FilterId {
+  const v = new URLSearchParams(window.location.search).get(PARAM);
+  return isFilter(v) ? v : "all";
 }
 
-function Authors({ pub }: { pub: Publication }) {
-  return (
-    <p className={styles.authors}>
-      {pub.authors.map((a, i) => (
-        <span key={a.name}>
-          {a.self ? <strong>{a.name}</strong> : a.name}
-          {i < pub.authors.length - 1 ? ", " : ""}
-        </span>
-      ))}
-    </p>
-  );
+function subscribe(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(CHANGE, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(CHANGE, onChange);
+  };
 }
+
+function writeFilter(id: FilterId) {
+  const url = new URL(window.location.href);
+  if (id === "all") url.searchParams.delete(PARAM);
+  else url.searchParams.set(PARAM, id);
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event(CHANGE));
+}
+
+/* ------------------------------------------------------------------ */
+
+const groups: { id: string; label: string; items: PublicationItem[] }[] = [
+  {
+    id: "peer-reviewed",
+    label: "Peer-reviewed",
+    items: publications.map((data) => ({ kind: "publication" as const, data })),
+  },
+  {
+    id: "manuscripts",
+    label: "Manuscripts",
+    items: manuscripts.map((data) => ({ kind: "manuscript" as const, data })),
+  },
+];
+
+const allItems = groups.flatMap((g) => g.items);
+const total = allItems.length;
 
 export function PublicationsSection() {
-  const [filter, setFilter] = useState<FilterId>("all");
-  const test = filters.find((f) => f.id === filter)!.test;
-  const shown = rows.filter(test);
+  const filter = useSyncExternalStore(subscribe, readFilter, () => "all" as const);
+  const test = FILTERS.find((f) => f.id === filter)!.test;
+  const shown = groups.reduce((n, g) => n + g.items.filter(test).length, 0);
+
+  const tabs = useRef<HTMLDivElement>(null);
+
+  // Slide the 1px accent rule under the active label. Measured, not guessed,
+  // so it follows the real text width; transitions switch on after the first frame.
+  useLayoutEffect(() => {
+    const el = tabs.current;
+    if (!el) return;
+    const place = () => {
+      const active = el.querySelector<HTMLElement>("[data-active]");
+      if (!active) return;
+      const a = active.getBoundingClientRect();
+      el.style.setProperty("--x", `${a.left - el.getBoundingClientRect().left + el.scrollLeft}px`);
+      el.style.setProperty("--w", `${a.width}`);
+      if (!el.dataset.measured) {
+        el.dataset.measured = "";
+        requestAnimationFrame(() => requestAnimationFrame(() => (el.dataset.ready = "")));
+      }
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    document.fonts?.ready.then(place);
+    return () => ro.disconnect();
+  }, [filter]);
+
+  // A deep link to a row the current filter hides: show everything, then land on it.
+  useEffect(() => {
+    const reveal = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const item = allItems.find((i) => `pub-${i.data.id}` === id);
+      const active = FILTERS.find((f) => f.id === readFilter())!;
+      if (!item || active.test(item)) return;
+      writeFilter("all");
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
+
+  // Keep the active tab in view when the bar scrolls horizontally on phones.
+  useEffect(() => {
+    const el = tabs.current;
+    const active = el?.querySelector<HTMLElement>("[data-active]");
+    if (!el || !active || el.scrollWidth <= el.clientWidth) return;
+    const left = active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
+    el.scrollTo({ left, behavior: "smooth" });
+  }, [filter]);
 
   return (
-    <section id="publications" className="section container" aria-labelledby="pub-title">
-      <header className="section-head">
-        <p className="section-label">Publications</p>
-        <h2 id="pub-title" className="section-title">
-          {publications.length} peer-reviewed papers, {manuscripts.length} more in progress
-        </h2>
-      </header>
+    <section id="publications" className="page section" aria-labelledby="publications-title">
+      <SectionHead num="2" id="publications-title" title="Publications" />
 
-      <div className={styles.toolbar} role="group" aria-label="Filter publications">
-        {filters.map((f) => {
-          const count = rows.filter(f.test).length;
-          return (
-            <button
-              key={f.id}
-              type="button"
-              className={styles.chip}
-              aria-pressed={filter === f.id}
-              onClick={() => setFilter(f.id)}
-            >
-              {f.label} <span className={styles.count}>{count}</span>
-            </button>
-          );
-        })}
+      <div className={`grid ${styles.controls}`}>
+        <p id="pubs-count" className={`g-margin meta ${styles.count}`} role="status">
+          <span className={styles.shown}>{shown}</span> of {total}
+          <span className="visually-hidden"> papers and manuscripts shown</span>
+        </p>
+        <div className={`g-main ${styles.scroller}`}>
+          <div ref={tabs} className={styles.tabs} role="radiogroup" aria-label="Filter publications">
+            {FILTERS.map((f) => (
+              <label key={f.id} className={styles.tab} data-active={f.id === filter || undefined}>
+                <input
+                  type="radio"
+                  name="pubs-filter"
+                  value={f.id}
+                  checked={f.id === filter}
+                  onChange={() => writeFilter(f.id)}
+                />
+                {f.label}
+              </label>
+            ))}
+            <span className={styles.indicator} aria-hidden />
+          </div>
+        </div>
       </div>
 
-      <ol className={`card ${styles.list}`}>
-        {shown.map((r) => (
-          <li key={r.item.id} className={styles.row}>
-            <div className={styles.when}>
-              {r.kind === "pub" ? <span className="tabular">{r.item.year}</span> : <span>{r.item.status ?? "In progress"}</span>}
-            </div>
-            <div className={styles.main}>
-              <h3 className={styles.title}>
-                {r.kind === "pub" ? (
-                  <a href={doiUrl(r.item.doi)}>
-                    <Rich>{r.item.title}</Rich>
-                  </a>
-                ) : (
-                  <Rich>{r.item.title}</Rich>
-                )}
-              </h3>
-              {r.kind === "pub" ? (
-                <>
-                  <Authors pub={r.item} />
-                  <p className={styles.venue}>
-                    <em>{r.item.venue}</em>
-                    {r.item.locator ? `, ${r.item.locator}` : ""}
-                    {r.item.conference ? `. ${r.item.conference}` : ""}
-                  </p>
-                </>
-              ) : (
-                r.item.summary && (
-                  <p className={styles.venue}>
-                    <Rich>{r.item.summary}</Rich>
-                  </p>
-                )
-              )}
-              <div className={styles.footer}>
-                <span className="pill" data-tone={r.item.role === "First author" ? "accent" : undefined}>
-                  {r.item.role}
-                </span>
-                {r.kind === "pub" ? (
-                  <span className="pill" data-tone="ok">
-                    Published{r.item.openAccess ? ", open access" : ""}
-                  </span>
-                ) : (
-                  r.item.status && (
-                    <span className="pill" data-tone="warn">
-                      {r.item.status}
-                    </span>
-                  )
-                )}
-                <span className={styles.actions}>
-                  {r.kind === "pub" && (
-                    <>
-                      <a className={styles.action} href={doiUrl(r.item.doi)}>
-                        DOI <ArrowUpRight />
-                      </a>
-                      <CopyBib pub={r.item} />
-                    </>
-                  )}
-                  {r.item.research && (
-                    <Link className={styles.action} href={`/research/${r.item.research}`}>
-                      Research page
-                    </Link>
-                  )}
-                </span>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+      {groups.map((g) => {
+        const count = g.items.filter(test).length;
+        return (
+          <section key={g.id} className={styles.group} aria-labelledby={`pubs-${g.id}`} hidden={count === 0}>
+            <h3 id={`pubs-${g.id}`} className={`grid ${styles.groupHead}`}>
+              <span className={`g-margin ${styles.groupLabel}`}>
+                <span className="label">{g.label}</span>
+                <span className="meta">{count}</span>
+              </span>
+            </h3>
+            <ol className={styles.list}>
+              {g.items.map((item) => (
+                <li key={item.data.id} hidden={!test(item)}>
+                  <PublicationRow item={item} headingLevel={4} />
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
 
-      <div className={styles.talks}>
-        <h3 className={styles.talksTitle}>Conference presentations</h3>
-        {presentations.map((p) => (
-          <p key={p.id} className={styles.talk}>
-            <span className="tabular muted">{formatDate(p.date)}</span>
-            <span>
-              <strong>{p.event}</strong>, {p.place}. <Rich>{p.topic}</Rich>.
+      {presentations.length > 0 && (
+        <section className={styles.group} aria-labelledby="pubs-presentations">
+          <h3 id="pubs-presentations" className={`grid ${styles.groupHead}`}>
+            <span className={`g-margin ${styles.groupLabel}`}>
+              <span className="label">Presentations</span>
+              <span className="meta">{presentations.length}</span>
             </span>
-          </p>
-        ))}
-      </div>
+          </h3>
+          <ol className={styles.list}>
+            {presentations.map((p) => (
+              <li key={p.id} id={`talk-${p.id}`} className={`grid ${styles.talk}`}>
+                <p className={`g-margin ${styles.talkMeta}`}>
+                  <time className="meta" dateTime={isoDate(p.date)}>
+                    {formatDate(p.date)}
+                  </time>
+                  <span className="label">{p.place}</span>
+                </p>
+                <div className="g-main">
+                  <p className={styles.event}>{p.event}</p>
+                  <p className={`small ${styles.topic}`}>
+                    <Rich>{p.topic}</Rich>
+                    {p.detail && <span className="ink-3">. {p.detail}</span>}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </section>
   );
 }

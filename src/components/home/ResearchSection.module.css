@@ -1,126 +1,235 @@
-.list {
-  display: grid;
-  gap: 1.25rem;
+/*
+  Each entry is one grid with three rows:
+    1  index        | title
+    2  facts        | outcome + link
+    3               | figure (main + aside)
+  Rows align on the first baseline, so "1.1" sits on the title's baseline and
+  the organisation on the outcome's first line.
+*/
+.list > li + li {
+  margin-top: var(--s-9);
 }
 
-.item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  overflow: hidden;
-  transition:
-    border-color 0.25s var(--ease),
-    box-shadow 0.3s var(--ease);
+.entry:global(.grid) {
+  align-items: baseline;
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--rule);
 }
 
-.item:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-card);
-}
-
-.media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  min-height: 15rem;
-  background: var(--surface-2);
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.5rem 1.4rem 1.6rem;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--text-2);
+.index {
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  line-height: 1;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .title {
-  font-size: var(--fs-xl);
+  font-size: clamp(1.25rem, 1.12rem + 0.4vw, 1.4375rem);
+  line-height: 1.26;
+  font-weight: 540;
+  letter-spacing: -0.012em;
+  max-width: 24em;
+}
+
+.titleLink {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--dur-2) var(--ease-out);
+}
+
+.titleLink:hover {
+  text-decoration-color: var(--ink-3);
+}
+
+/* Margin facts: organisation, dates, role, status */
+.facts {
+  display: grid;
+  gap: var(--s-1);
+  line-height: 1.45;
+}
+
+.org,
+.role,
+.status {
+  font-size: var(--t-label);
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.07em;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "case";
+}
+
+.org {
+  color: var(--ink-2);
   font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
 }
 
-.title a {
-  transition: color 0.2s var(--ease);
+.role,
+.status {
+  color: var(--ink-3);
+  text-wrap: balance;
 }
 
-.title a:hover {
-  color: var(--accent);
+.date {
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* An open-ended project carries the nav's 4px infrared square */
+.status[data-ongoing]::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 0.55em;
+  vertical-align: 0.2em;
+  background: var(--accent);
+}
+
+.body {
+  display: grid;
+  gap: var(--s-3);
 }
 
 .outcome {
-  color: var(--text-2);
-  font-size: var(--fs-md);
-  line-height: 1.6;
+  max-width: var(--measure);
+  color: var(--ink-2);
 }
 
-.outcome :global(mark.hl) {
-  font-weight: 500;
+.outcome em {
+  color: var(--ink);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
+/* The arrow sits outside the underline and nudges on hover */
 .more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 0.5rem;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--text);
+  font-size: var(--t-small);
 }
 
-.more svg {
-  transition: transform 0.25s var(--ease);
+.moreText {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule-strong);
+  transition: text-decoration-color var(--dur-2) var(--ease-out);
 }
 
-.more:hover {
-  color: var(--accent);
+.more:hover .moreText {
+  text-decoration-color: currentColor;
 }
 
-.more:hover svg {
-  transform: translateX(3px);
+.arrow {
+  position: relative;
+  left: 0;
+  color: var(--ink-3);
+  transition:
+    left var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
 }
 
-@media (min-width: 52rem) {
-  .item {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    min-height: 26rem;
+.more:hover .arrow {
+  left: 3px;
+  color: var(--ink);
+}
+
+.figure {
+  min-width: 0;
+  margin-top: var(--s-6);
+}
+
+@media (min-width: 40rem) {
+  .entry:global(.grid) {
+    row-gap: var(--s-3);
   }
 
-  .item[data-flip="true"] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  .index {
+    grid-area: 1 / margin;
   }
 
-  .item[data-flip="true"] .media {
-    order: 2;
+  .title {
+    grid-area: 1 / main;
   }
 
-  .media {
-    aspect-ratio: auto;
-    min-height: 100%;
+  /* Facts run down the margin beside the figure, so a long role never
+     pushes the plate away from its text */
+  .facts {
+    grid-row: 2 / span 2;
+    grid-column: margin;
+    align-self: baseline;
+    padding-right: var(--s-2);
   }
 
   .body {
-    padding: 2.25rem 2.25rem 2.25rem;
-    justify-content: center;
+    grid-area: 2 / main;
   }
 
-  .more {
-    margin-top: 0.75rem;
+  .figure {
+    grid-row: 3;
+    grid-column: main-start / aside-end;
+  }
+}
+
+/* Phones: one column. Index and organisation share a line, the rest of the
+   facts wrap beneath it, then title, outcome and figure. */
+@media (max-width: 39.99rem) {
+  .list > li + li {
+    margin-top: var(--s-8);
+  }
+
+  .entry:global(.grid) {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    row-gap: 0;
+    padding-top: var(--s-5);
+  }
+
+  .index {
+    grid-area: 1 / 1;
+  }
+
+  .facts {
+    grid-area: 1 / 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-1) var(--s-4);
+  }
+
+  .org {
+    flex-basis: 100%;
+  }
+
+  .title,
+  .body,
+  .figure {
+    grid-column: 1 / -1;
+  }
+
+  .title {
+    grid-row: 2;
+  }
+
+  .body {
+    grid-row: 3;
+  }
+
+  .figure {
+    grid-row: 4;
+  }
+
+  .title {
+    margin-top: var(--s-4);
+  }
+
+  .body {
+    margin-top: var(--s-3);
+  }
+
+  .figure {
+    margin-top: var(--s-5);
   }
 }

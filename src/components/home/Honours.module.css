@@ -1,0 +1,68 @@
+/* Year groups: the rule between years spans the row; between honours, only the text column */
+.year {
+  align-items: baseline;
+}
+
+.year + .year {
+  border-top: 1px solid var(--rule);
+}
+
+.when {
+  line-height: 1.5;
+}
+
+.item {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+}
+
+.year:first-child .item:first-child {
+  padding-top: 0;
+}
+
+.item + .item {
+  border-top: 1px solid var(--rule);
+}
+
+.title {
+  max-width: 32em;
+}
+
+/* Featured honours use .h3; the rest are set at body size, a touch lighter */
+.title:not(:global(.h3)) {
+  font-size: var(--t-body);
+  font-weight: 480;
+  line-height: var(--lh-h3);
+}
+
+.detail {
+  max-width: var(--measure);
+}
+
+.stat {
+  color: var(--ink);
+}
+
+/* Phones: the year becomes a line above its group */
+@media (max-width: 39.99rem) {
+  .year {
+    row-gap: 0;
+  }
+
+  .when {
+    padding-top: var(--s-5);
+  }
+
+  .when + .items > .item:first-child {
+    padding-top: var(--s-2);
+  }
+
+  .year[data-undated] .when {
+    display: none;
+  }
+
+  .year[data-undated] .item:first-child {
+    padding-top: var(--s-5);
+  }
+}

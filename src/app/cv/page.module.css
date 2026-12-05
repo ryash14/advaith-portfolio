@@ -1,138 +1,444 @@
+/* ==================================================================
+   /cv: an academic CV typeset on the site's margin grid.
+   Screen: the site's tokens and theme. Print (scripts/cv.mjs, A4):
+   light ink on white, 9.5pt, hairlines, no chrome.
+   ================================================================== */
 .cv {
-  max-width: 52rem;
-  margin-top: 2rem;
-  padding-block: clamp(2rem, 5vw, 4rem);
-  font-size: 0.95rem;
+  --cv-size: 1rem;
+  --cv-lh: 1.5;
+  --cv-small: 0.90625rem; /* 14.5 */
+  --cv-label: 0.78125rem; /* 12.5 */
+  --cv-meta: 0.75rem; /* 12 */
+  --cv-col: var(--col-margin);
+  --cv-gap: var(--col-gap);
+  --cv-main: var(--col-main);
+  --cv-space: var(--s-7); /* between sections */
+  --cv-item: var(--s-4); /* between entries */
+
+  padding-top: clamp(var(--s-7), 2rem + 4vw, var(--s-9));
+  font-size: var(--cv-size);
+  line-height: var(--cv-lh);
 }
 
+/* ---- Title block --------------------------------------------------- */
 .head {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: var(--cv-col) minmax(0, 1fr);
+  column-gap: var(--cv-gap);
+  align-items: baseline;
+  padding-bottom: var(--s-6);
+  border-bottom: 1px solid var(--ink);
+}
+
+.kicker {
+  font-size: var(--cv-label);
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.title {
+  display: grid;
+  gap: var(--s-3);
 }
 
 .name {
-  font-size: var(--fs-2xl);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.875rem, 1.2rem + 2vw, 2.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  margin-left: -0.04em;
 }
 
+.field {
+  font-size: var(--t-lede);
+  line-height: var(--lh-lede);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* Contact: label and value pairs that wrap as whole pairs */
 .contact {
-  margin-top: 0.4rem;
-  font-family: var(--font);
-  font-size: var(--fs-xs);
-  color: var(--text-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-5);
+  margin-top: var(--s-2);
+  font-size: var(--cv-small);
 }
 
-.block {
-  margin-top: 2rem;
-}
-
-.block h2 {
-  margin-bottom: 0.75rem;
-  font-size: var(--fs-lg);
-  font-weight: 600;
-}
-
-.block h3 {
-  margin: 1rem 0 0.5rem;
-  font-family: var(--font);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--text-2);
-}
-
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.1rem 1.5rem;
-  line-height: 1.5;
-}
-
-.row + .row {
-  margin-top: 0.6rem;
-}
-
-.when {
-  font-family: var(--font);
-  font-size: var(--fs-xs);
-  color: var(--text-2);
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.12rem;
-}
-
-.what {
+.contact > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
   min-width: 0;
 }
 
-@media (min-width: 40rem) {
-  .row {
-    grid-template-columns: 8rem minmax(0, 1fr);
-  }
+.contact dt {
+  flex: none;
+  font-size: var(--cv-label);
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.07em;
+  color: var(--ink-3);
 }
 
-.para {
-  line-height: 1.5;
-}
-
-.refs {
-  padding-left: 1.4rem;
-  list-style: decimal;
-  line-height: 1.5;
-}
-
-.refs li + li {
-  margin-top: 0.5rem;
-}
-
-.refs a {
+.contact dd {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
+.screenOnly {
+  margin-top: var(--s-3);
+  font-size: var(--cv-small);
+}
+
+/* ---- Sections ------------------------------------------------------- */
+/* Block flow (not grid) so that print keeps each head with its first entry */
+.section {
+  margin-top: var(--cv-space);
+}
+
+.section:first-of-type {
+  margin-top: var(--s-6);
+}
+
+/* Section head, as on the home page: small caps in the margin column,
+   a hairline across the text column on the same line */
+.h2 {
+  display: grid;
+  /* The rule starts at the text column, or after a title too long for the margin */
+  grid-template-columns: minmax(var(--cv-col), max-content) minmax(0, 1fr);
+  white-space: nowrap;
+  column-gap: var(--cv-gap);
+  align-items: center;
+  margin-bottom: var(--s-3);
+  font-size: var(--cv-label);
+  line-height: 1.5;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.09em;
+  font-feature-settings: "case";
+  color: var(--ink);
+  break-after: avoid;
+}
+
+/* A border, not a background, so that it prints without background graphics */
+.h2::after {
+  content: "";
+  border-top: 1px solid var(--rule);
+}
+
+.h3 {
+  margin-left: calc(var(--cv-col) + var(--cv-gap));
+  margin-top: var(--s-4);
+  margin-bottom: var(--s-2);
+  font-size: var(--cv-small);
+  font-style: italic;
+  color: var(--ink-2);
+  break-after: avoid;
+}
+
+.h2 + .h3 {
+  margin-top: 0;
+}
+
+.list {
+  display: grid;
+  gap: var(--cv-item);
+}
+
+/* Entry: margin (dates, place) | record */
+.entry {
+  display: grid;
+  grid-template-columns: var(--cv-col) minmax(0, var(--cv-main));
+  column-gap: var(--cv-gap);
+  align-items: baseline;
+  break-inside: avoid;
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.date {
+  font-family: var(--mono);
+  font-size: var(--cv-meta);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.where {
+  font-size: var(--cv-label);
+  line-height: 1.4;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.07em;
+  font-variant-numeric: lining-nums;
+  color: var(--ink-3);
+}
+
+.what {
+  grid-column: 2;
+  min-width: 0;
+  max-width: 36em;
+}
+
+.what > * + * {
+  margin-top: 0.15em;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.role {
+  font-style: italic;
+}
+
+.quiet {
+  font-size: var(--cv-small);
+  color: var(--ink-2);
+}
+
+/* Institution left, result flush right in lining figures */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--s-4);
+}
+
+.figure {
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* References */
+.ref {
+  color: var(--ink-2);
+}
+
+.self {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.refTitle {
+  color: var(--ink);
+}
+
+.ref cite {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.doi {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Bullets with hanging en-dash markers */
 .points {
-  margin-top: 0.3rem;
-  padding-left: 1.1rem;
-  list-style: disc;
+  margin-top: var(--s-1);
+  font-size: var(--cv-small);
+  color: var(--ink-2);
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.1em;
 }
 
 .points li + li {
-  margin-top: 0.15rem;
+  margin-top: 0.2em;
 }
 
-@media print {
-  .screenOnly {
+.points li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--ink-3);
+}
+
+.stack {
+  font-family: var(--mono);
+  font-size: var(--cv-meta);
+  color: var(--ink-3);
+}
+
+/* Links: quiet underline on screen */
+.cv a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--rule-strong);
+  transition: text-decoration-color var(--dur-2) var(--ease-out);
+}
+
+.cv a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---- Phones: one column, the margin becomes a line above ----------- */
+@media (max-width: 39.99rem) {
+  .head,
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h2 {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--s-4);
+  }
+
+  .head {
+    row-gap: var(--s-3);
+  }
+
+  .h3 {
+    margin-left: 0;
+  }
+
+  .what {
+    grid-column: 1;
+  }
+
+  .when {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s-3);
+  }
+
+  .when:empty {
     display: none;
   }
 
+  .entry {
+    row-gap: 2px;
+  }
+
+  .list {
+    gap: var(--s-5);
+  }
+}
+
+/* ==================================================================
+   Print: A4 via scripts/cv.mjs (16mm margins, page numbers in the footer)
+   ================================================================== */
+@page {
+  size: A4;
+}
+
+@media print {
+  /* Hide the site chrome: nav bar, footer, skip link */
+  :global(body):has(.cv) > :global(header),
+  :global(body):has(.cv) > :global(footer),
+  :global(body):has(.cv) > :global(.skip-link),
+  .screenOnly {
+    display: none !important;
+  }
+
+  /* Always light ink on white paper, whatever the screen theme */
   .cv {
+    --paper: #fff;
+    --ink: #1a1916;
+    --ink-2: #45413b;
+    --ink-3: #6e695f;
+    --rule: #d9d4ca;
+    --rule-strong: #cbc6bb;
+
+    --cv-size: 9.5pt;
+    --cv-lh: 1.42;
+    --cv-small: 8.75pt;
+    --cv-label: 8pt;
+    --cv-meta: 7.5pt;
+    --cv-col: 34mm;
+    --cv-gap: 6mm;
+    --cv-main: 1fr;
+    --cv-space: 5.5mm;
+    --cv-item: 2.6mm;
+
     max-width: none;
     padding: 0;
-    font-size: 9pt;
-    margin-top: 0;
+    color: var(--ink);
+    background: none;
+    orphans: 3;
+    widows: 3;
   }
 
-  .row {
-    grid-template-columns: 9rem minmax(0, 1fr);
-    break-inside: avoid;
+  .head {
+    padding-bottom: 4mm;
+    border-bottom-width: 0.75pt;
   }
 
-  .block h2,
-  .block h3 {
-    break-after: avoid;
+  .kicker {
+    padding-top: 0.6em;
   }
 
-  .newPage {
-    break-before: page;
+  .title {
+    gap: 1.2mm;
+  }
+
+  .name {
+    font-size: 21pt;
+  }
+
+  .field {
+    font-size: 11pt;
+  }
+
+  .contact {
+    gap: 0.6mm 5mm;
+    margin-top: 1.5mm;
+  }
+
+  .contact dd {
+    white-space: nowrap;
+  }
+
+  .h2::after {
+    border-top-width: 0.5pt;
+  }
+
+  .section:first-of-type {
+    margin-top: 4mm;
+  }
+
+  .h2 {
+    margin-bottom: 1.6mm;
+  }
+
+  .h3 {
+    margin-top: 2.6mm;
+    margin-bottom: 1.4mm;
+  }
+
+  .what {
+    max-width: none;
+  }
+
+  .points {
+    margin-top: 0.6mm;
+  }
+
+  .points li + li {
+    margin-top: 0.4mm;
   }
 
   .cv a {
     color: inherit;
     text-decoration: none;
   }
-}
-
-.cv a:not(:global(.btn)) {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  text-underline-offset: 0.2em;
 }

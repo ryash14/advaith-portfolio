@@ -1,203 +1,260 @@
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: 2.25rem;
-  padding: 0 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-2);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  transition:
-    background-color 0.2s var(--ease),
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-
-.chip:hover {
-  color: var(--text);
-  border-color: var(--line-strong);
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+/* ------------------------------------------------------------------
+   Controls: count in the margin, text tabs in the main column,
+   one 1px accent rule that slides to the active label.
+   ------------------------------------------------------------------ */
+.controls {
+  align-items: baseline;
+  margin-bottom: var(--s-6);
 }
 
 .count {
-  font-size: var(--fs-xs);
-  opacity: 0.7;
-  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
 }
 
-.list {
-  overflow: hidden;
+.shown {
+  color: var(--ink);
 }
 
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.4rem;
-  padding: 1.4rem 1.25rem;
-  transition: background-color 0.2s var(--ease);
-}
-
-.row + .row {
-  border-top: 1px solid var(--line);
-}
-
-.row:hover {
-  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .row {
-    animation: in 0.35s var(--ease) both;
-  }
-  @keyframes in {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-  }
-}
-
-.when {
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--text-2);
-}
-
-.main {
+.scroller {
   min-width: 0;
 }
 
-.title {
-  font-size: var(--fs-lg);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.012em;
-}
-
-.title a {
-  transition: color 0.2s var(--ease);
-}
-
-.title a:hover {
-  color: var(--accent);
-}
-
-.authors {
-  margin-top: 0.45rem;
-  font-size: var(--fs-sm);
-  color: var(--text-2);
-}
-
-.authors strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.venue {
-  margin-top: 0.15rem;
-  font-size: var(--fs-sm);
-  color: var(--text-2);
-}
-
-.venue em {
-  color: var(--text);
-}
-
-.footer {
+.tabs {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.9rem;
+  align-items: baseline;
+  gap: var(--s-5);
+  width: max-content;
+  max-width: 100%;
 }
 
-.actions {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.15rem;
-  margin-left: auto;
-}
-
-.action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  height: 2rem;
-  padding: 0 0.7rem;
-  border-radius: 999px;
-  font-size: var(--fs-xs);
+.tab {
+  position: relative;
+  display: inline-block;
+  padding-block: var(--s-2) 0.4rem;
+  font-size: var(--t-label);
+  line-height: 1.5;
   font-weight: 500;
-  color: var(--text-2);
-  transition:
-    background-color 0.2s var(--ease),
-    color 0.2s var(--ease);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.07em;
+  font-feature-settings: "case";
+  white-space: nowrap;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color var(--dur-2) var(--ease-out);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.action:hover {
-  background: var(--surface-2);
-  color: var(--text);
+/* The native radio stays in the accessibility tree and keeps arrow-key behaviour */
+.tab input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
 }
 
-@media (max-width: 40rem) {
-  .actions {
-    margin-left: -0.7rem;
-    width: 100%;
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--ink-2);
   }
 }
 
-@media (min-width: 48rem) {
-  .row {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    column-gap: 1.5rem;
-    padding: 1.6rem 1.75rem;
-  }
-
-  .when {
-    padding-top: 0.2rem;
-  }
+.tab[data-active] {
+  color: var(--ink);
 }
 
-.talks {
-  display: grid;
-  gap: 0.6rem;
-  margin-top: 2rem;
+/* Focus ring on a padded pseudo, so the label's measured width (and the rule) stays exact */
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: 0.2rem -0.4rem;
+  border-radius: 3px;
+  pointer-events: none;
 }
 
-.talksTitle {
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--text-2);
+.tab:has(input:focus-visible)::before {
+  outline: 2px solid var(--accent);
 }
 
+/* Before JS measures, the active label carries its own rule */
+.tab[data-active]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+}
+
+.tabs[data-measured] .tab::after {
+  content: none;
+}
+
+.indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: 0 0;
+  transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tabs[data-measured] .indicator {
+  opacity: 1;
+}
+
+.tabs[data-ready] .indicator {
+  transition: transform 250ms var(--ease-out);
+}
+
+/* ------------------------------------------------------------------
+   Groups: small-caps label and mono count in the margin
+   ------------------------------------------------------------------ */
+.group + .group {
+  margin-top: var(--s-7);
+}
+
+.groupHead {
+  font: inherit;
+  padding-bottom: var(--s-1);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.groupLabel {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+.groupLabel :global(.label) {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Hairlines between visible rows only, so a hidden first row leaves no stray rule */
+.list > li:not([hidden]) ~ li:not([hidden]) {
+  border-top: 1px solid var(--rule);
+}
+
+/* ------------------------------------------------------------------
+   Presentations: a short ledger
+   ------------------------------------------------------------------ */
 .talk {
-  display: grid;
-  gap: 0.15rem;
-  font-size: var(--fs-sm);
+  align-items: baseline;
+  padding-block: var(--s-5);
 }
 
-.talk strong {
-  font-weight: 500;
+.talkMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
 }
 
-@media (min-width: 48rem) {
-  .talk {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-inline: 1.75rem;
+.talkMeta :global(.meta) {
+  line-height: 1.5;
+}
+
+.event {
+  max-width: var(--measure);
+}
+
+.topic {
+  margin-top: var(--s-1);
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------
+   Phones: count and tabs share one line; tabs scroll sideways if they
+   must, with a fade only on the side that has more to show.
+   ------------------------------------------------------------------ */
+@property --fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media (max-width: 39.99rem) {
+  .controls {
+    row-gap: 0;
+    margin-bottom: var(--s-5);
+  }
+
+  .scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* room for the focus ring inside the scroll box */
+    margin-inline: -4px;
+    padding-inline: 4px;
+  }
+
+  .scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabs {
+    gap: var(--s-4);
+    max-width: none;
+  }
+
+  .tab {
+    padding-block: 0.75rem 0.55rem;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroller {
+      animation: fade-edges linear both;
+      animation-timeline: scroll(self inline);
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-l),
+        #000 calc(100% - var(--fade-r)),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-l),
+        #000 calc(100% - var(--fade-r)),
+        transparent 100%
+      );
+    }
+
+    @keyframes fade-edges {
+      0% {
+        --fade-l: 0px;
+        --fade-r: 2rem;
+      }
+      15%,
+      85% {
+        --fade-l: 2rem;
+        --fade-r: 2rem;
+      }
+      100% {
+        --fade-l: 2rem;
+        --fade-r: 0px;
+      }
+    }
+  }
+
+  .group + .group {
+    margin-top: var(--s-6);
   }
 }

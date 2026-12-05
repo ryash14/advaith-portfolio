@@ -13,6 +13,8 @@ export type Frame = {
   /** Pointer position in CSS pixels, or null when outside. */
   pointer: { x: number; y: number } | null;
   dark: boolean;
+  /** True when no animation loop runs (reduced motion or paused): draw a settled still. */
+  still: boolean;
 };
 
 /**
@@ -45,7 +47,10 @@ export function useCanvas(draw: (f: Frame) => void, opts: { stillAt?: number } =
     let pointer: Frame["pointer"] = null;
 
     const dark = () => document.documentElement.dataset.theme === "dark";
-    const render = (dt: number) => drawRef.current({ ctx, w, h, t, dt, pointer, dark: dark() });
+    const render = (dt: number) => {
+      if (w < 1 || h < 1) return;
+      drawRef.current({ ctx, w, h, t, dt, pointer, dark: dark(), still: reduce });
+    };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -92,18 +97,27 @@ export function useCanvas(draw: (f: Frame) => void, opts: { stillAt?: number } =
       if (reduce) render(0);
     };
     canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerdown", onMove);
     canvas.addEventListener("pointerleave", onLeave);
+    canvas.addEventListener("pointercancel", onLeave);
+
+    // Annotations are set in IBM Plex Mono: redraw once the webfont is ready.
+    let alive = true;
+    document.fonts?.ready.then(() => alive && render(0));
 
     const themeObs = new MutationObserver(() => render(0));
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     return () => {
+      alive = false;
       stop();
       ro.disconnect();
       io.disconnect();
       themeObs.disconnect();
       canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerdown", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("pointercancel", onLeave);
     };
   }, [opts.stillAt, paused]);
 
