@@ -30,7 +30,9 @@ export const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 
 /** Unicode subscripts/superscripts to ASCII, for plain-text contexts. */
 export const plain = (s: string) =>
-  s.replace(/₂/g, "2").replace(/²/g, "^2").replace(/[“”]/g, '"').replace(/’/g, "'");
+  s
+    .replace(/\[\[(.+?)\]\]/g, "$1")
+    .replace(/₂/g, "2").replace(/²/g, "^2").replace(/[“”]/g, '"').replace(/’/g, "'");
 
 function bibKey(p: Publication): string {
   const first = p.authors[0].name.split(" ");

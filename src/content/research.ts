@@ -3,6 +3,10 @@ import type { Research } from "./types";
 export const research: Research[] = [
   {
     slug: "hourly-surface-co2",
+    visual: "co2",
+    outcome:
+      "Reconstructed the [[full 24-hour cycle of surface CO₂]] across India from a single daily satellite overpass, by blending machine learning with boundary-layer physics.",
+    tags: [{ label: "First author", tone: "accent" }, { label: "Under review", tone: "warn" }, { label: "ISRS I-CON 2026" }],
     title: "Hourly surface CO₂ from a single satellite overpass",
     short: "Hourly surface CO₂",
     org: "ISRO National Remote Sensing Centre",
@@ -13,7 +17,6 @@ export const research: Research[] = [
     summary:
       "Carbon-observing satellites see a given location in India about once a day. AETHER-CO₂ reconstructs the full 24-hour cycle of surface CO₂ from that one observation, by blending machine learning with a boundary-layer physical model whose weight adapts to each site’s regime.",
     keywords: ["OCO-2 / OCO-3", "GOSAT", "LSTM", "Gradient boosting", "Boundary-layer physics", "Regime-aware blending"],
-    diurnalFigure: true,
     sections: [
       {
         heading: "The problem",
@@ -50,6 +53,10 @@ export const research: Research[] = [
   },
   {
     slug: "no2-reconstruction",
+    visual: "no2",
+    outcome:
+      "Downscaled satellite NO₂ from 3.5 × 5.5 km to [[roughly 1 km]], with models that adapt to urban and rural conditions. Published as a first-author paper in Discover Artificial Intelligence.",
+    tags: [{ label: "First author", tone: "accent" }, { label: "Published 2026", tone: "ok" }, { label: "SIH 2024 national top 5" }],
     title: "Kilometre-scale surface NO₂ from coarse satellite retrievals",
     short: "Surface NO₂ reconstruction",
     org: "MVSR Engineering College",
@@ -88,6 +95,10 @@ export const research: Research[] = [
   },
   {
     slug: "satellite-ai",
+    visual: "maritime",
+    outcome:
+      "Built satellite-imagery models that run on neural-processor hardware, and a Kalman-filter tracker that matches ships in images to their AIS broadcasts to [[help find dark vessels]].",
+    tags: [{ label: "Industry R&D" }, { label: "SAR and optical" }, { label: "Edge AI" }],
     title: "Satellite-imagery AI and maritime domain awareness",
     short: "Satellite-imagery AI",
     org: "Dhruva Space",

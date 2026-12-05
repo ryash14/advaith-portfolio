@@ -60,8 +60,16 @@ export type Presentation = {
 
 export type ResearchSection = { heading: string; paragraphs: string[] };
 
+export type Tone = "neutral" | "ok" | "warn" | "accent";
+export type Tag = { label: string; tone?: Tone };
+
 export type Research = {
   slug: string;
+  /** Which illustration the card uses. */
+  visual: "co2" | "no2" | "maritime";
+  /** One sentence for the card; [[double brackets]] mark the highlighted phrase. */
+  outcome: string;
+  tags: Tag[];
   title: string;
   /** Short label used in lists. */
   short: string;
@@ -76,8 +84,6 @@ export type Research = {
   /** Publication and manuscript ids. */
   outputs: string[];
   recognition?: string[];
-  /** Whether the hero diurnal figure illustrates this work. */
-  diurnalFigure?: boolean;
 };
 
 export type ExperienceGroup = "research" | "industry" | "leadership";
@@ -108,6 +114,10 @@ export type Education = {
 export type Honour = {
   id: string;
   title: string;
+  /** Short headline figure for the recognition tiles, e.g. "Top 5". */
+  stat?: { value: string; label: string };
+  /** Large tile in the recognition grid. */
+  featured?: boolean;
   date?: PartialDate;
   detail: string;
 };

@@ -20,14 +20,17 @@ Personal academic website for master's admissions (ML for Earth observation). Ne
 - Publication titles, author order and venues must match the DOI record exactly.
 - Recommendation letters are confidential: never quote them or publish them.
 - Do not publish unpublished quantitative results from ISRO or Dhruva Space work unless Advaith confirms they are cleared.
-- Write CO₂ / NO₂ / R² with Unicode in data; `<Rich>` renders them with proper sub/superscripts.
+- Write CO₂ / NO₂ / R² with Unicode in data, and mark highlight phrases with [[double brackets]]. `<Rich>` renders both.
 - British spelling (programme, kilometre, modelling). Plain, precise copy; no superlatives or marketing language.
 
 ## Design rules
 
-- Skills in `.claude/skills/`: `frontend-design` (direction), `web-design-guidelines` (review checklist). Run the guidelines review after UI changes.
-- Palette: paper, field, ink, ink-2, rule, accent (teal), sun (amber, only for the overpass marker). Dark mode via `prefers-color-scheme`.
-- Type: Source Serif 4 (reading, headings), IBM Plex Sans (metadata, UI). No monospace, no all-caps labels, no middle-dot meta strings, no arrows appended to links.
-- Layout: margin-column grid. Section titles sit in a sticky left margin on wide screens; dates sit in an entry sub-column.
-- One bold element only: the diurnal-cycle figure in the hero. Motion: its single draw-in, disabled under `prefers-reduced-motion`.
-- Must work at 360px wide through 1920px; visible focus; WCAG AA contrast in both themes.
+- **DESIGN.md is the source of truth:** tokens, type, layout, page structure and motion. Read it before any UI change and keep it updated.
+- **Skills in `.claude/skills/`:** `frontend-design` (direction) and `web-design-guidelines` (review checklist). Run the guidelines review after UI changes.
+- **Look:** premium and minimal. Instrument Sans throughout, neutral chrome with one cobalt accent, cards with 22px radius and 1px borders, and a light/dark theme switch stored in localStorage.
+- **Research illustrations** (`src/components/visuals/`) are canvas sketches, not data, and are labelled as such. They animate only while on screen and show a still frame under `prefers-reduced-motion`. Never draw India map outlines.
+- **Widgets borrowed from the reference:** floating nav, highlighted phrases (`[[...]]` in content strings), pills, bento tiles, live clock. Do not copy the reference's layout.
+- **Quality floor:**
+  - no axe violations in either theme (`npm run check`)
+  - no horizontal overflow from 360px wide upwards
+  - WCAG AA contrast (`--text-3` only for non-text or large text)

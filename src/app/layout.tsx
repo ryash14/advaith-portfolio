@@ -1,31 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { Instrument_Sans } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
+import { themeScript } from "@/components/ThemeToggle";
 import { JsonLd, personJsonLd } from "@/lib/jsonld";
 import { SITE_URL, profile } from "@/content/profile";
 import { plain } from "@/lib/format";
 import "./globals.css";
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  style: "normal",
-  axes: ["opsz"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-// Italics appear only below the fold (roles, journal names), so they are not preloaded.
-const serifItalic = Source_Serif_4({
-  subsets: ["latin"],
-  style: "italic",
-  axes: ["opsz"],
-  variable: "--font-serif-italic",
-  display: "swap",
-  preload: false,
-});
-
-const sans = IBM_Plex_Sans({
+const sans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -57,23 +40,26 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1a26" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0e10" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${serif.variable} ${serifItalic.variable} ${sans.variable}`}>
+    <html lang="en-GB" className={sans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SiteHeader />
+        <Nav />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter />
+        <Footer />
         <JsonLd data={personJsonLd()} />
       </body>
     </html>

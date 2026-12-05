@@ -37,6 +37,28 @@ export const profile = {
     "State estimation and multi-sensor tracking",
   ],
   english: { test: "IELTS", result: "8.5", detail: "Overall band" },
+  status: "Applying to master’s programmes",
+  /** Opening sentence; [[double brackets]] mark the highlighted phrase. */
+  headline: "I build [[machine learning for Earth observation]], recovering what satellites cannot measure directly.",
+  headlineNote:
+    "From hourly CO₂ at ISRO’s National Remote Sensing Centre to AI for satellite imagery at Dhruva Space. B.E. Computer Science, CGPA 9.12.",
+  affiliations: [
+    { name: "ISRO", detail: "National Remote Sensing Centre" },
+    { name: "Dhruva Space", detail: "Satellite AI" },
+    { name: "DRDO", detail: "Research intern" },
+    { name: "CSIR-IICT", detail: "Project intern" },
+  ],
+  facts: [
+    { value: "3", label: "peer-reviewed papers, 2 as first author" },
+    { value: "9.12", label: "CGPA in Computer Science" },
+    { value: "8.5", label: "IELTS overall band" },
+    { value: "Top 5", label: "of 80,000+ teams, Smart India Hackathon" },
+  ],
+  about: [
+    "I am a computer-science graduate from MVSR Engineering College, Hyderabad, working where machine learning meets remote sensing. My research reconstructs atmospheric fields that satellites cannot observe directly, and I care as much about validation and physical consistency as about accuracy.",
+    "I have worked across government research labs, industry and education, including eight internships at organisations such as ISRO, DRDO, CSIR-IICT and Dhruva Space. Outside research, I was the first student president of my college’s R&D Club, which grew to more than 600 members, and I build tools that people use every day.",
+  ],
+  city: { name: "Hyderabad", timeZone: "Asia/Kolkata", location: [17.385, 78.4867] as [number, number] },
 } as const;
 
 export const links: Record<"email" | "linkedin" | "github" | "semanticScholar" | "cv", Link> = {

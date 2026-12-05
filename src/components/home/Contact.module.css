@@ -1,0 +1,90 @@
+.card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 120% at 100% 100%, var(--accent-wash) 0%, transparent 60%),
+    var(--surface);
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  max-width: 18ch;
+}
+
+.lede {
+  color: var(--text-2);
+  max-width: 30rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.socials {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: -0.5rem;
+}
+
+.globe {
+  position: relative;
+  width: min(100%, 30rem);
+  margin: -2rem auto -6rem;
+}
+
+.place {
+  position: absolute;
+  left: 50%;
+  bottom: 8rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+@media (min-width: 56rem) {
+  .card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-height: 30rem;
+  }
+  .globe {
+    width: 100%;
+    margin: 0 -3rem -9rem 0;
+    align-self: end;
+  }
+  .place {
+    bottom: 11rem;
+  }
+}

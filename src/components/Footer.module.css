@@ -1,0 +1,46 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-top: 3rem;
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+  margin-top: 3rem;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+
+.footer p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sep {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.links a {
+  padding-block: 0.25rem;
+  transition: color 0.2s var(--ease);
+}
+
+.links a:hover {
+  color: var(--text);
+}
+
+@media print {
+  .footer {
+    display: none;
+  }
+}

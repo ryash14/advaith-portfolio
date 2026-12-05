@@ -4,6 +4,7 @@ import type { Honour, Project } from "./types";
 export const honours: Honour[] = [
   {
     id: "isrs-icon-2026",
+    featured: true,
     title: "ISRS I-CON Awards 2026, selected nominee",
     date: "2026",
     detail:
@@ -11,6 +12,7 @@ export const honours: Honour[] = [
   },
   {
     id: "acrs-2026",
+    featured: true,
     title: "Asian Conference on Remote Sensing (ACRS 2026), presenter",
     date: "2026-10",
     detail:
@@ -18,6 +20,8 @@ export const honours: Honour[] = [
   },
   {
     id: "sih-2024",
+    featured: true,
+    stat: { value: "Top 5", label: "of 80,000+ teams" },
     title: "Smart India Hackathon 2024, national top five",
     date: "2024-12",
     detail:
@@ -25,6 +29,7 @@ export const honours: Honour[] = [
   },
   {
     id: "cosmocon-2025",
+    stat: { value: "1st", label: "national expo" },
     title: "COSMOCON 2025, first prize",
     date: "2025",
     detail:
@@ -32,18 +37,21 @@ export const honours: Honour[] = [
   },
   {
     id: "csi-expo-2025",
+    stat: { value: "1st", label: "of 139 teams" },
     title: "Computer Society of India Project Expo 2025, first place",
     date: "2025",
     detail: "First of 139 teams.",
   },
   {
     id: "encode-2025",
+    stat: { value: "2nd", label: "of 100+ teams" },
     title: "Encode 2025, second place",
     date: "2025",
     detail: "Second among more than 100 teams.",
   },
   {
     id: "drdo-hackathon",
+    stat: { value: "2nd", label: "of 50 teams" },
     title: "College hackathon with DRDO, second place",
     date: "2024",
     detail: "Second of 50 teams; led to a real-time LLM research project with DRDO.",
@@ -55,12 +63,14 @@ export const honours: Honour[] = [
   },
   {
     id: "nsdc",
+    stat: { value: "1st", label: "of 600+ students" },
     title: "Nextwave–NSDC placement examination, first in college",
     date: "2025",
     detail: "Ranked first among more than 600 students.",
   },
   {
     id: "algorithms",
+    stat: { value: "400+", label: "problems solved" },
     title: "Competitive programming",
     detail: "Solved more than 400 algorithmic problems on LeetCode and other platforms.",
   },

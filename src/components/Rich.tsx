@@ -1,23 +1,39 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
+
+/** Renders CO₂ / NO₂ / R² with real <sub>/<sup>, so glyphs come from the text face. */
+function chem(text: string, keyBase: string): ReactNode[] {
+  return text.split(/([₂²])/).map((part, i) =>
+    part === "₂" ? (
+      <sub key={`${keyBase}-${i}`}>2</sub>
+    ) : part === "²" ? (
+      <sup key={`${keyBase}-${i}`}>2</sup>
+    ) : (
+      <Fragment key={`${keyBase}-${i}`}>{part}</Fragment>
+    ),
+  );
+}
 
 /**
- * Renders Unicode chemistry/maths shorthand (CO₂, NO₂, R²) with real <sub>/<sup>
- * elements, so the glyphs come from the text face instead of a fallback font.
+ * Rich text for content strings:
+ * - [[phrase]] becomes a highlighted <mark>
+ * - Unicode subscripts/superscripts become <sub>/<sup>
  */
 export function Rich({ children }: { children: string }) {
-  const parts = children.split(/([₂²])/);
-  if (parts.length === 1) return <>{children}</>;
+  const parts = children.split(/\[\[(.+?)\]\]/);
   return (
     <>
       {parts.map((part, i) =>
-        part === "₂" ? (
-          <sub key={i}>2</sub>
-        ) : part === "²" ? (
-          <sup key={i}>2</sup>
+        i % 2 === 1 ? (
+          <mark key={i} className="hl">
+            {chem(part, `m${i}`)}
+          </mark>
         ) : (
-          <Fragment key={i}>{part}</Fragment>
+          <Fragment key={i}>{chem(part, `t${i}`)}</Fragment>
         ),
       )}
     </>
   );
 }
+
+/** Strip highlight markers for plain-text contexts. */
+export const unmark = (s: string) => s.replace(/\[\[(.+?)\]\]/g, "$1");

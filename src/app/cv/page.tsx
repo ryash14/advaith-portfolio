@@ -24,7 +24,7 @@ function Row({ when, children }: { when?: string; children: React.ReactNode }) {
 
 export default function CvPage() {
   return (
-    <div className={`wrap ${styles.cv}`}>
+    <div className={`container ${styles.cv}`}>
       <header className={styles.head}>
         <h1 className={styles.name}>{profile.name}</h1>
         <p className={styles.contact}>
@@ -32,7 +32,7 @@ export default function CvPage() {
           <a href={links.email.href}>{profile.email}</a>
         </p>
         <p className={`${styles.contact} ${styles.screenOnly}`}>
-          <a href={links.cv.href} download>
+          <a className="btn btn-primary" href={links.cv.href} download>
             Download PDF
           </a>
         </p>
