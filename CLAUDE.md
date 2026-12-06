@@ -25,18 +25,14 @@ Personal academic website for master's admissions (ML for Earth observation). Ne
 
 ## Design rules
 
-- **DESIGN.md is the source of truth:** tokens, type, grid, page structure and motion. Read it before any UI change and keep it updated.
-- **Skills in `.claude/skills/`:** `frontend-design` (direction) and `web-design-guidelines` (review checklist). Run the guidelines review after UI changes.
-- **Look:** "technical report, typeset by hand".
-  - Source Serif 4 (self-hosted, true small caps) with IBM Plex Mono for data only.
-  - Warm paper and ink, with one rare "infrared" accent.
-  - A margin column for metadata; hairline rules.
-- **Banned (v2 was rejected as templated):** cards, pills or badges, highlight marks, stat tiles, status pills, bento grids, floating pill navs, globes, icon rows, staggered scroll reveals.
-- **Research illustrations** (`src/components/visuals/`):
-  - canvas schematics on dark plates inside `<Figure>`, captioned "Schematic, not data"
-  - animate only on screen, pausable, still frame under `prefers-reduced-motion`
-  - never draw India map outlines
+- **DESIGN.md is the source of truth (v4, "editorial academic-engineering"):** tokens, type, grid, section grammar and motion. Read it before any UI change and keep it updated.
+- **Skills in `.claude/skills/`:** `frontend-design` (direction), `impeccable` and `web-design-guidelines` (review checklist). Run the guidelines review after UI changes.
+- **Look:** Source Serif 4 (self-hosted) with IBM Plex Mono for data; cool paper and ink; one accent; hairline structural borders; restrained 2–4px-radius badges and chips; generous whitespace.
+- **Tailwind** is allowed (utilities and theme only, no preflight) alongside CSS Modules. Tokens live in `src/app/globals.css`. Every section has its own layout grammar; never reuse one layout across sections.
+- **Banned:** neon or gradient fills, floating blobs, glass, gradient text, repeated identical card grids, stat tiles, globes, icon rows, staggered scroll reveals, eyebrow labels above headings.
+- **Research illustrations** (`src/components/visuals/`): canvas schematics on dark plates inside `<Figure>`, captioned "Schematic, not data"; animate only on screen, pausable, still frame under `prefers-reduced-motion`; never draw India map outlines.
+- **Credentials vault:** certificates and experience certificates may be previewed in-page. Recommendation letters are listed only ("available on request"); their PDFs live in git-ignored `private/` and never in `public/`.
 - **Quality floor:**
   - no axe violations in either theme (`npm run check`)
   - no horizontal overflow from 360px wide upwards
-  - WCAG AA contrast
+  - WCAG AA contrast; dialogs trap focus, close on Esc and return focus

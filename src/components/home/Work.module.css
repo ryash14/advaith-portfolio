@@ -502,3 +502,52 @@
   color: var(--paper);
   font-size: 0.6875rem;
 }
+
+/* Pager: says how many pieces there are, which is next, and lets you step through */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+.pagerCount {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.pagerCount b {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.pagerBtns {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.pagerBtn {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.pagerBtn:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+
+.pagerBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

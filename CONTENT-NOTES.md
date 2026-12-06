@@ -73,3 +73,11 @@ The letters were used only as a factual source. Nothing is quoted from them, and
 - Ask AI now calls Groq through `/api/ask` (set `GROQ_API_KEY` in Vercel; see `.env.example`). Questions and the retrieved site passages are sent to Groq. Without a key, or on error, it falls back to local retrieval.
 - Credential thumbnails (`public/credentials/`) are first-page renders of the PDFs already previewable on the site.
 - Anantha screenshot is of the deployed app at anantha-sirius.vercel.app; its link is shown in the project drawer.
+
+## Added 6 Dec 2026 (metrics, order, hero copy)
+
+33. **Internship count:** the hero figure is counted from `internship: true` on experience entries. It is 8 (ISRO NRSC project placement, CSIR-IICT, DRDO, Dhruva Space, Rugved Soft, HR Footprints, Pranathi, AIM Academy). Advaith estimated 9 or 10. Send the missing ones (organisation, role, dates) and add them to `src/content/experience.ts` with `internship: true`; every count and filter updates. Check that the ISRO "Project Student" placement may be counted as one.
+34. **Achievement count:** 11, counted from `src/content/honours.ts`. The R&D Club presidency was added there (its facts were already in the experience entry). Send any resume items still missing.
+35. **Smart India Hackathon wording:** the site says "national top five among 80,000+ teams", from the resume. It does not say "winner". If he won a category or the grand final, send the evidence and the wording changes.
+36. **Paper abstracts and images:** Crossref holds no abstracts for the three DOIs. Paste each abstract from the publisher page into `abstract` on the paper in `src/content/publications.ts` (the card then shows "Abstract" instead of "What I did"). A figure image needs the publisher's permission for reuse.
+37. **Hero copy:** "I build AI solutions, and I research the atmosphere from space" and the sentence under it are in `profile.hero`; the Dhruva Space description is `profile.now.focus` (qualitative, from the experience entry, see item 24).

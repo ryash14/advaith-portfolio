@@ -11,10 +11,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Work />
-      <PublicationsSection />
       <Journey />
       <Honours />
+      <Work />
+      <PublicationsSection />
       <About />
       <CredentialsVault num="" />
       <JsonLd data={publicationsJsonLd()} />

@@ -20,10 +20,17 @@ export const profile = {
     "Krishna Advaith Siddhartha Rangavajjula thinks deeply about complex systems and builds impactful technology across artificial intelligence, physics and software.",
   /** Hero statement, one paragraph per entry. */
   statement: [aboutStatement],
+  /** Hero copy: what he builds first, current work second. */
+  hero: {
+    tagline: "I build AI solutions, and I research the atmosphere from space.",
+    line: "I have worked across research at ISRO NRSC, CSIR-IICT and DRDO, product teams and student leadership. My research covers hourly surface CO₂, kilometre-scale NO₂ and explainable code analysis.",
+  },
   now: {
     role: "Software Engineer, AI",
     org: "Dhruva Space",
     place: "Hyderabad",
+    /** Plain description of the current work (qualitative, from the experience entry). */
+    focus: "Solving space problems with AI: benchmarking segmentation of SAR and optical imagery, running models efficiently on neural-processor hardware, and tracking vessels that do not broadcast their position.",
   },
   previously: {
     role: "Project Student, Atmospheric Science Division",

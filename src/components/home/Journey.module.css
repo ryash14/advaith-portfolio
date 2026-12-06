@@ -206,3 +206,10 @@
 .lanes {
   margin-bottom: var(--s-4);
 }
+
+.count {
+  margin: calc(var(--s-4) * -1) 0 var(--s-4);
+  color: var(--ink-3);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+}

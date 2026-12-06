@@ -25,6 +25,13 @@ export const honours: Honour[] = [
     detail: "Led MVSR’s only finalist team to the national top five among 80,000+ teams.",
   },
   {
+    id: "rnd-club",
+    stat: { value: "600+", label: "club members" },
+    title: "First Student President, MVSR R&D Club",
+    detail: "Led the student R&D Club as it grew to 600+ members and ran five hackathons and ideathons.",
+    experience: "rnd-club",
+  },
+  {
     id: "cosmocon-2025",
     stat: { value: "1st", label: "national expo" },
     title: "COSMOCON 2025, first prize",

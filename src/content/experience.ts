@@ -10,6 +10,7 @@ export const experience: Experience[] = [
   // Research
   {
     id: "isro-nrsc",
+    internship: true,
     mark: "ISRO",
     logo: "isro.png",
     org: "Indian Space Research Organisation",
@@ -31,6 +32,7 @@ export const experience: Experience[] = [
   },
   {
     id: "csir-iict",
+    internship: true,
     mark: "IICT",
     logo: "iict.png",
     org: "CSIR-Indian Institute of Chemical Technology",
@@ -47,6 +49,7 @@ export const experience: Experience[] = [
   },
   {
     id: "drdo",
+    internship: true,
     mark: "DRDO",
     logo: "drdo.png",
     org: "Defence Research and Development Organisation",
@@ -64,6 +67,7 @@ export const experience: Experience[] = [
   // Industry
   {
     id: "dhruva-space",
+    internship: true,
     mark: "DS",
     logo: "dhruva.png",
     org: "Dhruva Space",
@@ -83,6 +87,7 @@ export const experience: Experience[] = [
   },
   {
     id: "rugved-soft",
+    internship: true,
     mark: "RS",
     org: "Rugved Soft",
     role: "Software Engineering Intern, AI/ML and Full-Stack",
@@ -98,6 +103,7 @@ export const experience: Experience[] = [
   },
   {
     id: "hr-footprints",
+    internship: true,
     mark: "HRF",
     logo: "hrfp.png",
     org: "HR Footprints",
@@ -145,6 +151,7 @@ export const experience: Experience[] = [
   },
   {
     id: "pranathi",
+    internship: true,
     mark: "PJC",
     logo: "pranathi.jpg",
     org: "Pranathi Junior College",
@@ -156,6 +163,7 @@ export const experience: Experience[] = [
   },
   {
     id: "aim-academy",
+    internship: true,
     mark: "AIM",
     logo: "aim.jpg",
     org: "AIM Academy",

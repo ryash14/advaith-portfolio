@@ -129,6 +129,8 @@ export function Work() {
   const shown = tiles.filter((t) => kind === "all" || (kind === "research" ? t.kind === "Research" : t.kind === "Project"));
 
   const cur = shown.find((t) => t.id === sel) ?? shown[0];
+  const idx = shown.indexOf(cur);
+  const nextTile = shown[idx + 1];
 
   return (
     <section id="work" className="page section" aria-labelledby="work-title">
@@ -153,6 +155,28 @@ export function Work() {
       </div>
 
       <div className={styles.showcase}>
+        <div className={styles.pager}>
+          <p className={styles.pagerCount} aria-live="polite">
+            <b>{String(idx + 1).padStart(2, "0")}</b> of {String(shown.length).padStart(2, "0")}
+            {nextTile ? (
+              <span>
+                {" "}
+                · next: {nextTile.title}
+              </span>
+            ) : (
+              <span> · last item</span>
+            )}
+          </p>
+          <div className={styles.pagerBtns}>
+            <button type="button" className={styles.pagerBtn} disabled={idx === 0} onClick={() => setSel(shown[idx - 1].id)} aria-label="Previous work">
+              ← Previous
+            </button>
+            <button type="button" className={styles.pagerBtn} disabled={!nextTile} onClick={() => nextTile && setSel(nextTile.id)} aria-label="Next work">
+              Next →
+            </button>
+          </div>
+        </div>
+
         <div
           id={`${uid}-panel`}
           role="tabpanel"

@@ -120,6 +120,23 @@ export function PublicationRow({
         <Rich>{p.summary}</Rich>
       </p>
 
+      {(p.abstract || note) && (
+        <details className={styles.details}>
+          <summary>{p.abstract ? "Abstract" : "What I did"}</summary>
+          {p.abstract ? (
+            <p>{p.abstract}</p>
+          ) : (
+            <ul>
+              {note!.contributions.map((c) => (
+                <li key={c}>
+                  <Rich>{c}</Rich>
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
+      )}
+
       <div className={styles.actions}>
         <a className={`${styles.btn} ${styles.primary}`} href={doiUrl(p.doi)} aria-describedby={titleId}>
           Read paper <Icon name="external" size={12} />

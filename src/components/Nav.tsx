@@ -10,9 +10,10 @@ import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
 export const navItems: { id: string; label: string; icon: IconName }[] = [
+  { id: "experience", label: "Experience", icon: "experience" },
+  { id: "honours", label: "Achievements", icon: "award" },
   { id: "work", label: "Work", icon: "work" },
   { id: "publications", label: "Publications", icon: "papers" },
-  { id: "experience", label: "Experience", icon: "experience" },
   { id: "about", label: "About", icon: "about" },
   { id: "credentials", label: "Credentials", icon: "vault" },
 ];

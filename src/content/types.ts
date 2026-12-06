@@ -35,6 +35,8 @@ export type Publication = {
   role: string;
   /** One-sentence summary in plain language. */
   summary: string;
+  /** Abstract as published; paste from the publisher page. Never paraphrased or written for the site. */
+  abstract?: string;
   /** Slug of a research page this paper belongs to. */
   research?: string;
   /** Public repository, only when one exists and may be shown. */
@@ -113,6 +115,8 @@ export type Experience = {
   /** Omitted when dates are not confirmed. */
   period?: DateRange;
   group: ExperienceGroup;
+  /** Counts towards the "internships and placements" figure and its filter. */
+  internship?: boolean;
   /** Short mark for the logo tile, e.g. "DS". Replace with `logo` once an official file is added. */
   mark?: string;
   /** Path under /public/logos/ to an official logo file, when one has been supplied. */
@@ -142,6 +146,8 @@ export type Honour = {
   featured?: boolean;
   date?: PartialDate;
   detail: string;
+  /** Id of the experience entry this belongs to; the card links to it. */
+  experience?: string;
 };
 
 export type Project = {

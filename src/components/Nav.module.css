@@ -142,3 +142,21 @@
     margin-left: var(--s-1);
   }
 }
+
+/* Six destinations plus Ask and theme: tighten on the narrowest phones so nothing overlaps */
+@media (max-width: 29.99rem) {
+  .inner {
+    gap: var(--s-1);
+  }
+  .link,
+  .ask {
+    width: 34px;
+    height: 36px;
+  }
+  .items {
+    margin-left: 0;
+  }
+  .end {
+    gap: 0;
+  }
+}

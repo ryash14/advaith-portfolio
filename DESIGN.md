@@ -56,3 +56,10 @@ No axe violations in either theme, no horizontal overflow from 360px, WCAG AA, v
 - Contact is a floating dock pill with a popover (copy email, LinkedIn, GitHub); the home Contact section was removed.
 - Research pages use a single-column article template; inner-page nav shows logo, Back and Ask AI only.
 - Experience uses organisation logos with monogram fallback; the hero, About and Honours use bento cards (SpotlightCard); TargetCursor is applied to `.cursor-target` elements only on fine pointers.
+
+## v6 additions (record first)
+
+- **Order:** Hero, Experience, Achievements, Work, Publications, About, Credentials. Experience and Achievements come first because admissions readers look for the record before the research detail. Nav follows the same order.
+- **Hero:** builder-and-researcher line first, current work second. The stage holds a hairline **metrics ledger** (internships and placements, achievements, papers, CGPA, IELTS) above a "Currently" card. All figures are counted from the content files; linked figures jump to the evidence (internships open Experience filtered; achievements and papers scroll to their sections). IELTS has nothing further to show, so it is not a link. This is a ledger of cells with mono numerals, not stat tiles.
+- **Experience:** filter adds "Internships"; filter and selected role live in the URL (`?exp=internships&role=drdo`, `src/lib/expStore.ts`). Achievement cards with an `experience` id link to their role.
+- **Papers:** a closed `<details>` per paper shows the published `abstract` when set, otherwise "What I did" from the linked research note.

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import { experience } from "@/content/experience";
 import type { DateRange, Experience } from "@/content/types";
 import { formatDate } from "@/lib/format";
+import { setExpView, useExpView, type Lane } from "@/lib/expStore";
 import { Rich } from "../Rich";
 import { Segment } from "../ui/Segment";
 import styles from "./Journey.module.css";
@@ -19,6 +20,8 @@ const sorted = [...experience].sort((a, b) => {
   if (!x || !y) return x ? -1 : y ? 1 : 0;
   return y.padEnd(7, "-00").localeCompare(x.padEnd(7, "-00"));
 });
+
+const internships = experience.filter((x) => x.internship).length;
 
 const laneName = { research: "Research", industry: "Industry", leadership: "Leadership" } as const;
 
@@ -40,18 +43,33 @@ function Logo({ e, size = 44 }: { e: Experience; size?: number }) {
 
 const lanes = [
   { value: "all", label: "All" },
+  { value: "internships", label: "Internships" },
   { value: "research", label: "Research" },
   { value: "industry", label: "Industry" },
   { value: "leadership", label: "Leadership" },
 ];
 
 export function Journey() {
-  const [lane, setLane] = useState("all");
-  const [i, setI] = useState(0);
-  const list = lane === "all" ? sorted : sorted.filter((x) => x.group === lane);
+  const { lane, role } = useExpView();
+  const list =
+    lane === "all"
+      ? sorted
+      : lane === "internships"
+        ? sorted.filter((x) => x.internship)
+        : sorted.filter((x) => x.group === lane);
+  const found = list.findIndex((x) => x.id === role);
+  const i = found < 0 ? 0 : found;
+  const setI = (n: number) => setExpView({ role: list[n]?.id ?? null });
   const uid = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const e = list[Math.min(i, list.length - 1)];
+  const e = list[i];
+
+  // A deep link to a role the filter hides: widen the filter so it shows.
+  useEffect(() => {
+    if (role && !list.some((x) => x.id === role) && experience.some((x) => x.id === role)) {
+      setExpView({ lane: "all" });
+    }
+  }, [role, list]);
 
   const onKey = (ev: React.KeyboardEvent, idx: number) => {
     const n = list.length;
@@ -76,16 +94,17 @@ export function Journey() {
       <h2 id="experience-title" className={styles.heading}>
         Experience
       </h2>
+      <p className={styles.count} role="status">
+        {list.length} {lane === "all" ? "roles" : lane === "internships" ? "internships and placements" : "roles"} shown
+        {lane === "all" && <> · {internships} internships and placements</>}
+      </p>
 
       <div className={styles.lanes}>
         <Segment
           label="Filter experience"
           items={lanes}
           value={lane}
-          onChange={(v) => {
-            setLane(v);
-            setI(0);
-          }}
+          onChange={(v) => setExpView({ lane: v as Lane, role: null })}
         />
       </div>
 
@@ -128,6 +147,7 @@ export function Journey() {
             <span className="badge" data-tone={e.group === "research" ? "accent" : undefined}>
               {laneName[e.group]}
             </span>
+            {e.internship && <span className="badge">Internship or placement</span>}
             {e.period && <span className="badge">{range(e.period)}</span>}
             {e.place && <span className="badge">{e.place}</span>}
           </p>

@@ -1,18 +1,22 @@
 import { honours } from "@/content/honours";
 import { formatDate } from "@/lib/format";
 import { Rich } from "../Rich";
+import { SectionHead } from "../SectionHead";
+import { ExpLink } from "./ExpLink";
 import { Spot } from "../ui/Spot";
 import styles from "./Honours.module.css";
 
 /** Column spans (of 12) per honour, in the order of the content file. */
-const spans = [6, 6, 4, 4, 4, 4, 4, 4, 6, 6];
+const spans = [6, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4];
 
 export function Honours() {
   return (
     <section id="honours" className="page section" aria-labelledby="honours-title">
-      <h2 id="honours-title" className="section-title">
-        Achievements
-      </h2>
+      <SectionHead
+        id="honours-title"
+        title="Achievements"
+        intro={`${honours.length} recognitions: national and college competitions, leadership, and selection for research.`}
+      />
 
       <ul className={styles.grid}>
         {honours.map((h, i) => (
@@ -35,6 +39,11 @@ export function Honours() {
               <p className={styles.detail}>
                 <Rich>{h.detail}</Rich>
               </p>
+              {h.experience && (
+                <ExpLink view={{ lane: "all", role: h.experience }} className={styles.link}>
+                  See the role →
+                </ExpLink>
+              )}
             </Spot>
           </li>
         ))}
