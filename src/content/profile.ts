@@ -1,7 +1,7 @@
 import type { Education, Link, SkillGroup } from "./types";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://advaith-siddhartha.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://advaith.live"
 ).replace(/\/$/, "");
 
 const aboutStatement =
