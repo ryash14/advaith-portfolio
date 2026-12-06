@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { ContactDock } from "@/components/ContactDock";
 import { Footer } from "@/components/Footer";
 import { AskAI } from "@/components/ask/AskAI";
+import { MobileDock } from "@/components/MobileDock";
 import { Nav } from "@/components/Nav";
 import { themeScript } from "@/components/ThemeToggle";
 import { JsonLd, personJsonLd } from "@/lib/jsonld";
@@ -20,7 +21,10 @@ export const metadata: Metadata = {
   },
   description,
   authors: [{ name: profile.name, url: SITE_URL }],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": "/agents.md", "application/json": "/agents.json" },
+  },
   openGraph: {
     type: "profile",
     url: "/",
@@ -56,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <MobileDock />
         <ContactDock />
         <AskAI />
         <JsonLd data={personJsonLd()} />

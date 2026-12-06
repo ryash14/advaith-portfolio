@@ -53,7 +53,9 @@ export type Manuscript = {
   shortTitle?: string;
   role: string;
   /** Only set when the status is known; never guessed. */
-  status?: "Under review" | "In preparation" | "Accepted";
+  status?: "Under review" | "In progress" | "In preparation" | "Accepted" | "Approved";
+  /** What the document is when it is not a journal paper, e.g. an ATBD. */
+  form?: string;
   summary?: string;
   research?: string;
 };

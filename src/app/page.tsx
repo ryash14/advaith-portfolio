@@ -1,4 +1,6 @@
 import { About } from "@/components/home/About";
+import { Contributions } from "@/components/github/Contributions";
+import { showContributions } from "@/components/github/gate";
 import { CredentialsVault } from "@/components/credentials/CredentialsVault";
 import { Hero } from "@/components/home/Hero";
 import { Honours } from "@/components/home/Honours";
@@ -16,6 +18,7 @@ export default function Home() {
       <Work />
       <PublicationsSection />
       <About />
+      {showContributions && <Contributions />}
       <CredentialsVault num="" />
       <JsonLd data={publicationsJsonLd()} />
     </>

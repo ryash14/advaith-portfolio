@@ -17,7 +17,7 @@ import styles from "./PublicationsSection.module.css";
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
   { id: "peer-reviewed", label: "Peer-reviewed", test: (i: PublicationItem) => i.kind === "publication" },
-  { id: "in-progress", label: "In progress", test: (i: PublicationItem) => i.kind === "manuscript" },
+  { id: "in-progress", label: "Under review / in progress", test: (i: PublicationItem) => i.kind === "manuscript" },
   { id: "first-author", label: "First author", test: (i: PublicationItem) => i.data.role === "First author" },
 ] as const;
 
@@ -60,7 +60,7 @@ const groups: { id: string; label: string; items: PublicationItem[] }[] = [
   },
   {
     id: "manuscripts",
-    label: "Manuscripts",
+    label: "Under review and in progress",
     items: manuscripts.map((data) => ({ kind: "manuscript" as const, data })),
   },
 ];

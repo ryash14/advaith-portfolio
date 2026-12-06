@@ -79,7 +79,7 @@ export const manuscripts: Manuscript[] = [
     role: "First author",
     status: "Under review",
     summary:
-      "The peer-reviewed account of AETHER-CO₂: machine learning and boundary-layer physics, blended by regime, to recover the 24-hour CO₂ cycle.",
+      "The journal manuscript on AETHER-CO₂, submitted for review: machine learning and boundary-layer physics, blended by regime, to recover the 24-hour CO₂ cycle.",
     research: "hourly-surface-co2",
   },
   {
@@ -88,6 +88,10 @@ export const manuscripts: Manuscript[] = [
       "Satellite-based Surface CO₂ at Hourly Interval: Atmospheric Estimation Through Hybrid Ensemble Reconstruction of Surface CO₂ (AETHER-CO₂)",
     shortTitle: "AETHER-CO₂: hourly surface estimates from one overpass",
     role: "Corresponding author",
+    status: "Approved",
+    form: "Algorithm Theoretical Basis Document (ATBD)",
+    summary:
+      "The algorithm theoretical basis document for AETHER-CO₂, the framework behind the hourly surface CO₂ work at NRSC. It is a technical document, not a journal paper.",
     research: "hourly-surface-co2",
   },
   {
@@ -96,6 +100,7 @@ export const manuscripts: Manuscript[] = [
       "Remarkable Intensification of Atmospheric Hotspots Using Remote Sensing over the Indo-Pacific Region: Status of India’s Air Quality",
     shortTitle: "Atmospheric hotspot trends across the Indo-Pacific",
     role: "Third author",
+    status: "In progress",
     summary:
       "A 20-year satellite study of tropospheric NO₂ hotspots across Indo-Pacific countries, in which I was the second-highest computational contributor.",
   },
@@ -105,8 +110,8 @@ export const presentations: Presentation[] = [
   {
     id: "acrs-2026",
     topic: "Research on satellite-based atmospheric intelligence for surface CO₂",
-    event: "47th Asian Conference on Remote Sensing (ACRS 2026)",
+    event: "Asian Conference on Remote Sensing (ACRS 2026)",
     place: "New Delhi",
-    date: "2026-10",
+    date: "2026",
   },
 ];

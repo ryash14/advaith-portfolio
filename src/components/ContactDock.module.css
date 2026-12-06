@@ -135,3 +135,13 @@
 .icon[data-done] {
   color: var(--ok);
 }
+
+/* On phones the bottom dock carries Contact; the panel opens just above it */
+@media (max-width: 47.99rem) {
+  .dock {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+  .button {
+    display: none;
+  }
+}

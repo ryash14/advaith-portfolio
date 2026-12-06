@@ -14,8 +14,9 @@ export function researchOutputs(r: Research): { published: Publication[]; manusc
 export function researchStatus(r: Research): { text: string; ongoing?: boolean } | null {
   const { published, manuscripts: mss } = researchOutputs(r);
   if (published.length) return { text: `Published ${Math.max(...published.map((p) => p.year))}` };
-  const known = mss.find((m) => m.status);
-  if (known?.status) return { text: `Manuscript ${known.status.toLowerCase()}` };
+  const known = mss.find((m) => m.status && m.status !== "Approved") ?? mss.find((m) => m.status);
+  if (known?.status)
+    return { text: known.form ? `${known.status} ATBD` : `Manuscript ${known.status.toLowerCase()}` };
   if (r.period.end === "present") return { text: "Ongoing", ongoing: true };
   return null;
 }

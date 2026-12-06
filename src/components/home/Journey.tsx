@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { experience } from "@/content/experience";
 import type { DateRange, Experience } from "@/content/types";
 import { formatDate } from "@/lib/format";
@@ -49,7 +49,49 @@ const lanes = [
   { value: "leadership", label: "Leadership" },
 ];
 
+/** The same roles as a vertical timeline: newest first, one dot per role, details one click away. */
+function Timeline({ list }: { list: Experience[] }) {
+  return (
+    <ol className={styles.tl}>
+      {list.map((x) => (
+        <li key={x.id} className={styles.tlItem} data-lane={x.group}>
+          <span className={styles.tlDate}>{x.period ? range(x.period) : "Dates not listed"}</span>
+          <span className={styles.tlDot} aria-hidden />
+          <details className={styles.tlCard}>
+            <summary>
+              <Logo e={x} size={36} />
+              <span className={styles.tlHead}>
+                <span className={styles.tlOrg}>{x.org}</span>
+                <span className={styles.tlRole}>{x.role}</span>
+              </span>
+              <span className={styles.tlBadges}>
+                {x.internship && <span className="badge">Internship</span>}
+                <span className="badge" data-tone={x.group === "research" ? "accent" : undefined}>
+                  {laneName[x.group]}
+                </span>
+              </span>
+            </summary>
+            <ul className={styles.points}>
+              {(x.points.length ? x.points : x.highlight ? [x.highlight] : []).map((pt) => (
+                <li key={pt}>
+                  <Rich>{pt}</Rich>
+                </li>
+              ))}
+            </ul>
+            {x.research && (
+              <Link className={styles.more} href={`/research/${x.research}`}>
+                Read the research note →
+              </Link>
+            )}
+          </details>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function Journey() {
+  const [view, setView] = useState("panel");
   const { lane, role } = useExpView();
   const list =
     lane === "all"
@@ -101,6 +143,15 @@ export function Journey() {
 
       <div className={styles.lanes}>
         <Segment
+          label="Experience view"
+          items={[
+            { value: "panel", label: "Panel" },
+            { value: "timeline", label: "Timeline" },
+          ]}
+          value={view}
+          onChange={setView}
+        />
+        <Segment
           label="Filter experience"
           items={lanes}
           value={lane}
@@ -108,6 +159,9 @@ export function Journey() {
         />
       </div>
 
+      {view === "timeline" ? (
+        <Timeline list={list} />
+      ) : (
       <div className={styles.shell}>
         <div className={styles.list} role="tablist" aria-label="Roles" aria-orientation="vertical">
           {list.map((x, idx) => (
@@ -165,6 +219,7 @@ export function Journey() {
           )}
         </div>
       </div>
+      )}
     </section>
   );
 }

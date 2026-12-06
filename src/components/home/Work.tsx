@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { projects } from "@/content/honours";
@@ -15,6 +16,11 @@ import { Co2Visual } from "../visuals/Co2Visual";
 import { MaritimeVisual } from "../visuals/MaritimeVisual";
 import { No2Visual } from "../visuals/No2Visual";
 import styles from "./Work.module.css";
+
+const Blueprint = dynamic(() => import("../ui/interactive-workflow-blueprint"), {
+  ssr: false,
+  loading: () => <div style={{ minHeight: "15rem" }} aria-hidden />,
+});
 
 const visuals = { co2: Co2Visual, no2: No2Visual, maritime: MaritimeVisual };
 
@@ -104,7 +110,7 @@ function projectTile(id: string, span: 5 | 7): Tile {
       </Window>
     ) : (
       <Window title={`${p.name} · architecture`} note="Schematic, not data">
-        <Nodes stages={p.architecture} />
+        <Blueprint stages={p.architecture} title={p.name} />
       </Window>
     ),
   };

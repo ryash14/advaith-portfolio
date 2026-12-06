@@ -1,0 +1,96 @@
+.page {
+  display: grid;
+  gap: var(--s-7);
+  max-width: 52rem;
+  padding-top: clamp(var(--s-8), 4rem + 4vw, var(--s-10));
+  padding-bottom: var(--s-9);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.title {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  color: var(--ink-2);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.formats {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.formats a,
+.page a {
+  color: var(--accent);
+}
+
+.page h2 {
+  margin-bottom: var(--s-3);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.25rem;
+  font-weight: 560;
+}
+
+.page h3 {
+  font-size: 1rem;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--s-2) var(--s-4);
+  margin: 0;
+}
+
+.dl dt {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+.dl dd {
+  margin: 0;
+}
+
+.list {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.list li > * + * {
+  margin-top: var(--s-1);
+}
+
+.list li ul {
+  display: grid;
+  gap: var(--s-1);
+  padding-left: 1.1em;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 39.99rem) {
+  .dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .dl dd {
+    margin-bottom: var(--s-3);
+  }
+}

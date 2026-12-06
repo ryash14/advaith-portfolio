@@ -58,7 +58,7 @@ export const research: Research[] = [
     outputs: ["regime-aware-co2", "aether-co2"],
     recognition: [
       "Selected for the ISRS ICON Awards 2026, Indian Society of Remote Sensing",
-      "Presented at the 47th Asian Conference on Remote Sensing (ACRS 2026), New Delhi",
+      "Presented at the Asian Conference on Remote Sensing (ACRS 2026), New Delhi",
     ],
   },
   {

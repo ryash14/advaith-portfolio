@@ -19,6 +19,7 @@ const experienceDocs = credentials.filter((c) => c.category === "experience" && 
 export const thumbOf = (file: string) =>
   `/credentials/${file.split("/").pop()!.replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.webp`;
 
+const openable = Math.floor(credentials.filter((c) => c.file).length / 5) * 5;
 const count = (id: TabId) => (id === "all" ? credentials.length : credentials.filter((c) => c.category === id).length);
 
 export function CredentialsVault({ num }: { num: string }) {
@@ -43,7 +44,7 @@ export function CredentialsVault({ num }: { num: string }) {
           num={num}
           id="credentials-title"
           title="Credentials"
-          intro="Certificates and experience letters can be opened here. Letters of recommendation are confidential and sent to admissions on request."
+          intro={`${openable}+ certificates and experience letters can be opened here, and more are available on request. Letters of recommendation are confidential and sent to admissions on request.`}
         />
         <div className={styles.folder}>
           <FolderBox

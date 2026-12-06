@@ -149,7 +149,7 @@ export default function CvPage() {
             </Entry>
           ))}
         </ol>
-        <h3 className={styles.h3}>Manuscripts, not yet published</h3>
+        <h3 className={styles.h3}>Under review and in progress (not yet published)</h3>
         <ol className={styles.list}>
           {manuscripts.map((m) => (
             <Entry key={m.id} where={m.status}>

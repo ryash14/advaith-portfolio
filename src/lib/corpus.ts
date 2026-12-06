@@ -46,7 +46,7 @@ export const corpus: Doc[] = [
     kind: "Manuscript",
     title: strip(m.title),
     href: `/#pub-${m.id}`,
-    text: strip(`Not yet published. ${m.role}${m.status ? `, ${m.status.toLowerCase()}` : ""}. ${m.summary ?? ""}`),
+    text: strip(`${m.form ? m.form + ", not a journal paper." : "Not yet published."} ${m.role}${m.status ? `, ${m.status.toLowerCase()}` : ""}. ${m.summary ?? ""}`),
   })),
   ...experience.map((e) => ({
     id: `exp-${e.id}`,

@@ -655,3 +655,10 @@ html .rubber-segment {
   overflow-x: auto;
   scrollbar-width: none;
 }
+
+/* Room for the bottom dock on phones */
+@media (max-width: 47.99rem) {
+  body {
+    padding-bottom: 5.5rem;
+  }
+}

@@ -1,0 +1,89 @@
+.card {
+  display: grid;
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+  padding: clamp(1rem, 0.5rem + 2vw, 1.75rem);
+  border-radius: 24px;
+  background: var(--paper-2);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.total {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.total b {
+  font-weight: 560;
+}
+
+.sub {
+  max-width: 46ch;
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.sub a {
+  color: var(--accent);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  max-height: 22rem;
+}
+
+.l0 {
+  fill: var(--rule-strong);
+}
+.l1 {
+  fill: color-mix(in srgb, var(--accent) 28%, var(--rule-strong));
+}
+.l2 {
+  fill: color-mix(in srgb, var(--accent) 52%, var(--rule-strong));
+}
+.l3 {
+  fill: color-mix(in srgb, var(--accent) 76%, var(--rule-strong));
+}
+.l4 {
+  fill: var(--accent);
+}
+
+.left {
+  filter: brightness(0.82);
+}
+.right {
+  filter: brightness(0.68);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pills li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+
+.pills b {
+  color: var(--ink);
+  font-weight: 560;
+}

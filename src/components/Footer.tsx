@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { links, profile } from "@/content/profile";
 import styles from "./Footer.module.css";
 
@@ -19,6 +20,9 @@ export function Footer() {
         </li>
         <li>
           <a href={links.github.href}>GitHub</a>
+        </li>
+        <li>
+          <Link href="/agents">For AI agents</Link>
         </li>
       </ul>
     </footer>

@@ -35,9 +35,9 @@ const metrics: Metric[] = [
     href: "#honours",
   },
   {
-    value: String(publications.length),
-    label: "Peer-reviewed papers",
-    sub: `${manuscripts.length} manuscripts in progress`,
+    value: String(publications.length + manuscripts.length),
+    label: "Papers and manuscripts",
+    sub: `${publications.length} published · ${manuscripts.length} under review or in progress`,
     href: "#publications",
   },
   {

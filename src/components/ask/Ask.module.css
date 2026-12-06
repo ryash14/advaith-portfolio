@@ -368,3 +368,43 @@
   font-size: 12px;
   line-height: 1.5;
 }
+
+/* Beam border: a short arc of accent light travels the edge of the input */
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam), transparent 0 72%, var(--accent) 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-out);
+}
+
+.form:focus-within::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .form::before {
+    animation: beam 5s linear infinite;
+  }
+  .form:focus-within::before {
+    animation-duration: 2.4s;
+  }
+  @keyframes beam {
+    to {
+      --beam: 360deg;
+    }
+  }
+}

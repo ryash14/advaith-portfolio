@@ -45,10 +45,10 @@ export function PublicationRow({
     return (
       <article id={`pub-${m.id}`} className={`target-flash ${styles.card} ${styles.manuscript}`} aria-labelledby={titleId}>
         <div className={styles.top}>
-          <span className="badge" data-tone={m.status ? "warn" : undefined}>
+          <span className="badge" data-tone={m.status === "Approved" ? "ok" : "warn"}>
             {m.status ?? "In progress"}
           </span>
-          <span className="badge">Not yet published</span>
+          <span className="badge">{m.form ? "ATBD" : "Not yet published"}</span>
           <span className={styles.role}>{m.role}</span>
         </div>
         <H id={titleId} className={styles.title}>

@@ -13,7 +13,7 @@ export const honours: Honour[] = [
     id: "acrs-2026",
     featured: true,
     title: "Asian Conference on Remote Sensing (ACRS 2026), presenter",
-    date: "2026-10",
+    date: "2026",
     detail: "Presented research in New Delhi to an international remote-sensing audience.",
   },
   {

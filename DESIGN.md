@@ -63,3 +63,13 @@ No axe violations in either theme, no horizontal overflow from 360px, WCAG AA, v
 - **Hero:** builder-and-researcher line first, current work second. The stage holds a hairline **metrics ledger** (internships and placements, achievements, papers, CGPA, IELTS) above a "Currently" card. All figures are counted from the content files; linked figures jump to the evidence (internships open Experience filtered; achievements and papers scroll to their sections). IELTS has nothing further to show, so it is not a link. This is a ledger of cells with mono numerals, not stat tiles.
 - **Experience:** filter adds "Internships"; filter and selected role live in the URL (`?exp=internships&role=drdo`, `src/lib/expStore.ts`). Achievement cards with an `experience` id link to their role.
 - **Papers:** a closed `<details>` per paper shows the published `abstract` when set, otherwise "What I did" from the linked research note.
+
+## v7 additions
+
+- **Mobile (below 48rem):** section navigation is a bottom dock (`MobileDock`), after the React Bits Dock: soft pill, pressed item lifts and shows its name, current section filled, Contact as the last item. The top bar keeps logo, Ask and theme. The floating Contact pill is hidden on phones; its panel opens above the dock.
+- **Ask input:** a short accent arc travels the input's border (conic-gradient mask, `@property --beam`); faster while focused; static under reduced motion.
+- **Experience:** Panel / Timeline view toggle next to the filter. Timeline is a vertical rail with one dot per role and a details card.
+- **Work:** projects without a screenshot show an interactive flow (`ui/interactive-workflow-blueprint.tsx`, `@xyflow/react` 12, loaded on demand) built from the project's own `architecture`; nodes can be dragged, wiring is read-only.
+- **Open-source activity:** Grid / Skyline contribution graph from a committed snapshot; shown only above the threshold in `gate.ts`.
+- **404:** lost-signal page with a satellite on an orbit, working routes back, Ask button.
+- **Agents:** `/agents` (HTML), `/agents.md`, `/agents.json`, `/llms.txt`, linked from the footer, `<link rel=alternate>` and robots. All generated from content by `src/lib/dossier.ts`.
