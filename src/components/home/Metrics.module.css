@@ -1,13 +1,14 @@
-/* A ledger, not tiles: hairline-divided cells with mono numerals; linked cells reveal an arrow. */
+/* A ledger, not tiles: hairline-divided cells, large mono numerals, and under each figure a small
+   drawing made from its own data (one tick per internship, per achievement, per paper). */
 .row {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--paper);
-  box-shadow: 0 0 0 1px var(--rule);
+  box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -28px rgb(0 0 0 / 0.25);
   overflow: hidden;
 }
 
@@ -19,16 +20,32 @@
   position: relative;
   display: grid;
   align-content: start;
-  gap: 4px;
+  gap: 6px;
   height: 100%;
-  padding: var(--s-4) var(--s-4) var(--s-5);
+  padding: var(--s-5) var(--s-5) var(--s-5);
   color: inherit;
   text-decoration: none;
   transition: background-color 150ms var(--ease-out);
 }
 
+a.cell::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-out);
+}
+
 a.cell:hover {
   background: var(--paper-2);
+}
+
+a.cell:hover::after,
+a.cell:focus-visible::after {
+  transform: scaleX(1);
 }
 
 a.cell:focus-visible {
@@ -38,23 +55,24 @@ a.cell:focus-visible {
 
 .value {
   font-family: var(--font-mono), monospace;
-  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
-  line-height: 1.05;
+  font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem);
+  line-height: 1;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
 
 .label {
+  margin-top: var(--s-2);
   font-size: 0.9375rem;
   font-weight: 560;
   line-height: 1.3;
 }
 
 .sub {
+  color: var(--ink-2);
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--ink-2);
 }
 
 .go {
@@ -72,6 +90,118 @@ a.cell:focus-visible .go {
   transform: translate(1px, -1px);
 }
 
+/* Ticks: one per item */
+.ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: var(--s-3) 0 var(--s-1);
+}
+
+.ticks i {
+  width: 6px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--ink-3);
+  transform-origin: bottom;
+}
+
+.ticks i[data-tone="research"] {
+  background: var(--accent);
+}
+.ticks i[data-tone="industry"] {
+  background: var(--ink);
+}
+.ticks i[data-tone="leadership"] {
+  background: var(--ink-3);
+}
+.ticks i[data-tone="stat"] {
+  background: var(--ink);
+}
+.ticks i[data-tone="plain"] {
+  background: var(--ink-3);
+}
+.ticks i[data-tone="published"] {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  background: var(--ink);
+}
+.ticks i[data-tone="pending"] {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+}
+
+/* Bars: CGPA fill and the nine IELTS bands */
+.bar {
+  display: block;
+  height: 6px;
+  margin: calc(var(--s-3) + 6px) 0 var(--s-2);
+  border-radius: 3px;
+  background: var(--rule-strong);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+.segs {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: 3px;
+  margin: calc(var(--s-3) + 6px) 0 var(--s-2);
+}
+
+.segs i {
+  position: relative;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+  overflow: hidden;
+}
+
+.segs i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: calc(var(--f) * 100%);
+  background: var(--ink);
+}
+
+/* Drawn once on load, never looping */
+@media (prefers-reduced-motion: no-preference) {
+  .ticks i {
+    animation: grow 520ms var(--ease-out) both;
+  }
+  .ticks i:nth-child(n) {
+    animation-delay: calc(120ms + var(--i, 0) * 0ms);
+  }
+  .bar i,
+  .segs i::after {
+    animation: fill 700ms var(--ease-out) 150ms both;
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0.2);
+      opacity: 0;
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
 @media (max-width: 63.99rem) {
   .row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -85,6 +215,9 @@ a.cell:focus-visible .go {
   .row > li:last-child {
     grid-column: 1 / -1;
     border-left: 0;
+  }
+  .cell {
+    padding: var(--s-4);
   }
   .go {
     opacity: 1;
