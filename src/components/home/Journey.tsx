@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { experience } from "@/content/experience";
 import type { DateRange, Experience } from "@/content/types";
 import { formatDate } from "@/lib/format";
@@ -49,49 +49,74 @@ const lanes = [
   { value: "leadership", label: "Leadership" },
 ];
 
-/** The same roles as a vertical timeline: newest first, one dot per role, details one click away. */
+/** The same roles as a vertical timeline: newest first, the result of each role stated, details one click away. */
 function Timeline({ list }: { list: Experience[] }) {
   return (
     <ol className={styles.tl}>
-      {list.map((x) => (
-        <li key={x.id} className={styles.tlItem} data-lane={x.group}>
-          <span className={styles.tlDate}>{x.period ? range(x.period) : "Dates not listed"}</span>
-          <span className={styles.tlDot} aria-hidden />
-          <details className={styles.tlCard}>
-            <summary>
-              <Logo e={x} size={36} />
-              <span className={styles.tlHead}>
-                <span className={styles.tlOrg}>{x.org}</span>
-                <span className={styles.tlRole}>{x.role}</span>
-              </span>
-              <span className={styles.tlBadges}>
+      {list.map((x) => {
+        const lead = x.highlight ?? x.points[0];
+        const rest = x.points.length ? x.points : [];
+        return (
+          <li key={x.id} className={styles.tlItem} data-lane={x.group}>
+            <time className={styles.tlDate}>{x.period ? range(x.period) : "Dates not listed"}</time>
+            <span className={styles.tlDot} aria-hidden />
+            <article className={styles.tlBody}>
+              <header className={styles.tlHead}>
+                <Logo e={x} size={40} />
+                <div className={styles.tlTitle}>
+                  <h3 className={styles.tlOrg}>{x.org}</h3>
+                  <p className={styles.tlRole}>{x.role}</p>
+                </div>
+              </header>
+              <p className={styles.tlBadges}>
                 {x.internship && <span className="badge">Internship</span>}
                 <span className="badge" data-tone={x.group === "research" ? "accent" : undefined}>
                   {laneName[x.group]}
                 </span>
-              </span>
-            </summary>
-            <ul className={styles.points}>
-              {(x.points.length ? x.points : x.highlight ? [x.highlight] : []).map((pt) => (
-                <li key={pt}>
-                  <Rich>{pt}</Rich>
-                </li>
-              ))}
-            </ul>
-            {x.research && (
-              <Link className={styles.more} href={`/research/${x.research}`}>
-                Read the research note →
-              </Link>
-            )}
-          </details>
-        </li>
-      ))}
+                {x.place && <span className="badge">{x.place}</span>}
+              </p>
+              {lead && (
+                <p className={styles.tlLead}>
+                  <Rich>{lead}</Rich>
+                </p>
+              )}
+              {rest.length > 1 && (
+                <details className={styles.tlMore}>
+                  <summary>All details</summary>
+                  <ul className={styles.points}>
+                    {rest.map((pt) => (
+                      <li key={pt}>
+                        <Rich>{pt}</Rich>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {x.research && (
+                <Link className={styles.more} href={`/research/${x.research}`}>
+                  Read the research note →
+                </Link>
+              )}
+            </article>
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
+const NARROW = "(max-width: 47.99rem)";
+const subscribeNarrow = (cb: () => void) => {
+  const mq = window.matchMedia(NARROW);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
 export function Journey() {
-  const [view, setView] = useState("panel");
+  // Phones open on the timeline, wider screens on the panel; choosing a view overrides that.
+  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
+  const [picked, setView] = useState<string | null>(null);
+  const view = picked ?? (narrow ? "timeline" : "panel");
   const { lane, role } = useExpView();
   const list =
     lane === "all"

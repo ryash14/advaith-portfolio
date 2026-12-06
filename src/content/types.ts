@@ -131,6 +131,8 @@ export type Experience = {
 };
 
 export type Education = {
+  /** Short name of the stage, e.g. "Engineering (B.E.)". */
+  level: string;
   institution: string;
   qualification: string;
   detail?: string;

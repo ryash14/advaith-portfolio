@@ -217,11 +217,9 @@
   font-size: 13px;
 }
 
-/* Timeline view */
+/* Timeline view: a rail with one dot per role; the result of each role is always visible */
 .tl {
   position: relative;
-  display: grid;
-  gap: var(--s-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -230,22 +228,27 @@
 .tl::before {
   content: "";
   position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 9.25rem;
+  top: 12px;
+  bottom: 12px;
+  left: 10.25rem;
   width: 1px;
   background: var(--rule-strong);
 }
 
 .tlItem {
   display: grid;
-  grid-template-columns: 8.5rem 1.5rem minmax(0, 1fr);
-  gap: 0 var(--s-3);
+  grid-template-columns: 9rem 1.5rem minmax(0, 1fr);
+  gap: 0 var(--s-4);
   align-items: start;
+  padding-bottom: var(--s-6);
+}
+
+.tlItem:last-child {
+  padding-bottom: 0;
 }
 
 .tlDate {
-  padding-top: 14px;
+  padding-top: 6px;
   color: var(--ink-3);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
@@ -259,7 +262,7 @@
   justify-self: center;
   width: 11px;
   height: 11px;
-  margin-top: 17px;
+  margin-top: 9px;
   border-radius: 50%;
   background: var(--paper);
   box-shadow: 0 0 0 2px var(--ink-3);
@@ -269,80 +272,92 @@
   box-shadow: 0 0 0 2px var(--accent);
 }
 
-.tlCard {
-  padding: 0 var(--s-4);
+.tlBody {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
   border-radius: 16px;
   background: var(--paper-2);
 }
 
-.tlCard summary {
+.tlHead {
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  min-height: 56px;
-  padding: var(--s-3) 0;
-  cursor: pointer;
-  list-style: none;
 }
 
-.tlCard summary::-webkit-details-marker {
-  display: none;
-}
-
-.tlCard summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-.tlHead {
-  display: grid;
+.tlTitle {
   min-width: 0;
-  flex: 1;
 }
 
 .tlOrg {
+  font-size: 1.0625rem;
   font-weight: 560;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .tlRole {
+  margin: 0;
   color: var(--ink-2);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .tlBadges {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  justify-content: flex-end;
+  margin: 0;
 }
 
-.tlCard[open] {
-  padding-bottom: var(--s-4);
+.tlLead {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.tlMore summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tlMore summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tlMore .points {
+  margin-top: var(--s-2);
 }
 
 @media (max-width: 47.99rem) {
   .tl::before {
-    left: 0.4rem;
+    left: 5px;
   }
   .tlItem {
-    grid-template-columns: 1rem minmax(0, 1fr);
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 0 var(--s-3);
+    padding-bottom: var(--s-5);
   }
   .tlDate {
     grid-column: 2;
-    padding: 0 0 4px;
+    padding: 0 0 6px;
     text-align: left;
   }
   .tlDot {
     grid-column: 1;
     grid-row: 1 / span 2;
-    margin-top: 4px;
+    margin-top: 3px;
   }
-  .tlCard {
+  .tlBody {
     grid-column: 2;
-  }
-  .tlBadges {
-    display: none;
+    padding: var(--s-3);
   }
 }

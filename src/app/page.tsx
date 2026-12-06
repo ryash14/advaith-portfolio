@@ -3,6 +3,7 @@ import { Contributions } from "@/components/github/Contributions";
 import { showContributions } from "@/components/github/gate";
 import { CredentialsVault } from "@/components/credentials/CredentialsVault";
 import { Hero } from "@/components/home/Hero";
+import { Education } from "@/components/home/Education";
 import { Honours } from "@/components/home/Honours";
 import { Journey } from "@/components/home/Journey";
 import { PublicationsSection } from "@/components/home/PublicationsSection";
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <Journey />
       <Honours />
+      <Education />
       <Work />
       <PublicationsSection />
       <About />

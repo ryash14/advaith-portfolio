@@ -87,11 +87,11 @@ export const manuscripts: Manuscript[] = [
     title:
       "Satellite-based Surface CO₂ at Hourly Interval: Atmospheric Estimation Through Hybrid Ensemble Reconstruction of Surface CO₂ (AETHER-CO₂)",
     shortTitle: "AETHER-CO₂: hourly surface estimates from one overpass",
-    role: "Author",
+    role: "Second author",
     status: "Approved",
     form: "Algorithm Theoretical Basis Document (ATBD)",
     summary:
-      "The algorithm theoretical basis document for AETHER-CO₂, the framework behind the hourly surface CO₂ work at NRSC. It is a technical document, not a journal paper.",
+      "The algorithm theoretical basis document for AETHER-CO₂, completed in June 2026 under ISRO’s NICES programme and approved by NRSC leadership. It is a technical document, not a journal paper.",
     research: "hourly-surface-co2",
   },
   {

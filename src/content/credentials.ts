@@ -25,7 +25,7 @@ export const credentials: Credential[] = [
   // Letters of recommendation (listed only)
   { id: "lor-isro", category: "letter", title: "Letter of recommendation, Dr. Mahesh Pathakoti", issuer: "ISRO National Remote Sensing Centre" },
   { id: "lor-mvsr", category: "letter", title: "Letter of recommendation, Dr. Sandhya Banda", issuer: "MVSR Engineering College" },
-  { id: "lor-dhruva", category: "letter", title: "Letter of recommendation, Srujan", issuer: "Dhruva Space" },
+  { id: "lor-dhruva", category: "letter", title: "Letter of recommendation, Srujan Reddy Maram", issuer: "Dhruva Space" },
 
   // Experience certificates
   { id: "exp-dhruva", category: "experience", title: "Dhruva Space experience certificate", issuer: "Dhruva Space", file: "/internships/Dhruva Space.pdf" },

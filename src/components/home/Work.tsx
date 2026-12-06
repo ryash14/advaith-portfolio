@@ -161,28 +161,49 @@ export function Work() {
       </div>
 
       <div className={styles.showcase}>
-        <div className={styles.pager}>
-          <p className={styles.pagerCount} aria-live="polite">
-            <b>{String(idx + 1).padStart(2, "0")}</b> of {String(shown.length).padStart(2, "0")}
-            {nextTile ? (
-              <span>
-                {" "}
-                · next: {nextTile.title}
-              </span>
-            ) : (
-              <span> · last item</span>
-            )}
+        <div className={styles.rail}>
+          <p className={styles.railHead} id={`${uid}-rail`}>
+            <span>All work</span>
+            <span className={styles.railCount}>
+              {idx + 1} of {shown.length}
+            </span>
           </p>
-          <div className={styles.pagerBtns}>
-            <button type="button" className={styles.pagerBtn} disabled={idx === 0} onClick={() => setSel(shown[idx - 1].id)} aria-label="Previous work">
-              ← Previous
+          <p className={styles.swipe} aria-hidden>
+            Tap a title to switch. Swipe for more →
+          </p>
+        <div className={styles.strip} role="tablist" aria-labelledby={`${uid}-rail`} aria-label="Choose a piece of work" aria-orientation="horizontal">
+          {shown.map((t, n) => (
+            <button
+              key={t.id}
+              ref={(el) => {
+                tabs.current[n] = el;
+              }}
+              role="tab"
+              type="button"
+              id={`${uid}-tab-${t.id}`}
+              aria-selected={t.id === cur.id}
+              aria-controls={`${uid}-panel`}
+              tabIndex={t.id === cur.id ? 0 : -1}
+              className={styles.tab}
+              onClick={() => setSel(t.id)}
+              onKeyDown={(e) => {
+                const last = shown.length - 1;
+                const next = e.key === "ArrowRight" ? Math.min(last, n + 1) : e.key === "ArrowLeft" ? Math.max(0, n - 1) : e.key === "Home" ? 0 : e.key === "End" ? last : -1;
+                if (next < 0) return;
+                e.preventDefault();
+                setSel(shown[next].id);
+                tabs.current[next]?.focus();
+              }}
+            >
+              <span className={styles.tabNum}>{String(n + 1).padStart(2, "0")}</span>
+              <span className={styles.tabTitle}>{t.title}</span>
+              <span className={styles.tabMeta}>{t.kind === "Research" ? "Research" : "Project"}</span>
             </button>
-            <button type="button" className={styles.pagerBtn} disabled={!nextTile} onClick={() => nextTile && setSel(nextTile.id)} aria-label="Next work">
-              Next →
-            </button>
-          </div>
+          ))}
+        </div>
         </div>
 
+        <div className={styles.main}>
         <div
           id={`${uid}-panel`}
           role="tabpanel"
@@ -226,6 +247,11 @@ export function Work() {
                   Architecture and details <Icon name="external" size={14} />
                 </button>
               )}
+              {nextTile && (
+                <button type="button" className={styles.secondary} onClick={() => setSel(nextTile.id)}>
+                  Next: {nextTile.title} →
+                </button>
+              )}
               {cur.project?.url && (
                 <a className={styles.secondary} href={cur.project.url} target="_blank" rel="noreferrer">
                   Live demo <Icon name="external" size={14} />
@@ -235,35 +261,6 @@ export function Work() {
           </div>
         </div>
 
-        <div className={styles.strip} role="tablist" aria-label="Choose a piece of work" aria-orientation="horizontal">
-          {shown.map((t, n) => (
-            <button
-              key={t.id}
-              ref={(el) => {
-                tabs.current[n] = el;
-              }}
-              role="tab"
-              type="button"
-              id={`${uid}-tab-${t.id}`}
-              aria-selected={t.id === cur.id}
-              aria-controls={`${uid}-panel`}
-              tabIndex={t.id === cur.id ? 0 : -1}
-              className={styles.tab}
-              onClick={() => setSel(t.id)}
-              onKeyDown={(e) => {
-                const last = shown.length - 1;
-                const next = e.key === "ArrowRight" ? Math.min(last, n + 1) : e.key === "ArrowLeft" ? Math.max(0, n - 1) : e.key === "Home" ? 0 : e.key === "End" ? last : -1;
-                if (next < 0) return;
-                e.preventDefault();
-                setSel(shown[next].id);
-                tabs.current[next]?.focus();
-              }}
-            >
-              <span className={styles.tabNum}>{String(n + 1).padStart(2, "0")}</span>
-              <span className={styles.tabTitle}>{t.title}</span>
-              <span className={styles.tabMeta}>{t.kind === "Research" ? "Research" : "Project"}</span>
-            </button>
-          ))}
         </div>
       </div>
 

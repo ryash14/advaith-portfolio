@@ -44,7 +44,7 @@ const metrics: Metric[] = [
     value: cgpa.replace(/ \/ 10$/, "").replace("CGPA ", ""),
     label: "CGPA, out of 10",
     sub: `B.E. Computer Science, ${education[0].institution}`,
-    href: "#about",
+    href: "#education",
   },
   {
     value: profile.english.result,

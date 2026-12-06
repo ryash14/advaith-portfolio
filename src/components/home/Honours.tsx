@@ -22,17 +22,19 @@ export function Honours() {
         {honours.map((h, i) => (
           <li key={h.id} id={`honour-${h.id}`} className={styles.item} data-span={spans[i] ?? 4}>
             <Spot padding="1.5rem" className={styles.card}>
-              <div className={styles.top}>
-                {h.stat ? (
-                  <p className={styles.stat}>
-                    <span className={styles.value}>{h.stat.value}</span>
-                    <span className={styles.statLabel}>{h.stat.label}</span>
-                  </p>
-                ) : (
-                  <span />
-                )}
-                {h.date && <span className="badge">{formatDate(h.date)}</span>}
-              </div>
+              {(h.stat || h.date) && (
+                <div className={styles.top}>
+                  {h.stat ? (
+                    <p className={styles.stat}>
+                      <span className={styles.value}>{h.stat.value}</span>
+                      <span className={styles.statLabel}>{h.stat.label}</span>
+                    </p>
+                  ) : (
+                    <span />
+                  )}
+                  {h.date && <span className="badge">{formatDate(h.date)}</span>}
+                </div>
+              )}
               <h3 className={styles.title}>
                 <Rich>{h.title}</Rich>
               </h3>

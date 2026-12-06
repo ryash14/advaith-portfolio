@@ -91,3 +91,17 @@ The letters were used only as a factual source. Nothing is quoted from them, and
 42. **Certificates wording:** the vault says "20+ certificates and experience letters, and more on request" (counted from the files, rounded down to a multiple of five).
 43. **ATBD author role:** the entry now says "Author" (it said "Corresponding author", which the NRSC letter does not support). Set the exact position once confirmed.
 44. **Ask AI notice:** the sidebar intro already says questions and retrieved passages are sent to Groq. Keep it in step with any change of provider.
+
+## Resolved from the documents, 6 Dec 2026
+
+Facts below now follow the certificates and letters (read from the scans; nothing quoted).
+
+- **Internships: 9.** The MVSR website role is an internship (resume: "Web Developer Intern (Team Lead)"), so it counts. The MVSR letter says eight, so the resume and Advaith's count are used.
+- **ISRO NRSC dates:** the certificate says 17 Nov 2025 to 6 May 2026; the supervisor's letter says Oct 2025 to May 2026. The site shows the certificate dates (Nov 2025 – May 2026).
+- **ATBD:** completed June 2026 under ISRO's NICES programme, approved by NRSC leadership; Advaith is **second author** (Dr. Pathakoti first). The regime-aware journal paper has Advaith first, as his letter states. Item 38's open question on the ATBD role is closed.
+- **CSI Project Expo:** the supervisor's letter says 140 teams; the site now says 140 (resume says 139). Closes item 16.
+- **R&D Club:** the leadership certificate gives the 2025–2026 academic year.
+- **Dhruva Space:** the completion letter gives intern start 18 May 2026 (relieved 31 Jul 2026 at his request, which is consistent with the move to a full-time role); the recommender supervised him June to November 2026. Item 25 is closed in favour of May 2026 start; the full-time start date is still not documented.
+- **Dhruva recommender:** Srujan Reddy Maram, formerly Vice President (Firmware, Software and DSP) at Dhruva Space, now Director at Analogics Tech India. Closes item 28.
+- **ACRS:** confirmed correct by Advaith and consistent with the resume and ISRO letter ("presented at ACRS 2026 in New Delhi").
+- **Still open:** MVSR website lead dates (resume 2023; the college's appreciation letter is dated 29 Sep 2025 and calls it a "temporary homepage"); the ISRO letter mentions a patent in preparation and national deployment approval (not on the site: confirm before adding).

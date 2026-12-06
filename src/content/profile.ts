@@ -66,6 +66,7 @@ export const pendingProfiles: Link[] = [];
 
 export const education: Education[] = [
   {
+    level: "Engineering (B.E.)",
     institution: "MVSR Engineering College",
     qualification: "Bachelor of Engineering, Computer Science and Engineering",
     detail: "Affiliated to Osmania University",
@@ -74,6 +75,7 @@ export const education: Education[] = [
     period: { start: "2022", end: "2026" },
   },
   {
+    level: "Intermediate (12th)",
     institution: "Sri Chaitanya Junior Kalasala",
     qualification: "Intermediate (Mathematics, Physics, Chemistry)",
     result: "97.2%",
@@ -81,6 +83,7 @@ export const education: Education[] = [
     period: { start: "2020", end: "2022" },
   },
   {
+    level: "Secondary (10th)",
     institution: "Gautami Group of Schools",
     qualification: "Secondary School Certificate",
     result: "CGPA 10.0\u00a0/\u00a010",

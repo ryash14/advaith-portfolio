@@ -29,7 +29,7 @@ const ORDINALS: Record<string, string> = { "1st": "First", "2nd": "Second", "3rd
 const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 /**
- * The stat as a phrase for running text: { "1st", "of 139 teams" } -> "First of 139 teams",
+ * The stat as a phrase for running text: { "1st", "of 140 teams" } -> "First of 140 teams",
  * { "Top 5", "of 80,000+ teams" } -> "Top five of 80,000+ teams".
  * Returns null when the detail sentence already states it, so each fact is said once.
  */

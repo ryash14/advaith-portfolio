@@ -1,8 +1,7 @@
 "use client";
 
 import { facts } from "@/content/facts";
-import { education, profile, skills } from "@/content/profile";
-import { formatRange } from "@/lib/format";
+import { profile, skills } from "@/content/profile";
 import { roll, useFacts } from "@/lib/factsStore";
 import { Icon } from "../Icon";
 import { Rich } from "../Rich";
@@ -68,24 +67,6 @@ export function About() {
             </li>
           ))}
 
-          <li className={styles.edu}>
-            <Spot padding="1.5rem" className={styles.fill}>
-              <h3 className="label">Education</h3>
-              <ol className={styles.eduList}>
-                {education.map((e) => (
-                  <li key={e.institution}>
-                    <p className={styles.eduName}>{e.institution}</p>
-                    <p className={styles.eduMeta}>
-                      {e.qualification}
-                    </p>
-                    <p className={styles.eduMeta}>
-                      {e.result.replace(/ /g, " ")} · {formatRange(e.period)}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </Spot>
-          </li>
         </ul>
       </div>
     </section>

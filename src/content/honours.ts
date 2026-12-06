@@ -40,10 +40,10 @@ export const honours: Honour[] = [
   },
   {
     id: "csi-expo-2025",
-    stat: { value: "1st", label: "of 139 teams" },
+    stat: { value: "1st", label: "of 140 teams" },
     title: "Computer Society of India Project Expo 2025, first place",
     date: "2025",
-    detail: "Led the team to first place among 139 teams.",
+    detail: "Led the team to first place among 140 teams.",
   },
   {
     id: "encode-2025",

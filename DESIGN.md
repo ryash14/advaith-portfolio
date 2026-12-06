@@ -73,3 +73,9 @@ No axe violations in either theme, no horizontal overflow from 360px, WCAG AA, v
 - **Open-source activity:** Grid / Skyline contribution graph from a committed snapshot; shown only above the threshold in `gate.ts`.
 - **404:** lost-signal page with a satellite on an orbit, working routes back, Ask button.
 - **Agents:** `/agents` (HTML), `/agents.md`, `/agents.json`, `/llms.txt`, linked from the footer, `<link rel=alternate>` and robots. All generated from content by `src/lib/dossier.ts`.
+
+## v8 additions
+
+- **Education** is its own section (ledger of three stages, result first), after Achievements; not in the nav, linked from the hero CGPA figure.
+- **Experience:** timeline is the default below 48rem; wider screens open on the panel; a chosen view is kept. Timeline entries show the result of each role without opening anything; "All details" opens the rest.
+- **Work:** selector is a numbered list beside the stage (sticky), and a labelled swipe row above the stage on phones; every description ends with a "Next" button.
