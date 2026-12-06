@@ -33,7 +33,7 @@ const layout = (stages: string[]): Step[] =>
   stages.map((label, i) => ({
     id: `s${i}`,
     type: "step",
-    position: { x: i * 230, y: i % 2 ? 110 : 10 },
+    position: { x: i * 230, y: i % 2 ? 90 : 0 },
     data: { label, index: i },
   }));
 
@@ -59,9 +59,9 @@ export default function WorkflowBlueprint({ stages, title }: { stages: string[];
         nodeTypes={nodeTypes}
         onNodesChange={onNodesChange}
         fitView
-        fitViewOptions={{ padding: 0.18 }}
+        fitViewOptions={{ padding: 0.08, maxZoom: 1.5 }}
         minZoom={0.3}
-        maxZoom={1.2}
+        maxZoom={1.6}
         zoomOnScroll={false}
         zoomOnDoubleClick={false}
         panOnDrag={false}

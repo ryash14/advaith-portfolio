@@ -223,3 +223,25 @@ a.cell:focus-visible .go {
     opacity: 1;
   }
 }
+
+/* One slot height for every drawing so the labels line up across the row */
+.glyph {
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  margin: var(--s-3) 0 var(--s-1);
+}
+
+.glyph > * {
+  margin: 0;
+  width: 100%;
+}
+
+.glyph .ticks {
+  align-items: center;
+}
+
+.glyph .ticks i[data-tone="published"],
+.glyph .ticks i[data-tone="pending"] {
+  margin-top: 0;
+}

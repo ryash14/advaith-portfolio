@@ -106,7 +106,7 @@ export function Metrics() {
         const body = (
           <>
             <span className={styles.value}>{m.value}</span>
-            {m.glyph}
+            {m.glyph && <span className={styles.glyph}>{m.glyph}</span>}
             <span className={styles.label}>{m.label}</span>
             <span className={styles.sub}>{m.sub}</span>
             {m.href && (

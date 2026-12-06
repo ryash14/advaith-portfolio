@@ -622,3 +622,49 @@
     box-shadow: none;
   }
 }
+
+/* Shorter stage so the title and facts sit in the first screen; facts row under the description */
+.bigStage {
+  height: clamp(17rem, 11rem + 22vw, 25rem);
+  padding: clamp(0.5rem, 0.2rem + 2vw, 1.5rem);
+  border-radius: 24px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: var(--s-2) 0 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  margin-bottom: 4px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+@media (max-width: 47.99rem) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: var(--s-3);
+  }
+}
+
+.dMain {
+  max-width: none;
+}
+
+.dBlurb {
+  max-width: 46rem;
+}

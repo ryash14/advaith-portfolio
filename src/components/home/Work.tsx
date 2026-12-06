@@ -36,6 +36,8 @@ type Tile = {
   project?: Project;
   label: string;
   tags: string[];
+  /** Plain facts shown under the description. */
+  facts: { k: string; v: string }[];
 };
 
 function Window({ title, children, note }: { title: string; children: ReactNode; note?: string }) {
@@ -83,6 +85,11 @@ function researchTile(slug: string, span: 5 | 7): Tile {
     href: `/research/${slug}`,
     label: `Research note: ${r.short}`,
     tags: r.keywords.slice(0, 4),
+    facts: [
+      { k: "Role", v: r.role },
+      { k: "Where", v: `${r.org}, ${r.place}` },
+      { k: "When", v: formatRange(r.period) },
+    ],
     stage: (
       <Window title={r.short} note="Schematic, not data">
         <Visual />
@@ -103,6 +110,11 @@ function projectTile(id: string, span: 5 | 7): Tile {
     project: p,
     label: `View architecture and details: ${p.name}`,
     tags: p.stack.slice(0, 5),
+    facts: [
+      { k: "Problem", v: p.problem },
+      { k: "What it does", v: p.outcome },
+      { k: "When", v: formatRange(p.period) },
+    ],
     stage: p.image ? (
       <Window title={p.name} note="Screenshot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -222,6 +234,14 @@ export function Work() {
                 </span>
                 <span>{cur.meta}</span>
               </p>
+              <dl className={styles.facts}>
+                {cur.facts.map((f) => (
+                  <div key={f.k}>
+                    <dt>{f.k}</dt>
+                    <dd>{f.v}</dd>
+                  </div>
+                ))}
+              </dl>
               <ul className={styles.tags} aria-label="Topics">
                 {cur.tags.map((x) => (
                   <li key={x} className="chip">
