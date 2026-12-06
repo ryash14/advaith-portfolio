@@ -4,7 +4,7 @@ import { honours, projects } from "@/content/honours";
 import { education, profile, skills } from "@/content/profile";
 import { manuscripts, publications } from "@/content/publications";
 import { research } from "@/content/research";
-import { plain } from "./format";
+import { formatDate, formatRange, plain } from "./format";
 
 /**
  * Everything the on-page assistant may say. It is built only from the typed
@@ -12,7 +12,15 @@ import { plain } from "./format";
  */
 export type Doc = { id: string; title: string; text: string; href: string; kind: string; short?: string; blurb?: string; image?: string };
 
-const strip = (s: string) => plain(s).replace(/\[\[|\]\]/g, "");
+/** Record voice: first-person site copy ("I found", "my internship") becomes third person for the assistant. */
+export const record = (s: string) =>
+  s
+    .replace(/\bI[’']m\b/g, "Advaith is")
+    .replace(/\bI[’']ve\b/g, "Advaith has")
+    .replace(/\bI\b/g, "Advaith")
+    .replace(/\bmy\b/gi, (m) => (m[0] === "M" ? "His" : "his"))
+    .replace(/\bme\b/g, "him");
+const strip = (s: string) => record(plain(s).replace(/\[\[|\]\]/g, ""));
 
 export const corpus: Doc[] = [
   {
@@ -37,7 +45,9 @@ export const corpus: Doc[] = [
         .map((p) => p.shortTitle ?? p.title)
         .join("; ")}. ${manuscripts.length} not yet published (under review, approved ATBD, or in progress): ${manuscripts
         .map((m) => m.shortTitle ?? m.title)
-        .join("; ")}. ${credentials.filter((c) => c.file).length} certificates and letters can be opened on the site.`,
+        .join("; ")}. ${credentials.filter((c) => c.file).length} certificates and letters can be opened on the site. Exact names: ${[
+        ...new Set(experience.map((e) => e.org)),
+      ].join("; ")}.`,
     ),
   },
   ...research.map((r) => ({
@@ -70,7 +80,9 @@ export const corpus: Doc[] = [
     title: `${e.role}, ${e.org}`,
     href: `/#experience`,
     short: e.org,
-    text: strip(e.points.join(" ") || e.highlight || ""),
+    text: strip(
+      `${e.role}, ${e.org}${e.period ? `, ${formatRange(e.period)}` : ""}.${e.internship ? " Internship or placement." : ""} ${e.points.join(" ") || e.highlight || ""}`,
+    ),
   })),
   ...projects.map((p) => ({
     id: `project-${p.id}`,
@@ -87,7 +99,7 @@ export const corpus: Doc[] = [
     kind: "Honour",
     title: h.title,
     href: "/#honours",
-    text: strip(h.detail),
+    text: strip(`${h.date ? `${formatDate(h.date)}. ` : ""}${h.stat ? `${h.stat.value} ${h.stat.label}. ` : ""}${h.detail}`),
   })),
   ...education.map((e, i) => ({
     id: `edu-${i}`,
@@ -314,6 +326,16 @@ export function listAnswer(query: string): string | null {
   return null;
 }
 
+/** Questions that ask for a verdict. The site records facts, so these get the facts and no assessment. */
+export function opinionAnswer(query: string): string | null {
+  const q = query.toLowerCase();
+  const verdict = /\b(good|great|best|strong|smart|talented|capable|suitable|qualified|worth|impressive|better)\b|should (we|i) (admit|hire|accept|select)|rate (him|advaith)|how does .* compare|compare (him|advaith)/.test(q);
+  const aboutHim = /\b(he|him|his|advaith|candidate|applicant|student)\b/.test(q);
+  if (!verdict || !aboutHim) return null;
+  const interns = experience.filter((e) => e.internship).length;
+  return `This site records facts rather than assessments, so it does not rate or compare. The record: ${interns} internships and placements, ${publications.length} published papers with ${manuscripts.length} more under review or in progress, and ${honours.length} achievements. Recommendation letters from the supervisors are available on request by email.`;
+}
+
 export type Reply = {
   text: string;
   hits: Hit[];
@@ -321,7 +343,7 @@ export type Reply = {
 };
 
 export function respond(query: string, asked: string[] = []): Reply {
-  const direct = listAnswer(query);
+  const direct = opinionAnswer(query) ?? listAnswer(query);
   if (direct) {
     const docs = (intentDocs(query) ?? []).filter((d) => d.id !== "overview").slice(0, 3);
     const done = new Set(asked.map((q) => q.toLowerCase()));

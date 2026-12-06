@@ -18,7 +18,7 @@ type Turn = {
 };
 
 const intro =
-  "Answers come only from the content of this site. Your question is sent to an AI service (Groq) with the relevant passages to write the answer; if that is unavailable, the site searches locally instead.";
+  "Answers come only from the content of this site. Your question is sent to an AI service (Groq) with the relevant passages to write the answer; if that is unavailable, the site searches locally instead. It answers from the written record and does not give opinions.";
 
 export function AskAI() {
   const open = useAskOpen();
