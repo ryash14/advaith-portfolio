@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { projects } from "@/content/honours";
 import { research } from "@/content/research";
 import type { Project } from "@/content/types";
@@ -29,6 +29,7 @@ type Tile = {
   href?: string;
   project?: Project;
   label: string;
+  tags: string[];
 };
 
 function Window({ title, children, note }: { title: string; children: ReactNode; note?: string }) {
@@ -75,6 +76,7 @@ function researchTile(slug: string, span: 5 | 7): Tile {
     meta: r.org,
     href: `/research/${slug}`,
     label: `Research note: ${r.short}`,
+    tags: r.keywords.slice(0, 4),
     stage: (
       <Window title={r.short} note="Schematic, not data">
         <Visual />
@@ -94,6 +96,7 @@ function projectTile(id: string, span: 5 | 7): Tile {
     meta: formatRange(p.period),
     project: p,
     label: `View architecture and details: ${p.name}`,
+    tags: p.stack.slice(0, 5),
     stage: p.image ? (
       <Window title={p.name} note="Screenshot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -119,8 +122,13 @@ const tiles: Tile[] = [
 export function Work() {
   const [open, setOpen] = useState<Project | null>(null);
   const [kind, setKind] = useState("all");
+  const [sel, setSel] = useState("");
+  const uid = useId();
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const trigger = useRef<HTMLElement | null>(null);
   const shown = tiles.filter((t) => kind === "all" || (kind === "research" ? t.kind === "Research" : t.kind === "Project"));
+
+  const cur = shown.find((t) => t.id === sel) ?? shown[0];
 
   return (
     <section id="work" className="page section" aria-labelledby="work-title">
@@ -137,63 +145,97 @@ export function Work() {
             { value: "project", label: "Projects" },
           ]}
           value={kind}
-          onChange={setKind}
+          onChange={(v) => {
+            setKind(v);
+            setSel("");
+          }}
         />
       </div>
 
-      <ul className={styles.grid}>
-        {shown.map((t, n) => {
-          const inner = (
-            <>
-              <div className={styles.stage}>{t.stage}</div>
-              <div className={styles.caption}>
-                <p className={styles.title}>
-                  <span className={styles.name}>{t.title}</span> <span className={styles.blurb}>{t.blurb}</span>
-                </p>
-                <p className={styles.meta}>
-                  <span className="badge" data-tone={t.kind === "Research" ? "accent" : undefined}>
-                    {t.kind}
-                  </span>
-                  <span>{t.meta}</span>
-                  {t.project && (
-                    <span className={styles.tags}>
-                      {t.project.stack.slice(0, 3).map((x) => (
-                        <span key={x} className="chip">
-                          {x}
-                        </span>
-                      ))}
-                    </span>
-                  )}
-                  <span className={styles.go} aria-hidden>
-                    {t.kind === "Research" ? "Read" : "Details"} <Icon name="arrowUp" size={12} />
-                  </span>
-                </p>
-              </div>
-            </>
-          );
-          return (
-            <li key={t.id} className={styles.tile} data-span={n % 4 === 0 || n % 4 === 3 ? 7 : 5}>
-              {t.href ? (
-                <Link href={t.href} className={`${styles.hit}`} aria-label={t.label}>
-                  {inner}
+      <div className={styles.showcase}>
+        <div
+          id={`${uid}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${uid}-tab-${cur.id}`}
+          className={styles.panel}
+          key={cur.id}
+        >
+          <div className={styles.bigStage}>{cur.stage}</div>
+          <div className={styles.detail}>
+            <div className={styles.dMain}>
+              <h3 className={styles.dTitle}>{cur.title}</h3>
+              <p className={styles.dBlurb}>{cur.blurb}</p>
+              <p className={styles.dMeta}>
+                <span className="badge" data-tone={cur.kind === "Research" ? "accent" : undefined}>
+                  {cur.kind}
+                </span>
+                <span>{cur.meta}</span>
+              </p>
+              <ul className={styles.tags} aria-label="Topics">
+                {cur.tags.map((x) => (
+                  <li key={x} className="chip">
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={styles.actions}>
+              {cur.href ? (
+                <Link href={cur.href} className={styles.primary}>
+                  Read the research note <Icon name="external" size={14} />
                 </Link>
               ) : (
                 <button
                   type="button"
-                  className={`${styles.hit}`}
-                  aria-label={t.label}
+                  className={styles.primary}
                   onClick={(e) => {
                     trigger.current = e.currentTarget;
-                    setOpen(t.project!);
+                    setOpen(cur.project!);
                   }}
                 >
-                  {inner}
+                  Architecture and details <Icon name="external" size={14} />
                 </button>
               )}
-            </li>
-          );
-        })}
-      </ul>
+              {cur.project?.url && (
+                <a className={styles.secondary} href={cur.project.url} target="_blank" rel="noreferrer">
+                  Live demo <Icon name="external" size={14} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.strip} role="tablist" aria-label="Choose a piece of work" aria-orientation="horizontal">
+          {shown.map((t, n) => (
+            <button
+              key={t.id}
+              ref={(el) => {
+                tabs.current[n] = el;
+              }}
+              role="tab"
+              type="button"
+              id={`${uid}-tab-${t.id}`}
+              aria-selected={t.id === cur.id}
+              aria-controls={`${uid}-panel`}
+              tabIndex={t.id === cur.id ? 0 : -1}
+              className={styles.tab}
+              onClick={() => setSel(t.id)}
+              onKeyDown={(e) => {
+                const last = shown.length - 1;
+                const next = e.key === "ArrowRight" ? Math.min(last, n + 1) : e.key === "ArrowLeft" ? Math.max(0, n - 1) : e.key === "Home" ? 0 : e.key === "End" ? last : -1;
+                if (next < 0) return;
+                e.preventDefault();
+                setSel(shown[next].id);
+                tabs.current[next]?.focus();
+              }}
+            >
+              <span className={styles.tabNum}>{String(n + 1).padStart(2, "0")}</span>
+              <span className={styles.tabTitle}>{t.title}</span>
+              <span className={styles.tabMeta}>{t.kind === "Research" ? "Research" : "Project"}</span>
+            </button>
+          ))}
+        </div>
+      </div>
 
       <Drawer
         open={open !== null}
@@ -205,30 +247,32 @@ export function Work() {
       >
         {open && (
           <>
-            <p className="meta">{formatRange(open.period)}</p>
-            <dl className={styles.pc}>
-              <div>
-                <dt className="label">Problem</dt>
-                <dd>{open.problem}</dd>
-              </div>
-              <div>
-                <dt className="label">Outcome</dt>
-                <dd>{open.outcome}</dd>
-              </div>
-            </dl>
-            <div className={styles.drawerStage}>
-              <Window title={`${open.name} · architecture`} note="Schematic, not data">
-                <Nodes stages={open.architecture} />
-              </Window>
-            </div>
             {open.image && (
               <figure className={styles.fig}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={open.image.src} alt={open.image.alt} loading="lazy" />
                 <figcaption>{open.image.note}</figcaption>
               </figure>
             )}
-            <h4 className="label">What was built</h4>
+            <p className={styles.lead}>{open.outcome}</p>
+            <p className={styles.dMeta}>
+              <span className="badge">Project</span>
+              <span>{formatRange(open.period)}</span>
+            </p>
+
+            <h4 className={styles.sub}>The problem</h4>
+            <p className={styles.para}>{open.problem}</p>
+
+            <h4 className={styles.sub}>How it works</h4>
+            <ol className={styles.flow}>
+              {open.architecture.map((st, n) => (
+                <li key={st}>
+                  <span className={styles.step}>{n + 1}</span>
+                  {st}
+                </li>
+              ))}
+            </ol>
+
+            <h4 className={styles.sub}>What was built</h4>
             <ul className={drawerStyles.points}>
               {open.points.map((pt) => (
                 <li key={pt}>
@@ -236,14 +280,8 @@ export function Work() {
                 </li>
               ))}
             </ul>
-            {open.url && (
-              <p>
-                <a className="btn" href={open.url} target="_blank" rel="noreferrer">
-                  Open live demo ↗
-                </a>
-              </p>
-            )}
-            <h4 className="label">Stack</h4>
+
+            <h4 className={styles.sub}>Stack</h4>
             <ul className={drawerStyles.stack}>
               {open.stack.map((t) => (
                 <li key={t} className="chip">
@@ -251,6 +289,14 @@ export function Work() {
                 </li>
               ))}
             </ul>
+
+            {open.url && (
+              <p>
+                <a className={styles.primary} href={open.url} target="_blank" rel="noreferrer">
+                  Open the live demo <Icon name="external" size={14} />
+                </a>
+              </p>
+            )}
           </>
         )}
       </Drawer>

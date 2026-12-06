@@ -14,6 +14,7 @@ type Turn = {
   steps: string[];
   reply: Reply | null;
   shown: number | null; // words revealed, null = all
+  offline?: boolean; // answered by local search because the AI service did not respond
 };
 
 const intro =
@@ -140,7 +141,7 @@ export function AskAI() {
         } catch {
           if (ctl.signal.aborted && ctl.signal.reason !== "slow") return;
           // No key, rate limit or network trouble: answer from the page content locally.
-          update({ reply: local, shown: reduce ? null : 0 });
+          update({ reply: local, shown: reduce ? null : 0, offline: true });
         }
       })();
     },
@@ -231,6 +232,11 @@ export function AskAI() {
                     <p className={styles.text}>{partial ? words.slice(0, t.shown ?? 0).join(" ") : t.reply.text}</p>
                     {!partial && (
                       <div className={styles.after}>
+                        {t.offline && (
+                          <p className={styles.offline}>
+                            The AI service did not respond, so this answer is the closest passage found on the site.
+                          </p>
+                        )}
                         {top && (
                           <Link href={top.href} className={styles.card} onClick={() => window.innerWidth < 1024 && setAsk(false)}>
                             {top.image ? (

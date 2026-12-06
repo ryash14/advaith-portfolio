@@ -249,3 +249,256 @@
   flex-wrap: wrap;
   gap: 4px;
 }
+
+/* ---- Showcase: one large stage, a caption row, and a strip to choose from ---- */
+.showcase {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.panel {
+  display: grid;
+  gap: var(--s-5);
+  animation: stage-in 450ms var(--ease-out) both;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+.bigStage {
+  height: clamp(22rem, 16rem + 30vw, 36rem);
+  padding: clamp(0.75rem, 0.3rem + 3vw, 2.5rem);
+  border-radius: 28px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s-5);
+}
+
+.dMain {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 46rem;
+}
+
+.dTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.dBlurb {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.dMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.primary:hover {
+  opacity: 0.88;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.secondary:hover {
+  background: var(--paper-2);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: var(--s-2);
+}
+
+.tab {
+  display: grid;
+  gap: 4px;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.tab:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.tabNum {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.tabTitle {
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.25;
+}
+
+.tabMeta {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+@media (max-width: 47.99rem) {
+  .detail {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 4px;
+  }
+  .tab {
+    flex: none;
+    min-width: 9.5rem;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---- Project drawer ---- */
+.lead {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.sub {
+  margin: var(--s-3) 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.para {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.flow {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.flow li + li::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: -11px;
+  width: 1px;
+  height: 11px;
+  background: var(--rule-strong);
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.6875rem;
+}

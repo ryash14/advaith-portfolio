@@ -48,6 +48,7 @@ export const experience: Experience[] = [
   {
     id: "drdo",
     mark: "DRDO",
+    logo: "drdo.png",
     org: "Defence Research and Development Organisation",
     role: "Research Intern and Team Leader",
     place: "Hyderabad",

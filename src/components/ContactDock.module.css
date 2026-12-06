@@ -8,6 +8,11 @@
   gap: 10px;
   transform: translateX(-50%);
   transition: left 320ms var(--ease-out);
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
 }
 
 .button {

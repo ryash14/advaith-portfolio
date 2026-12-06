@@ -3,8 +3,14 @@ import type { Manuscript, Publication } from "@/content/types";
 import { doiUrl, toBibtex } from "@/lib/format";
 import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
+import { research as researchNotes } from "@/content/research";
 import { Rich } from "./Rich";
+import { Co2Visual } from "./visuals/Co2Visual";
+import { MaritimeVisual } from "./visuals/MaritimeVisual";
+import { No2Visual } from "./visuals/No2Visual";
 import styles from "./PublicationRow.module.css";
+
+const visuals = { co2: Co2Visual, no2: No2Visual, maritime: MaritimeVisual };
 
 export type PublicationItem =
   | { kind: "publication"; data: Publication }
@@ -65,9 +71,12 @@ export function PublicationRow({
   }
 
   const p = item.data;
+  const note = p.research ? researchNotes.find((r) => r.slug === p.research) : undefined;
+  const Visual = feature && note ? visuals[note.visual] : undefined;
   const pos = p.authors.findIndex((a) => a.self) + 1;
   return (
-    <article id={`pub-${p.id}`} className={`target-flash ${styles.card}`} data-feature={feature || undefined} aria-labelledby={titleId}>
+    <article id={`pub-${p.id}`} className={`target-flash ${styles.card}`} data-feature={feature || undefined} data-split={Visual ? "" : undefined} aria-labelledby={titleId}>
+      <div className={styles.copy}>
       <div className={styles.top}>
         <span className={styles.year}>{p.year}</span>
         <span className="badge" data-tone="ok">
@@ -126,12 +135,27 @@ export function PublicationRow({
           </a>
         )}
         <CopyButton text={toBibtex(p)} label="BibTeX" copiedLabel="Copied" className={styles.btn} describedBy={titleId} />
+        <CopyButton text={doiUrl(p.doi)} label="Copy DOI" copiedLabel="Copied" className={styles.btn} describedBy={titleId} />
         {research && (
           <Link className={styles.btn} href={`/research/${research}`} aria-describedby={titleId}>
             Research note →
           </Link>
         )}
       </div>
+      </div>
+      {Visual && (
+        <Link href={`/research/${p.research}`} className={styles.plate} aria-label={`Research note: ${note!.short}`}>
+          <span className={styles.plateBody}>
+            <Visual />
+          </span>
+          <span className={styles.plateCap}>
+            <span>Schematic, not data</span>
+            <span>
+              {note!.short} <Icon name="external" size={12} />
+            </span>
+          </span>
+        </Link>
+      )}
     </article>
   );
 }

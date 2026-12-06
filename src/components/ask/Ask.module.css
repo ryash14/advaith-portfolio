@@ -361,3 +361,10 @@
     animation: none;
   }
 }
+
+.offline {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
