@@ -105,3 +105,7 @@ Facts below now follow the certificates and letters (read from the scans; nothin
 - **Dhruva recommender:** Srujan Reddy Maram, formerly Vice President (Firmware, Software and DSP) at Dhruva Space, now Director at Analogics Tech India. Closes item 28.
 - **ACRS:** confirmed correct by Advaith and consistent with the resume and ISRO letter ("presented at ACRS 2026 in New Delhi").
 - **Still open:** MVSR website lead dates (resume 2023; the college's appreciation letter is dated 29 Sep 2025 and calls it a "temporary homepage"); the ISRO letter mentions a patent in preparation and national deployment approval (not on the site: confirm before adding).
+
+## Ask AI deployment (6 Dec 2026)
+
+45. **`GROQ_API_KEY` must be set in the Vercel project** (Settings, Environment Variables, Production), then redeploy: `.env` is local only, so the deployed site cannot reach the AI service and falls back to local answers. Locally the key works (answers in about 0.5 s). List and count questions (papers, work, achievements, credentials) now send every item to the model, and the offline fallback composes the complete answer itself.

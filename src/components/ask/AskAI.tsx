@@ -118,7 +118,7 @@ export function AskAI() {
       (async () => {
         let acc = "";
         try {
-          const slow = window.setTimeout(() => ctl.abort("slow"), 4500);
+          const slow = window.setTimeout(() => ctl.abort("slow"), 9000);
           const res = await fetch("/api/ask", {
             method: "POST",
             headers: { "content-type": "application/json" },
@@ -234,7 +234,7 @@ export function AskAI() {
                       <div className={styles.after}>
                         {t.offline && (
                           <p className={styles.offline}>
-                            The AI service did not respond, so this answer is the closest passage found on the site.
+                            The AI service did not respond, so this answer was composed directly from the content of this site.
                           </p>
                         )}
                         {top && (

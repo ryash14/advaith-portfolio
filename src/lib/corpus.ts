@@ -24,6 +24,22 @@ export const corpus: Doc[] = [
       `${profile.about.join(" ")} Currently ${profile.now.role} at ${profile.now.org}, ${profile.now.place}. Previously ${profile.previously.role} at ${profile.previously.org}. Research interests: ${profile.interests.join("; ")}.`,
     ),
   },
+  {
+    id: "overview",
+    kind: "Overview",
+    title: "The record in numbers",
+    href: "/#experience",
+    text: strip(
+      `${experience.filter((e) => e.internship).length} internships and placements: ${experience
+        .filter((e) => e.internship)
+        .map((e) => e.org)
+        .join("; ")}. ${honours.length} achievements. ${publications.length} published papers: ${publications
+        .map((p) => p.shortTitle ?? p.title)
+        .join("; ")}. ${manuscripts.length} not yet published (under review, approved ATBD, or in progress): ${manuscripts
+        .map((m) => m.shortTitle ?? m.title)
+        .join("; ")}. ${credentials.filter((c) => c.file).length} certificates and letters can be opened on the site.`,
+    ),
+  },
   ...research.map((r) => ({
     id: `research-${r.slug}`,
     kind: "Research",
@@ -243,6 +259,61 @@ export function relevant(query: string, text: string, n = 2): string {
   return best.sort((a, b) => a.i - b.i).map((x) => x.p).join(" ");
 }
 
+/* ------------------------------------------------------------------
+   List and count questions ("what have you published?", "where have you
+   worked?") need every item, not the five best passages.
+   ------------------------------------------------------------------ */
+type Intent = "papers" | "work" | "honours" | "credentials";
+
+export function intentOf(query: string): Intent | null {
+  const q = query.toLowerCase();
+  if (/(publish|paper|journal|manuscript|publication|doi)/.test(q) && !/(how does|what is|tell me about)/.test(q)) return "papers";
+  if (/(where|which companies|what internships|how many internships|internship|experience|worked|work history|employ)/.test(q) && !/(how does|what is)/.test(q)) return "work";
+  if (/(award|prize|won\b|achiev|honou?r|hackathon|recogni)/.test(q)) return "honours";
+  if (/(certificat|credential|letters? of|recommendation)/.test(q)) return "credentials";
+  return null;
+}
+
+const kinds: Record<Intent, string[]> = {
+  papers: ["Publication", "Manuscript"],
+  work: ["Experience"],
+  honours: ["Honour"],
+  credentials: ["Credentials"],
+};
+
+/** Every passage of the kind the question asks for, plus the overview, in a sensible order. */
+export function intentDocs(query: string): Doc[] | null {
+  const i = intentOf(query);
+  if (!i) return null;
+  const docs = corpus.filter((d) => kinds[i].includes(d.kind));
+  return [corpus.find((d) => d.id === "overview")!, ...docs];
+}
+
+const short = (d: { shortTitle?: string; title: string }) => strip(d.shortTitle ?? d.title);
+
+/** A direct, complete answer composed from the content files (used when the AI service is unavailable). */
+export function listAnswer(query: string): string | null {
+  const i = intentOf(query);
+  if (i === "papers") {
+    const pubs = publications.map((p) => `${short(p)} (${p.venue}, ${p.year}; ${p.role.toLowerCase()})`).join("; ");
+    const ms = manuscripts.map((m) => `${short(m)} (${m.form ? "ATBD, " : ""}${(m.status ?? "in progress").toLowerCase()})`).join("; ");
+    return `${publications.length} papers are published: ${pubs}. ${manuscripts.length} more are not yet published: ${ms}.`;
+  }
+  if (i === "work") {
+    const interns = experience.filter((e) => e.internship);
+    const rest = experience.filter((e) => !e.internship);
+    return `${interns.length} internships and placements: ${interns.map((e) => `${e.org} (${e.role})`).join("; ")}. Leadership roles: ${rest.map((e) => `${e.org} (${e.role})`).join("; ")}.`;
+  }
+  if (i === "honours") {
+    const top = honours.slice(0, 6).map((h) => strip(h.title)).join("; ");
+    return `${honours.length} achievements are listed, including ${top}, and ${honours.length - 6} more under Achievements.`;
+  }
+  if (i === "credentials") {
+    return `${credentials.filter((c) => c.file).length} certificates and experience letters can be previewed on the page. Three letters of recommendation are confidential and sent to admissions on request by email.`;
+  }
+  return null;
+}
+
 export type Reply = {
   text: string;
   hits: Hit[];
@@ -250,6 +321,17 @@ export type Reply = {
 };
 
 export function respond(query: string, asked: string[] = []): Reply {
+  const direct = listAnswer(query);
+  if (direct) {
+    const docs = (intentDocs(query) ?? []).filter((d) => d.id !== "overview").slice(0, 3);
+    const done = new Set(asked.map((q) => q.toLowerCase()));
+    const topical = docs.map((d) => `Tell me about ${d.short ?? d.title}`).filter((q) => !done.has(q.toLowerCase()));
+    return {
+      text: direct,
+      hits: docs.map((doc) => ({ doc, score: 1 })),
+      followups: [...topical, ...pickQuestions([...asked, query, ...topical], 3, 1)].slice(0, 3),
+    };
+  }
   const hits = search(query, 3);
   if (hits.length === 0) {
     return {
