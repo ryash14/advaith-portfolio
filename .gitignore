@@ -48,3 +48,10 @@ screenshots/
 # local tooling
 /.claude/
 /.impeccable/
+
+# internal working notes (kept locally, not published)
+/AGENTS.md
+/CLAUDE.md
+/CONTENT-NOTES.md
+/DESIGN.md
+/PRODUCT.md
