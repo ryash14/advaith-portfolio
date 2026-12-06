@@ -668,3 +668,24 @@
 .dBlurb {
   max-width: 46rem;
 }
+
+/* Description first at full width, buttons in a wrapping row beneath it */
+.detail {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.dTitle,
+.dBlurb,
+.facts,
+.tags {
+  min-width: 0;
+}
