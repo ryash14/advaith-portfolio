@@ -1,175 +1,58 @@
-# Design spec (v3): "Technical report, typeset by hand"
+# Design spec (v5): "Quiet product page, research inside"
 
-The reader is evaluating research, engineering and leadership at a glance. The site should feel like **a precise technical portfolio**, with strong section hierarchy, concise evidence, figures with real captions, correct chemical subscripts, and a few quiet interactions.
+Reference: ktz.dk (neutral palette, icon nav with an AI entry, tinted stages holding product windows, a "roll again" facts widget). The reader is an admissions committee. The page should scan in seconds and reward a second look.
 
-v1 and v2 were rejected as generic and "AI-generated". v2 failed because it used stock template parts: rounded cards, pills, highlight marks, stat tiles, a status pill, bento tiles, a floating pill nav and a globe. **None of those come back.**
+Scope: the home page is final for review. Inner pages (`/research/[slug]`, `/cv`, 404) inherit the new tokens and fonts but not yet the new layouts.
 
 ## Principles
+1. **Stages, not walls of text.** Each section is a tinted stage (`--paper-2`, 20–24px radius) holding a window, a master-detail panel or a card. Text sits under or beside the stage.
+2. **Every section has its own grammar** (below). No layout is reused.
+3. **Honest visuals.** Windows hold either live schematics ("Schematic, not data") or architecture ladders drawn from stated components. No invented screenshots, metrics or logos.
+4. **Neutral colour, one accent.** Accent blue marks the name highlight, research badges and links. No gradients, glow or blobs.
+5. **Ask and roll.** An on-page assistant and a facts widget add play without a backend.
 
-1. **Structure is space first, hairlines second.** No cards, no shadows, no gradients, no glass. Rows are separated by 1px `--rule` lines or by space.
-2. **Metadata is typeset, not decorated.** Dates, venues and statuses go in the margin column as small caps or mono. There are no pills or badges anywhere.
-3. **Few sizes; hierarchy comes from weight, colour, small caps and space.**
-4. **One accent, used rarely.** A restrained blue-teal marks state (active nav, focus, a copied check, a figure's highlight), never links or fills. At most about three uses per viewport.
-5. **Motion is fast, ease-out and mostly absent.** Nothing staggers, there are no scroll reveals, and nothing loops in the page chrome. Figures animate only on screen and can be paused.
-6. **Every fact is said once.** No repeated CGPA, social icon rows or clocks.
+## Tokens (`src/app/globals.css`)
+| Token | Light | Dark |
+| --- | --- | --- |
+| paper | #fafafa | #0e0e0e |
+| paper-2 (stages) | #f0f0f0 | #1a1a1a |
+| ink / ink-2 / ink-3 | #141414 / #4a4a4a / #6b6b6b | #f2f2f2 / #b8b8b8 / #979797 |
+| rule / rule-strong | #e6e6e6 / #d2d2d2 | #242424 / #353535 |
+| accent | #1d4ed8 | #8ab0ff |
+| plate (windows) | #161616 | #080808 |
 
-## Type
+Type: Geist (UI and text) and Geist Mono (data, node labels), via `next/font`; the CSS variable is still `--font-serif` so inner pages inherit it. Labels are 11px uppercase with 0.08em tracking.
 
-- **Source Serif 4 Variable**, self-hosted (`src/app/fonts.ts`, subset in `src/app/fonts/`), for everything textual. It has true small caps, old-style figures and the ₂ glyph; the Google build lacks all three.
-- **IBM Plex Mono** for data only: dates in the margin, coordinates, DOIs, times and counts.
-
-| Role                                 | Class / token             | Size / line height                                  | Notes                                           |
-| ------------------------------------ | ------------------------- | --------------------------------------------------- | ----------------------------------------------- |
-| Display (name, page titles)          | `.display`                | 34–48px / 1.06, −0.022em                            | weight 400, balanced                            |
-| Lede (key sentences, section intros) | `.lede`, `.section-intro` | 21–24px / 1.38                                      |                                                 |
-| Item title                           | `.h3`                     | 19px / 1.38, weight 560                             | paper titles, roles, research titles on home    |
-| Body                                 | body                      | 17–18px / 1.58                                      | `onum pnum`; measure `--measure` (34em)         |
-| Small                                | `.small`                  | 15px / 1.47                                         | authors, descriptions, bullets                  |
-| Label                                | `.label`                  | 13px all-small-caps, +0.07em, weight 500, `--ink-3` | section labels, venues, statuses, margin labels |
-| Meta                                 | `.meta`                   | 12.5px Plex Mono, tabular                           | dates, DOIs, coordinates                        |
-| Caption                              | `.caption`                | 14px italic, `--ink-3`                              | figure captions: "Fig. 2. …"                    |
-
-`[[phrase]]` in content renders as a quiet italic `<em>` via `<Rich>`. Unicode ₂/² render as `<sub>/<sup>`.
-
-## Colour (`src/app/globals.css`)
-
-| Token              | Light             | Dark              | Use                                |
-| ------------------ | ----------------- | ----------------- | ---------------------------------- |
-| paper              | #F5F7F8           | #11171B           | page                               |
-| paper-2            | #EDF1F3           | #1A2228           | hover tints only                   |
-| ink                | #20272D           | #E8EEF1           | text                               |
-| ink-2              | #46535D           | #B3C0C8           | secondary text                     |
-| ink-3              | #65737D           | #9AA8B1           | metadata (passes AA)               |
-| rule / rule-strong | #DCE3E7 / #C4CFD5 | #28343B / #3A4851 | hairlines; underline at rest       |
-| accent             | #255F73           | #7DB8C6           | state, focus, highlight in figures |
-| plate / plate-ink  | #182126 / #E8EEF1 | #0B1013 / #E8EEF1 | figure plates                      |
-
-Cool neutrals only. Pure black and white are never used.
-
-## Grid
-
-`.page` sets the 1120px max width and the side padding. `.grid` has three named columns:
-
-```
-[margin 216px] gap 48 [main 624px] gap 48 [aside: rest]
-```
-
-- **Children:** `.g-margin` (dates, labels), `.g-main` (text), `.g-wide` (main + aside: figures, wide lists), `.g-full`.
-- **640–1023px:** the margin column is 152px and the gap 32px.
-- **Below 640px:** one column. Margin content sits above the main content as a small-caps or mono line.
-
-Rows are `display: grid` with `align-items: baseline`, so the margin date aligns with the first line of the title.
-
-Vertical rhythm:
-
-- 64px between sections (48px on mobile)
-- 48px after a section head
-- 24–32px between list items
-- 8px between an item's lines
-
-## Components
-
-- **Section head** (`<SectionHead num id title intro?>`): a readable serif title with a quiet mono numeral. With no intro, a hairline fading to the right fills the row; with an intro, a one-sentence lede sits in the main column.
-- **Links:**
-  - prose and inline links use `.link`: ink colour, a 1px underline in `--rule-strong` that turns to ink on hover
-  - `.ext` adds a trailing ↗ for files and external sites
-- **Text actions** (`.action`): small-caps controls such as Copy BibTeX, Copy email, Pause and filters. `<CopyButton>` crossfades the label with a 2px blur and draws an accent check, announces the change through `role="status"`, and shows no toast.
-- **Figure** (`<Figure num caption ratio animated>`): a dark plate (2px radius, inset hairline) with the caption set as "**Fig. n.** text", and a Pause/Play control that pauses the canvas through `PlaybackContext`.
-  - Plates are 16:7 on wide screens and 4:3 on phones.
-  - Overlays inside plates use 11px Plex Mono in plate-ink at about 70% opacity, with no chips or blurred pills.
-- **Nav:** a full-width sticky bar on paper at 88% with blur.
-  - A hairline appears once the page has scrolled.
-  - The running name ("Advaith Rangavajjula", small caps) fades in only after the large name has scrolled away on the home page.
-  - Links: Research, Publications, Experience, Contact and CV ↗. The active section shows a 4px accent square before its label.
-  - Theme switch: a half-filled disc that rotates.
-  - Mobile: a "Menu" text button opens a sheet of large, numbered serif links.
-- **Footer:** one quiet line under a hairline: © in the margin; the name, the "last updated" date (build date) and a short colophon. No links: they live in the opening and Contact.
+## Primitives
+- **Badge / chip:** 1px border, 3px radius; badges uppercase; tones `ok`, `warn`, `accent`.
+- **Button:** 44px, 12px radius; primary is ink on paper, secondary is `paper-2`.
+- **Window:** dark plate, 12px radius, three-dot chrome with a title and "Schematic, not data".
+- **Dialogs:** native `<dialog>` for the preview, drawer and Ask panel: focus trap, Esc, focus returns.
+- **Icons:** `src/components/Icon.tsx`, 16px grid, 1.5 stroke.
 
 ## Home page
+1. **Nav:** monogram, divider, icon links with scroll-spy (Work, Publications, Experience, About, Credentials), Ask AI, theme switch. Icons only below 768px.
+2. **Hero:** greeting with the name highlighted, one plain sentence, Contact / Surprise me / CV, then a stage with the live CO₂ schematic in a window.
+3. **Selected work:** 12-column grid with 7/5, 5/7, 7/5 rows. Research tiles hold the live schematics and link to the note; project tiles hold an architecture ladder and open a drawer.
+4. **Publications:** proceedings index with badges, authors with self in bold, one-line summary, Paper / Preprint / Code / BibTeX actions. Manuscripts are a separate group.
+5. **Experience:** master-detail on a stage. Logo tiles on the left (monograms until official files are added to `public/logos/` and named in `logo`), detail panel on the right.
+6. **Achievements:** unchanged ledger, restyled by tokens (to be redesigned).
+7. **About:** bio, interests, skills, and the facts roller ("n of 12 found", Roll again; Surprise me in the hero triggers it). Facts come only from content already on the site.
+8. **Credentials:** tabs (All, Letters, Experience, Technical, Activities), preview dialog for PDFs; letters are listed only, with "Request letter".
+9. **Contact:** one stage with the address, copy and profile links.
 
-1. **Opening** (`Hero`):
-
-- a broad statement of curiosity, AI, physics and building useful technology; keep detailed research claims in Selected work
-- full name, CV (PDF), email with Copy, Semantic Scholar, GitHub and LinkedIn
-- below: three compact facts (Current role / Degree and result / English score); location and local time appear once in Contact
-
-2. **1 Selected work:** three concise entries.
-
-- margin: index ("1.1"), organisation and dates
-- main: title, a short outcome, and a research-note link
-- one lead `<Figure>` on the homepage; each research note retains its own full illustration and detail
-
-3. **2 Publications:**
-   - controls: text filter tabs (All / Peer-reviewed / In progress / First author) with a sliding accent underline, a count in mono ("3 of 6"), and the state in the URL hash or query
-   - groups: "Peer-reviewed" then "Manuscripts", each with a small-caps sub-label and a mono count
-   - homepage rows use concise display titles, with year and author role in the margin and venue beneath; the DOI and CV retain the formal title and full citation
-   - deep link: `#pub-<id>`, with a brief accent wash on arrival
-   - presentations follow as a short list
-4. **3 Experience:** a compact ledger, always visible, in groups (Research, Industry, Leadership and early work) with small-caps sub-labels.
-   - margin: dates in mono ("2025 — 26"), place in small caps
-
-- main: organisation and role, followed by one concise achievement; full bullets remain in the CV
-- no accordion, initials badges or tabs
-
-5. **4 Achievements:** grouped by year, newest first, with concise outcomes and verifiable results.
-6. **5 Projects and skills:** two groups with the same margin sub-label grammar as Experience; project rows (name, one line, stack in mono, link); skills as a definition list (label in the margin, comma-separated values).
-7. **6 Contact:**
-   - main: one large serif sentence with the email address as a link, Copy, CV and profiles
-   - margin: place and time
-   - no globe
-
-## Research page (`/research/[slug]`)
-
-An article in the Tufte/Distill manner:
-
-- **Header:** back link, title (display), summary (lede), and a margin fact list (organisation, period, role, supervisor or mentor)
-- **Figure:** the same numbered figure, at wide width
-- **Body:**
-  - margin: a sticky "On this page" index with the active section marked and a thin progress rail
-  - main: prose sections
-- **After the body:**
-  - "What I did": the contributions list
-  - Outputs: publication rows reusing the home row component
-  - Recognition
-  - Methods: comma-separated, not pills
-  - Next research note
-
-## Figures (`src/components/visuals/`)
-
-Three canvas schematics, labelled "Schematic, not data". They share one visual system on dark plates:
-
-- **CO₂:** a day–night cycle; a satellite pass samples the field; 24 hourly estimates fill outward from the overpass hour
-- **NO₂:** coarse pixels; a lens that follows the pointer or drifts shows the field at about 1 km
-- **Maritime:** a SAR-like sea; a swath sweeps; detections, AIS tracks with uncertainty ellipses, and vessels without AIS flagged in accent
-
-Rules:
-
-- palettes are restrained (warm greys, one sequential ramp per figure, accent for the key event)
-- overlays are 11px mono text with no chips
-- clear the canvas every frame
-- never clip on phones
-- respect reduced motion and the Pause control
-- no India outlines
+## Ask AI
+`src/lib/corpus.ts` builds a corpus from the content files and scores passages in the browser. Answers quote the site and link to the source; with no match it says so. It is not a language model and never invents.
 
 ## Motion
-
-| Kind                      | Duration                          | Easing                          |
-| ------------------------- | --------------------------------- | ------------------------------- |
-| Hover colour or underline | 150ms                             | `--ease-out` (0.23, 1, 0.32, 1) |
-| Copy crossfade            | 150ms, 2px blur                   | ease-out                        |
-| Filter underline slide    | 250ms                             | ease-out                        |
-| Theme switch              | 220ms crossfade (View Transition) |                                 |
-| Opening section           | one 700ms fade                    | ease-out                        |
-
-Never use ease-in, never animate from `scale(0)`, keep everything interruptible, and set everything to about 0ms under reduced motion.
+150ms hover, 200–220ms dialogs, 420ms fact swap, one 600ms hero entrance. Nothing loops in page chrome; schematics run only on screen and respect reduced motion.
 
 ## Quality floor
+No axe violations in either theme, no horizontal overflow from 360px, WCAG AA, visible focus, keyboard operable tabs and dialogs.
 
-- no axe violations in either theme (`npm run check`)
-- no horizontal overflow from 360px up
-- WCAG AA contrast; visible focus everywhere; keyboard-operable
-- correct typography:
-  - CO₂ with a real subscript
-  - en dashes for ranges, × for dimensions
-  - curly quotes, and no-break spaces before units
-- a print stylesheet on `/cv`; a clean one-page-feel print for home is a nice-to-have
+## v5 additions
+
+- Ask AI is a docked right sidebar (25rem, clip-path reveal, page padding shifts at ≥64rem, full-screen below). It is rendered in the layout, not inside the nav, because the nav's backdrop-filter would become the containing block of a fixed child.
+- Contact is a floating dock pill with a popover (copy email, LinkedIn, GitHub); the home Contact section was removed.
+- Research pages use a single-column article template; inner-page nav shows logo, Back and Ask AI only.
+- Experience uses organisation logos with monogram fallback; the hero, About and Honours use bento cards (SpotlightCard); TargetCursor is applied to `.cursor-target` elements only on fine pointers.

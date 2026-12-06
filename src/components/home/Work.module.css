@@ -1,0 +1,251 @@
+.heading {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s-6);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-5);
+}
+
+.tile {
+  grid-column: span 12;
+  min-width: 0;
+}
+
+@media (min-width: 56rem) {
+  .tile[data-span="7"] {
+    grid-column: span 7;
+  }
+  .tile[data-span="5"] {
+    grid-column: span 5;
+  }
+}
+
+.hit {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.stage {
+  height: clamp(17rem, 14rem + 12vw, 25rem);
+  padding: clamp(0.75rem, 0.3rem + 2.4vw, 2rem);
+  border-radius: 20px;
+  background: var(--paper-2);
+  overflow: hidden;
+  transition: background-color 200ms var(--ease-out);
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  box-shadow: 0 24px 40px -28px rgb(0 0 0 / 0.4);
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hit:hover .window {
+    transform: translateY(-4px);
+  }
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--plate-ink) 14%, transparent);
+  font-size: 0.6875rem;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--plate-ink) 28%, transparent);
+}
+
+.winTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.note {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--mono);
+  opacity: 0.65;
+}
+
+.body {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--plate-ink) 14%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Architecture: nodes in a staggered ladder, joined by a rail */
+.nodes {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  height: 100%;
+  margin: 0;
+  padding: 0 clamp(1rem, 6%, 2.5rem);
+  list-style: none;
+}
+
+.nodes li {
+  position: relative;
+  display: flex;
+  margin-left: calc(var(--i) * clamp(0.5rem, 3%, 1.5rem));
+}
+
+.nodes li span {
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--plate-ink) 38%, transparent);
+  border-radius: 8px;
+  background: var(--plate);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.nodes li:last-child span {
+  border-color: #8ab0ff;
+  color: #8ab0ff;
+}
+
+.nodes li + li::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: -15px;
+  width: 1px;
+  height: 15px;
+  background: color-mix(in srgb, var(--plate-ink) 38%, transparent);
+}
+
+.caption {
+  display: grid;
+  gap: 8px;
+  padding: var(--s-3) var(--s-1) 0;
+}
+
+.title {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.name {
+  font-weight: 560;
+}
+
+.blurb {
+  color: var(--ink-2);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.go svg {
+  transform: rotate(45deg);
+}
+
+.pc {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-3) 0;
+  border-block: 1px solid var(--rule);
+  font-size: var(--t-small);
+}
+
+.pc dd {
+  margin: var(--s-1) 0 0;
+}
+
+.drawerStage {
+  height: 15rem;
+  padding: var(--s-3);
+  border-radius: 14px;
+  background: var(--paper-2);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.fig {
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.fig img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--rule-strong);
+}
+
+.fig figcaption {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.filter {
+  margin-bottom: var(--s-5);
+}
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

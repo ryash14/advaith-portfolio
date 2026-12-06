@@ -1,0 +1,150 @@
+"use client";
+
+import Link from "next/link";
+import { useId, useRef, useState } from "react";
+import { experience } from "@/content/experience";
+import type { DateRange, Experience } from "@/content/types";
+import { formatDate } from "@/lib/format";
+import { Rich } from "../Rich";
+import { Segment } from "../ui/Segment";
+import styles from "./Journey.module.css";
+
+function range({ start, end }: DateRange): string {
+  if (!end || end === start) return formatDate(start);
+  return `${formatDate(start)} – ${formatDate(end)}`;
+}
+
+const sorted = [...experience].sort((a, b) => {
+  const [x, y] = [a.period?.start ?? "", b.period?.start ?? ""];
+  if (!x || !y) return x ? -1 : y ? 1 : 0;
+  return y.padEnd(7, "-00").localeCompare(x.padEnd(7, "-00"));
+});
+
+const laneName = { research: "Research", industry: "Industry", leadership: "Leadership" } as const;
+
+/** Official logo when one has been supplied, otherwise a drawn monogram tile. */
+function Logo({ e, size = 44 }: { e: Experience; size?: number }) {
+  return (
+    <span className={styles.logo} data-lane={e.group} style={{ width: size, height: size }} aria-hidden>
+      {e.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/logos/${e.logo}`} alt="" width={size} height={size} />
+      ) : (
+        <span className={styles.monogram} data-long={(e.mark ?? "").length > 3 || undefined}>
+          {e.mark ?? e.org.slice(0, 2)}
+        </span>
+      )}
+    </span>
+  );
+}
+
+const lanes = [
+  { value: "all", label: "All" },
+  { value: "research", label: "Research" },
+  { value: "industry", label: "Industry" },
+  { value: "leadership", label: "Leadership" },
+];
+
+export function Journey() {
+  const [lane, setLane] = useState("all");
+  const [i, setI] = useState(0);
+  const list = lane === "all" ? sorted : sorted.filter((x) => x.group === lane);
+  const uid = useId();
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const e = list[Math.min(i, list.length - 1)];
+
+  const onKey = (ev: React.KeyboardEvent, idx: number) => {
+    const n = list.length;
+    const next =
+      ev.key === "ArrowDown" || ev.key === "ArrowRight"
+        ? (idx + 1) % n
+        : ev.key === "ArrowUp" || ev.key === "ArrowLeft"
+          ? (idx - 1 + n) % n
+          : ev.key === "Home"
+            ? 0
+            : ev.key === "End"
+              ? n - 1
+              : -1;
+    if (next < 0) return;
+    ev.preventDefault();
+    setI(next);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <section id="experience" className="page section" aria-labelledby="experience-title">
+      <h2 id="experience-title" className={styles.heading}>
+        Experience
+      </h2>
+
+      <div className={styles.lanes}>
+        <Segment
+          label="Filter experience"
+          items={lanes}
+          value={lane}
+          onChange={(v) => {
+            setLane(v);
+            setI(0);
+          }}
+        />
+      </div>
+
+      <div className={styles.shell}>
+        <div className={styles.list} role="tablist" aria-label="Roles" aria-orientation="vertical">
+          {list.map((x, idx) => (
+            <button
+              key={x.id}
+              ref={(el) => {
+                refs.current[idx] = el;
+              }}
+              role="tab"
+              type="button"
+              id={`${uid}-t-${x.id}`}
+              aria-selected={idx === i}
+              aria-controls={`${uid}-panel`}
+              tabIndex={idx === i ? 0 : -1}
+              className={styles.item}
+              onClick={() => setI(idx)}
+              onKeyDown={(ev) => onKey(ev, idx)}
+            >
+              <Logo e={x} />
+              <span className={styles.itemText}>
+                <span className={styles.itemOrg}>{x.org}</span>
+                <span className={styles.itemMeta}>{x.period ? range(x.period) : x.role}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-t-${e.id}`} className={styles.panel} tabIndex={0}>
+          <div className={styles.panelHead}>
+            <Logo e={e} size={56} />
+            <div>
+              <h3 className={styles.org}>{e.org}</h3>
+              <p className={styles.role}>{e.role}</p>
+            </div>
+          </div>
+          <p className={styles.badges}>
+            <span className="badge" data-tone={e.group === "research" ? "accent" : undefined}>
+              {laneName[e.group]}
+            </span>
+            {e.period && <span className="badge">{range(e.period)}</span>}
+            {e.place && <span className="badge">{e.place}</span>}
+          </p>
+          <ul className={styles.points}>
+            {(e.points.length ? e.points : e.highlight ? [e.highlight] : []).map((pt) => (
+              <li key={pt}>
+                <Rich>{pt}</Rich>
+              </li>
+            ))}
+          </ul>
+          {e.research && (
+            <Link className={styles.more} href={`/research/${e.research}`}>
+              Read the research note →
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

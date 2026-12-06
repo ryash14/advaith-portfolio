@@ -40,3 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 screenshots/
+
+# confidential recommendation letters (never publish)
+/private/
+!.env.example
+
+# local tooling
+/.claude/
+/.impeccable/

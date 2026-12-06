@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { ContactDock } from "@/components/ContactDock";
 import { Footer } from "@/components/Footer";
+import { AskAI } from "@/components/ask/AskAI";
 import { Nav } from "@/components/Nav";
 import { themeScript } from "@/components/ThemeToggle";
 import { JsonLd, personJsonLd } from "@/lib/jsonld";
@@ -34,8 +36,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#11171b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
   ],
 };
 
@@ -54,6 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <ContactDock />
+        <AskAI />
         <JsonLd data={personJsonLd()} />
       </body>
     </html>

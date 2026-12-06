@@ -31,7 +31,7 @@ const SWEEP = 10; // seconds per cycle
 const SCAN = 7.6; // of which the scan takes this long, then holds, then fades
 const STILL = SCAN * 0.7; // most ships imaged, both dark vessels flagged, scan still visible
 
-/** Warm grey SAR amplitude ramp, from calm sea to bright return. */
+/** Cool SAR amplitude ramp, from calm sea to bright return. */
 function speckleLayer(w: number, h: number): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = Math.max(1, Math.round(w));
@@ -49,14 +49,18 @@ function speckleLayer(w: number, h: number): HTMLCanvasElement {
       // wind streaks: low-frequency texture stretched along one direction
       const u = x * 0.9 + y * 0.45;
       const v = -x * 0.45 + y * 0.9;
-      const mean = 0.12 + noise2(u * 0.006, v * 0.03) * 0.2 + noise2(x * 0.015, y * 0.015) * 0.08;
+      const mean = 0.1 + noise2(u * 0.006, v * 0.03) * 0.16 + noise2(x * 0.015, y * 0.015) * 0.06;
       // three-look speckle: mean of three exponential draws
       const look = -(Math.log(rnd() + 1e-6) + Math.log(rnd() + 1e-6) + Math.log(rnd() + 1e-6)) / 3;
       const a = Math.sqrt(clamp(mean * look, 0, 1.4)); // amplitude
       const i = (y * c.width + x) * 4;
-      d[i] = 30 + a * 64;
-      d[i + 1] = 29 + a * 61;
-      d[i + 2] = 26 + a * 55;
+      // Cool sea ramp with a soft vignette: calm water reads deep blue-green, bright returns pale.
+      const vx = x / c.width - 0.5;
+      const vy = y / c.height - 0.5;
+      const vig = 1 - (vx * vx + vy * vy) * 0.9;
+      d[i] = (12 + a * 58) * vig;
+      d[i + 1] = (28 + a * 92) * vig;
+      d[i + 2] = (40 + a * 104) * vig;
       d[i + 3] = 255;
     }
   }
@@ -226,8 +230,18 @@ export function MaritimeVisual() {
         // faint cross-shaped sidelobes on the larger ships.
         ctx.globalAlpha = fade;
         const len = s.big ? 5 : 3.5;
-        ctx.strokeStyle = "rgba(248,246,240,0.96)";
-        ctx.lineWidth = s.big ? 2.2 : 1.8;
+        // Wake: two faint lines trailing the return, opening in a V.
+        const wl = unit * (s.big ? 0.16 : 0.1);
+        ctx.strokeStyle = "rgba(200,232,244,0.32)";
+        ctx.lineWidth = 1;
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(ix - cos * len, iy - sin * len);
+          ctx.lineTo(ix - cos * (len + wl) - sgn * -sin * wl * 0.22, iy - sin * (len + wl) + sgn * cos * wl * 0.22 * -1);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = "rgba(236,248,252,0.98)";
+        ctx.lineWidth = s.big ? 2.6 : 2;
         ctx.beginPath();
         ctx.moveTo(ix - cos * len, iy - sin * len);
         ctx.lineTo(ix + cos * len, iy + sin * len);

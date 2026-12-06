@@ -59,10 +59,8 @@ export const honours: Honour[] = [
   },
   {
     id: "nsdc",
-    stat: { value: "1st", label: "of 600+ students" },
     title: "Nextwave–NSDC placement examination, first in college",
-    date: "2025",
-    detail: "Ranked first among 600+ students.",
+    detail: "Ranked first in college.",
   },
   {
     id: "algorithms",
@@ -83,6 +81,15 @@ export const projects: Project[] = [
       "FastAPI, Redis and PostgreSQL backend with LSTM forecasting and anomaly detection, explored through interactive dashboards.",
     ],
     stack: ["FastAPI", "PostgreSQL", "ChromaDB", "LSTM", "Transformers", "RAG", "Redis"],
+    url: "https://anantha-sirius.vercel.app/",
+    image: {
+      src: "/projects/anantha.webp",
+      alt: "Anantha: a dark data-analysis workspace with a conversation sidebar and four modes, Visualizations, Data Tables, Theory and Insights, and Advanced Reasoning",
+      note: "Screenshot of the deployed interface",
+    },
+    problem: "Two decades of ARGO float profiles are hard to explore without writing queries.",
+    outcome: "Questions in plain language are answered from the float profiles, with forecasting and anomaly detection in dashboards.",
+    architecture: ["ARGO profiles", "PostgreSQL · ChromaDB", "FastAPI · Redis", "LLM retrieval · LSTM", "Dashboards"],
   },
   {
     id: "serenity",
@@ -94,6 +101,9 @@ export const projects: Project[] = [
       "Extended with a lunar-terrain simulation built from NASA elevation data in Gazebo.",
     ],
     stack: ["ROS", "SLAM", "Path planning", "Gazebo", "Python"],
+    problem: "A rover has to explore and map terrain it has no map of.",
+    outcome: "A ROS rover that maps as it explores, extended with a lunar-terrain simulation built from NASA elevation data.",
+    architecture: ["ROS rover", "SLAM mapping", "Path planning", "Gazebo lunar terrain"],
   },
   {
     id: "heykrishna",
@@ -105,5 +115,13 @@ export const projects: Project[] = [
       "FAISS vector search over 700 verses, a Redis buffer and Gemini API routing with key rotation.",
     ],
     stack: ["Python", "FAISS", "Redis", "Gemini API"],
+    image: {
+      src: "/projects/heykrishna.webp",
+      alt: "HeyKrishna home page: a dark interface with the title, the line 'Get Guidance from Krishna, Anytime' and an Ask Krishna Now button",
+      note: "Interface rendered from the project’s repository",
+    },
+    problem: "Well-being support that stays anonymous and answers from a fixed source text.",
+    outcome: "Serves more than 3,000 requests a day to over 100 active users without storing identities.",
+    architecture: ["Question", "FAISS · 700 verses", "Redis buffer", "Gemini API", "Answer"],
   },
 ];

@@ -32,7 +32,7 @@ export const profile = {
   /** Research interests in plain words. */
   interests: [
     "Artificial intelligence and machine learning",
-    "Physics-informed and data-driven modeling",
+    "Physics-informed and data-driven modelling",
     "Complex systems and computational methods",
     "Computer vision and intelligent sensing",
     "Efficient software and edge deployment",

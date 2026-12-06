@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Manuscript, Publication } from "@/content/types";
 import { doiUrl, toBibtex } from "@/lib/format";
 import { CopyButton } from "./CopyButton";
+import { Icon } from "./Icon";
 import { Rich } from "./Rich";
 import styles from "./PublicationRow.module.css";
 
@@ -10,111 +11,125 @@ export type PublicationItem =
   | { kind: "manuscript"; data: Manuscript };
 
 /**
- * One entry in a list of papers, set like a reference list on the margin grid.
+ * One paper or manuscript as a card.
  *
- *   <PublicationRow item={{ kind: "publication", data: pub }} />
- *   <PublicationRow item={{ kind: "manuscript", data: ms }} showResearchLink={false} headingLevel={3} />
- *
- * - Renders `<article id="pub-<id>">` that lays itself out on `.grid`, so place it
- *   directly in a `.page` column (not inside `.g-main`).
- * - Separators are the caller's job: wrap rows in `.rows` (or an `<ol>` styled the
- *   same way) for hairlines between them. The row has its own vertical padding.
- * - Landing on `#pub-<id>` washes the row briefly in the accent (reduced motion: none).
- * - Publications: margin shows year, kind and open access; the title links to the
- *   DOI; actions are the DOI, Copy BibTeX and an optional research note link.
- * - Manuscripts: margin shows the status only when content sets it; never guessed.
- * - `headingLevel` sets the title element (default h3; the home page uses h4 under
- *   its group headings). The visual style does not change.
- * - Server-safe: no hooks; `CopyButton` is the only client island.
+ * - Publications: year, badges, DOI-linked title, a position meter (one dot per
+ *   author, the applicant's filled), authors as on the DOI record, venue, a
+ *   one-line summary and Paper / Preprint / Code / BibTeX actions.
+ * - Manuscripts: set visibly apart (dashed edge, "Not yet published"), no DOI.
+ * - `feature` makes the card larger for the lead paper.
+ * - Renders `<article id="pub-<id>">`; landing on the hash flashes it.
  */
 export function PublicationRow({
   item,
-  showResearchLink = true,
   headingLevel = 3,
-  compact = false,
+  feature = false,
 }: {
   item: PublicationItem;
-  showResearchLink?: boolean;
   headingLevel?: 3 | 4;
-  compact?: boolean;
+  feature?: boolean;
 }) {
   const { data } = item;
   const titleId = `pub-${data.id}-title`;
   const H = headingLevel === 4 ? "h4" : "h3";
-  const displayTitle = compact ? data.shortTitle ?? data.title : data.title;
-  const research = showResearchLink ? data.research : undefined;
+  const research = data.research;
 
-  return (
-    <article id={`pub-${data.id}`} className={`grid target-flash ${styles.row}`} data-compact={compact || undefined} aria-labelledby={titleId}>
-      <div className={`g-margin ${styles.margin}`}>
-        {item.kind === "publication" ? (
-          <>
-            <span className={`meta ${styles.year}`}>{item.data.year}</span>
-            <span className={compact ? styles.contribution : "label"}>
-              {compact ? item.data.role : item.data.kind === "journal" ? "Journal" : "Proceedings"}
-            </span>
-            {!compact && item.data.openAccess && <span className="label">Open access</span>}
-          </>
-        ) : (
-          <span className={`label ${styles.status}`}>{item.data.status ?? "In progress"}</span>
-        )}
-      </div>
-
-      <div className={`g-main ${styles.main}`}>
-        <H id={titleId} className={`h3 ${styles.title}`} aria-label={compact ? data.title : undefined}>
-          {item.kind === "publication" ? (
-            <a className={styles.titleLink} href={doiUrl(item.data.doi)}>
-              <Rich>{displayTitle}</Rich>
-            </a>
-          ) : (
-            <Rich>{displayTitle}</Rich>
-          )}
+  if (item.kind === "manuscript") {
+    const m = item.data;
+    return (
+      <article id={`pub-${m.id}`} className={`target-flash ${styles.card} ${styles.manuscript}`} aria-labelledby={titleId}>
+        <div className={styles.top}>
+          <span className="badge" data-tone={m.status ? "warn" : undefined}>
+            {m.status ?? "In progress"}
+          </span>
+          <span className="badge">Not yet published</span>
+          <span className={styles.role}>{m.role}</span>
+        </div>
+        <H id={titleId} className={styles.title}>
+          <Rich>{m.shortTitle ?? m.title}</Rich>
         </H>
-
-        {item.kind === "publication" ? (
-          <div className={`small ${styles.cite}`}>
-            {!compact && (
-              <p className={styles.authors}>
-                {item.data.authors.map((a, i) => (
-                  <span key={a.name}>
-                    {a.self ? <span className={styles.self}>{a.name}</span> : a.name}
-                    {i < item.data.authors.length - 1 ? ", " : ""}
-                  </span>
-                ))}
-              </p>
-            )}
-            <p className={styles.venue}>
-              <i>{item.data.venue}</i>
-              {item.data.locator && <> {item.data.locator}</>}
-              {item.data.conference && <span className={styles.conf}>. {item.data.conference}</span>}
-            </p>
-          </div>
-        ) : (
-          <p className={`small ${styles.role}`}>{item.data.role}</p>
-        )}
-
-        {!compact && data.summary && (
-          <p className={`small ${styles.summary}`}>
-            <Rich>{data.summary}</Rich>
+        {m.summary && (
+          <p className={styles.summary}>
+            <Rich>{m.summary}</Rich>
           </p>
         )}
-
-        {(compact ? research : item.kind === "publication" || research) && (
+        {research && (
           <div className={styles.actions}>
-            {!compact && item.kind === "publication" && (
-              <>
-                <a className={`action ${styles.doi}`} href={doiUrl(item.data.doi)}>
-                  DOI <span className={styles.doiValue}>{item.data.doi}</span>
-                </a>
-                <CopyButton text={toBibtex(item.data)} label="Copy BibTeX" describedBy={titleId} />
-              </>
-            )}
-            {research && (
-              <Link className={`action ${styles.note}`} href={`/research/${research}`} aria-describedby={titleId}>
-                Research note <span aria-hidden>→</span>
-              </Link>
-            )}
+            <Link className={styles.btn} href={`/research/${research}`} aria-describedby={titleId}>
+              Research note <Icon name="external" size={12} />
+            </Link>
           </div>
+        )}
+      </article>
+    );
+  }
+
+  const p = item.data;
+  const pos = p.authors.findIndex((a) => a.self) + 1;
+  return (
+    <article id={`pub-${p.id}`} className={`target-flash ${styles.card}`} data-feature={feature || undefined} aria-labelledby={titleId}>
+      <div className={styles.top}>
+        <span className={styles.year}>{p.year}</span>
+        <span className="badge" data-tone="ok">
+          Published
+        </span>
+        <span className="badge">{p.kind === "journal" ? "Journal" : "Proceedings"}</span>
+        {p.openAccess && <span className="badge">Open access</span>}
+      </div>
+
+      <H id={titleId} className={styles.title}>
+        <a className={styles.titleLink} href={doiUrl(p.doi)}>
+          <Rich>{p.title}</Rich>
+        </a>
+      </H>
+
+      <div className={styles.byline}>
+        <p className={styles.position} aria-label={`${p.role}: author ${pos} of ${p.authors.length}`}>
+          <span className={styles.dots} aria-hidden>
+            {p.authors.map((a, i) => (
+              <i key={i} data-self={a.self || undefined} />
+            ))}
+          </span>
+          {p.role}
+        </p>
+        <p className={styles.authors}>
+          {p.authors.map((a, i) => (
+            <span key={a.name}>
+              {a.self ? <b>{a.name}</b> : a.name}
+              {i < p.authors.length - 1 ? ", " : ""}
+            </span>
+          ))}
+        </p>
+        <p className={styles.venue}>
+          <i>{p.venue}</i>
+          {p.locator && <> {p.locator}</>}
+          {p.conference && <span className={styles.conf}>. {p.conference}</span>}
+        </p>
+      </div>
+
+      <p className={styles.summary}>
+        <Rich>{p.summary}</Rich>
+      </p>
+
+      <div className={styles.actions}>
+        <a className={`${styles.btn} ${styles.primary}`} href={doiUrl(p.doi)} aria-describedby={titleId}>
+          Read paper <Icon name="external" size={12} />
+        </a>
+        {p.preprint && (
+          <a className={styles.btn} href={p.preprint} aria-describedby={titleId}>
+            Preprint
+          </a>
+        )}
+        {p.code && (
+          <a className={styles.btn} href={p.code} aria-describedby={titleId}>
+            Code
+          </a>
+        )}
+        <CopyButton text={toBibtex(p)} label="BibTeX" copiedLabel="Copied" className={styles.btn} describedBy={titleId} />
+        {research && (
+          <Link className={styles.btn} href={`/research/${research}`} aria-describedby={titleId}>
+            Research note →
+          </Link>
         )}
       </div>
     </article>

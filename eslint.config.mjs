@@ -13,6 +13,15 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // Vendored React Bits components: kept close to upstream.
+    files: ["src/components/ui/**/*.{js,jsx}"],
+    rules: {
+      "react-hooks/refs": "off",
+      "@next/next/no-img-element": "off",
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

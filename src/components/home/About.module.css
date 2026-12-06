@@ -1,0 +1,155 @@
+.stage {
+  margin-top: var(--s-6);
+  padding: clamp(0.75rem, 0.2rem + 2.5vw, 2rem);
+  border-radius: 28px;
+  background: var(--paper-2);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.5rem, 0.2rem + 1vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bento > li {
+  display: flex;
+  min-width: 0;
+  grid-column: span 12;
+}
+
+.fill {
+  width: 100%;
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+}
+
+@media (min-width: 64rem) {
+  .bio {
+    grid-column: span 7 !important;
+  }
+  .roll {
+    grid-column: span 5 !important;
+  }
+  .skill {
+    grid-column: span 6 !important;
+  }
+  .edu {
+    grid-column: span 12 !important;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .skill {
+    grid-column: span 6 !important;
+  }
+}
+
+.lede {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  max-width: 46ch;
+}
+
+.interests,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips :global(.chip) {
+  font-family: var(--serif);
+  font-size: 0.8125rem;
+}
+
+.rollHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.fact {
+  min-height: 7rem;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fact {
+    animation: swap 420ms var(--ease-out);
+  }
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(3px);
+    }
+  }
+}
+
+.rollBtn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rollBtn:active {
+  transform: scale(0.97);
+}
+
+.eduList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 47.99rem) {
+  .eduList {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eduList li {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.eduName {
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.eduMeta {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}

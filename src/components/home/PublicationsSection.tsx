@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { manuscripts, presentations, publications } from "@/content/publications";
 import { formatDate, isoDate } from "@/lib/format";
 import { PublicationRow, type PublicationItem } from "../PublicationRow";
 import { Rich } from "../Rich";
 import { SectionHead } from "../SectionHead";
+import { Segment } from "../ui/Segment";
 import styles from "./PublicationsSection.module.css";
 
 /* ------------------------------------------------------------------
@@ -72,31 +73,6 @@ export function PublicationsSection() {
   const test = FILTERS.find((f) => f.id === filter)!.test;
   const shown = groups.reduce((n, g) => n + g.items.filter(test).length, 0);
 
-  const tabs = useRef<HTMLDivElement>(null);
-
-  // Slide the 1px accent rule under the active label. Measured, not guessed,
-  // so it follows the real text width; transitions switch on after the first frame.
-  useLayoutEffect(() => {
-    const el = tabs.current;
-    if (!el) return;
-    const place = () => {
-      const active = el.querySelector<HTMLElement>("[data-active]");
-      if (!active) return;
-      const a = active.getBoundingClientRect();
-      el.style.setProperty("--x", `${a.left - el.getBoundingClientRect().left + el.scrollLeft}px`);
-      el.style.setProperty("--w", `${a.width}`);
-      if (!el.dataset.measured) {
-        el.dataset.measured = "";
-        requestAnimationFrame(() => requestAnimationFrame(() => (el.dataset.ready = "")));
-      }
-    };
-    place();
-    const ro = new ResizeObserver(place);
-    ro.observe(el);
-    document.fonts?.ready.then(place);
-    return () => ro.disconnect();
-  }, [filter]);
-
   // A deep link to a row the current filter hides: show everything, then land on it.
   useEffect(() => {
     const reveal = () => {
@@ -112,86 +88,68 @@ export function PublicationsSection() {
     return () => window.removeEventListener("hashchange", reveal);
   }, []);
 
-  // Keep the active tab in view when the bar scrolls horizontally on phones.
-  useEffect(() => {
-    const el = tabs.current;
-    const active = el?.querySelector<HTMLElement>("[data-active]");
-    if (!el || !active || el.scrollWidth <= el.clientWidth) return;
-    const left = active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
-    el.scrollTo({ left, behavior: "smooth" });
-  }, [filter]);
-
   return (
     <section id="publications" className="page section" aria-labelledby="publications-title">
       <SectionHead num="2" id="publications-title" title="Publications" />
 
-      <div className={`grid ${styles.controls}`}>
-        <p id="pubs-count" className={`g-margin meta ${styles.count}`} role="status">
-          <span className={styles.shown}>{shown}</span> of {total}
+      <div className={styles.controls}>
+        <Segment
+          label="Filter publications"
+          items={FILTERS.map((f) => ({ value: f.id, label: f.label }))}
+          value={filter}
+          onChange={(v) => isFilter(v) && writeFilter(v)}
+        />
+        <p id="pubs-count" className={styles.count} role="status">
+          {shown} of {total}
           <span className="visually-hidden"> papers and manuscripts shown</span>
         </p>
-        <div className={`g-main ${styles.scroller}`}>
-          <div ref={tabs} className={styles.tabs} role="radiogroup" aria-label="Filter publications">
-            {FILTERS.map((f) => (
-              <label key={f.id} className={styles.tab} data-active={f.id === filter || undefined}>
-                <input
-                  type="radio"
-                  name="pubs-filter"
-                  value={f.id}
-                  checked={f.id === filter}
-                  onChange={() => writeFilter(f.id)}
-                />
-                {f.label}
-              </label>
-            ))}
-            <span className={styles.indicator} aria-hidden />
-          </div>
-        </div>
       </div>
 
       {groups.map((g) => {
         const count = g.items.filter(test).length;
         return (
           <section key={g.id} className={styles.group} aria-labelledby={`pubs-${g.id}`} hidden={count === 0}>
-            <h3 id={`pubs-${g.id}`} className={`grid ${styles.groupHead}`}>
-              <span className={`g-margin ${styles.groupLabel}`}>
-                <span className="label">{g.label}</span>
-                <span className="meta">{count}</span>
-              </span>
+            <h3 id={`pubs-${g.id}`} className={styles.groupHead}>
+              {g.label} <span className={styles.groupCount}>{count}</span>
             </h3>
-            <ol className={styles.list}>
-              {g.items.map((item) => (
-                <li key={item.data.id} hidden={!test(item)}>
-                  <PublicationRow item={item} headingLevel={4} compact />
-                </li>
-              ))}
-            </ol>
+            {g.id === "peer-reviewed" ? (
+              <ol className={styles.papers}>
+                {g.items.map((item, i) => (
+                  <li key={item.data.id} hidden={!test(item)} data-lead={i === 0 || undefined}>
+                    <PublicationRow item={item} headingLevel={4} feature={i === 0} />
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <ol className={styles.manuscripts}>
+                {g.items.map((item) => (
+                  <li key={item.data.id} hidden={!test(item)}>
+                    <PublicationRow item={item} headingLevel={4} />
+                  </li>
+                ))}
+              </ol>
+            )}
           </section>
         );
       })}
 
       {presentations.length > 0 && (
         <section className={styles.group} aria-labelledby="pubs-presentations">
-          <h3 id="pubs-presentations" className={`grid ${styles.groupHead}`}>
-            <span className={`g-margin ${styles.groupLabel}`}>
-              <span className="label">Presentations</span>
-              <span className="meta">{presentations.length}</span>
-            </span>
+          <h3 id="pubs-presentations" className={styles.groupHead}>
+            Presentations <span className={styles.groupCount}>{presentations.length}</span>
           </h3>
-          <ol className={styles.list}>
+          <ol className={styles.talks}>
             {presentations.map((p) => (
-              <li key={p.id} id={`talk-${p.id}`} className={`grid ${styles.talk}`}>
-                <p className={`g-margin ${styles.talkMeta}`}>
-                  <time className="meta" dateTime={isoDate(p.date)}>
-                    {formatDate(p.date)}
-                  </time>
-                  <span className="label">{p.place}</span>
+              <li key={p.id} id={`talk-${p.id}`} className={styles.talk}>
+                <p className={styles.talkMeta}>
+                  <time dateTime={isoDate(p.date)}>{formatDate(p.date)}</time>
+                  <span>{p.place}</span>
                 </p>
-                <div className="g-main">
+                <div>
                   <p className={styles.event}>{p.event}</p>
-                  <p className={`small ${styles.topic}`}>
+                  <p className={styles.topic}>
                     <Rich>{p.topic}</Rich>
-                    {p.detail && <span className="ink-3">. {p.detail}</span>}
+                    {p.detail && <span>. {p.detail}</span>}
                   </p>
                 </div>
               </li>

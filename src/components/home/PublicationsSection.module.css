@@ -1,52 +1,37 @@
-/* ------------------------------------------------------------------
-   Controls: count in the margin, text tabs in the main column,
-   one 1px accent rule that slides to the active label.
-   ------------------------------------------------------------------ */
 .controls {
-  align-items: baseline;
-  margin-bottom: var(--s-6);
-}
-
-.count {
-  color: var(--ink-3);
-}
-
-.shown {
-  color: var(--ink);
-}
-
-.scroller {
-  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: var(--s-6) 0 var(--s-7);
 }
 
 .tabs {
-  position: relative;
   display: flex;
-  align-items: baseline;
-  gap: var(--s-5);
-  width: max-content;
+  gap: 4px;
   max-width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .tab {
   position: relative;
-  display: inline-block;
-  padding-block: var(--s-2) 0.4rem;
-  font-size: var(--t-label);
-  line-height: 1.5;
-  font-weight: 500;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.07em;
-  font-feature-settings: "case";
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: var(--t-small);
   white-space: nowrap;
-  color: var(--ink-3);
   cursor: pointer;
-  transition: color var(--dur-2) var(--ease-out);
+  transition: color 150ms var(--ease-out), background-color 200ms var(--ease-out);
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* The native radio stays in the accessibility tree and keeps arrow-key behaviour */
 .tab input {
   position: absolute;
   inset: 0;
@@ -56,205 +41,130 @@
   appearance: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .tab:hover {
-    color: var(--ink-2);
-  }
-}
-
-.tab[data-active] {
+.tab:hover {
   color: var(--ink);
 }
 
-/* Focus ring on a padded pseudo, so the label's measured width (and the rule) stays exact */
-.tab::before {
-  content: "";
-  position: absolute;
-  inset: 0.2rem -0.4rem;
-  border-radius: 3px;
-  pointer-events: none;
+.tab[data-active] {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 560;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px var(--rule);
 }
 
-.tab:has(input:focus-visible)::before {
+.tab:has(input:focus-visible) {
   outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
-/* Before JS measures, the active label carries its own rule */
-.tab[data-active]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--accent);
+.count {
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
 }
 
-.tabs[data-measured] .tab::after {
-  content: none;
+.group {
+  margin-top: var(--s-8);
 }
 
-.indicator {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 1px;
-  height: 1px;
-  background: var(--accent);
-  transform-origin: 0 0;
-  transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
-  opacity: 0;
-  pointer-events: none;
-}
-
-.tabs[data-measured] .indicator {
-  opacity: 1;
-}
-
-.tabs[data-ready] .indicator {
-  transition: transform 250ms var(--ease-out);
-}
-
-/* ------------------------------------------------------------------
-   Groups: small-caps label and mono count in the margin
-   ------------------------------------------------------------------ */
-.group + .group {
-  margin-top: var(--s-7);
+.group:first-of-type {
+  margin-top: 0;
 }
 
 .groupHead {
-  font: inherit;
-  padding-bottom: var(--s-1);
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.groupLabel {
   display: flex;
   align-items: baseline;
-  gap: var(--s-3);
-}
-
-.groupLabel :global(.label) {
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+  font-size: var(--t-small);
   font-weight: 600;
   color: var(--ink);
 }
 
-/* Hairlines between visible rows only, so a hidden first row leaves no stray rule */
-.list > li:not([hidden]) ~ li:not([hidden]) {
-  border-top: 1px solid var(--rule);
+.groupCount {
+  color: var(--ink-3);
+  font-family: var(--font-mono), monospace;
+  font-weight: 400;
 }
 
-/* ------------------------------------------------------------------
-   Presentations: a short ledger
-   ------------------------------------------------------------------ */
+.papers,
+.manuscripts {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.papers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.papers > li[data-lead] {
+  grid-column: 1 / -1;
+}
+
+.papers > li[hidden],
+.manuscripts > li[hidden] {
+  display: none;
+}
+
+.manuscripts {
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+}
+
+.talks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .talk {
-  align-items: baseline;
-  padding-block: var(--s-5);
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
 }
 
 .talkMeta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
 }
 
-.talkMeta :global(.meta) {
-  line-height: 1.5;
+.talkMeta time {
+  font-family: var(--font-mono), monospace;
+  color: var(--ink);
+}
+
+.talkMeta span {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
 }
 
 .event {
-  max-width: var(--measure);
+  margin: 0 0 4px;
+  font-weight: 600;
 }
 
 .topic {
-  margin-top: var(--s-1);
-  max-width: var(--measure);
+  margin: 0;
   color: var(--ink-2);
+  font-size: 15px;
 }
 
-/* ------------------------------------------------------------------
-   Phones: count and tabs share one line; tabs scroll sideways if they
-   must, with a fade only on the side that has more to show.
-   ------------------------------------------------------------------ */
-@property --fade-l {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --fade-r {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@media (max-width: 39.99rem) {
-  .controls {
-    row-gap: 0;
-    margin-bottom: var(--s-5);
+@media (max-width: 52rem) {
+  .papers {
+    grid-template-columns: 1fr;
   }
-
-  .scroller {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    /* room for the focus ring inside the scroll box */
-    margin-inline: -4px;
-    padding-inline: 4px;
-  }
-
-  .scroller::-webkit-scrollbar {
-    display: none;
-  }
-
-  .tabs {
-    gap: var(--s-4);
-    max-width: none;
-  }
-
-  .tab {
-    padding-block: 0.75rem 0.55rem;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .scroller {
-      animation: fade-edges linear both;
-      animation-timeline: scroll(self inline);
-      -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0,
-        #000 var(--fade-l),
-        #000 calc(100% - var(--fade-r)),
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to right,
-        transparent 0,
-        #000 var(--fade-l),
-        #000 calc(100% - var(--fade-r)),
-        transparent 100%
-      );
-    }
-
-    @keyframes fade-edges {
-      0% {
-        --fade-l: 0px;
-        --fade-r: 2rem;
-      }
-      15%,
-      85% {
-        --fade-l: 2rem;
-        --fade-r: 2rem;
-      }
-      100% {
-        --fade-l: 2rem;
-        --fade-r: 0px;
-      }
-    }
-  }
-
-  .group + .group {
-    margin-top: var(--s-6);
+  .talk {
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
   }
 }

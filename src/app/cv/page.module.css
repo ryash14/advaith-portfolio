@@ -33,7 +33,7 @@
 .kicker {
   font-size: var(--cv-label);
   font-weight: 500;
-  font-variant-caps: all-small-caps;
+  text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-3);
 }
@@ -79,7 +79,7 @@
   flex: none;
   font-size: var(--cv-label);
   font-weight: 500;
-  font-variant-caps: all-small-caps;
+  text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--ink-3);
 }
@@ -117,7 +117,7 @@
   font-size: var(--cv-label);
   line-height: 1.5;
   font-weight: 600;
-  font-variant-caps: all-small-caps;
+  text-transform: uppercase;
   letter-spacing: 0.09em;
   font-feature-settings: "case";
   color: var(--ink);
@@ -178,7 +178,7 @@
   font-size: var(--cv-label);
   line-height: 1.4;
   font-weight: 500;
-  font-variant-caps: all-small-caps;
+  text-transform: uppercase;
   letter-spacing: 0.07em;
   font-variant-numeric: lining-nums;
   color: var(--ink-3);

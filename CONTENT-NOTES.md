@@ -55,3 +55,21 @@ The letters were used only as a factual source. Nothing is quoted from them, and
 - **Honours:** "I-CON" became "ICON". SIH 2024 adds "the only finalist team from MVSR Engineering College". COSMOCON 2025 now says the jury's ISRO Associate Director invited the team to continue at ISRO, leading to the NRSC project; the Mars-plantation conversation with the ISRO Chairman was dropped to keep the detail to one sentence. The DRDO hackathon now says it led to an explainable-AI internship, matching the experience entry, instead of "a real-time LLM research project".
 - **Manuscripts:** the Indo-Pacific study adds "second-highest computational contributor". Titles, roles and statuses are unchanged.
 - **Projects:** HeyKrishna's tagline now describes it as a well-being chatbot over the 700 verses of the Bhagavad Gita (item 12 still applies).
+
+## Added 6 Dec 2026 (home-page redesign)
+
+28. **Dhruva letter author:** the vault lists "Letter of recommendation, Srujan, Dhruva Space" from the file name `Srujan DS lor.pdf`. Confirm the full name, title and that "DS" is Dhruva Space.
+29. **Facts widget:** all twelve facts come from existing site content. Item 19 (NSDC "600+") and the ACRS and COSMOCON claims are deliberately not used.
+30. **Experience logos:** tiles are monograms. Add official logo files to `public/logos/` and set `logo` on the entry in `src/content/experience.ts` (check each organisation permits use).
+31. **Credential dates and issuers:** only issuers stated in the file names are shown; add dates in `src/content/credentials.ts`.
+32. **Ask AI** answers only from the content files. Anything unconfirmed above is therefore also answerable by it, so resolve the items first.
+
+## Added in the v5 redesign (to confirm)
+
+- Logos (ISRO, Dhruva Space, CSIR-IICT, MVSR) in `public/logos/`: confirm they may be shown. No logos yet for DRDO, Rugved Soft, HR Footprints, Pranathi, AIM (monograms used).
+- `public/projects/heykrishna.webp` is a static render of the app's UI from its repo templates (the live site is not reachable). Replace with a real screenshot if available. Anantha and Serenity have no screenshots (schematic fallback).
+- The public `heykrishna` GitHub repository appears to contain a committed `.env`. Not opened; rotate any keys it holds.
+- Ask AI is local retrieval over the site's own content (no LLM, no network).
+- Ask AI now calls Groq through `/api/ask` (set `GROQ_API_KEY` in Vercel; see `.env.example`). Questions and the retrieved site passages are sent to Groq. Without a key, or on error, it falls back to local retrieval.
+- Credential thumbnails (`public/credentials/`) are first-page renders of the PDFs already previewable on the site.
+- Anantha screenshot is of the deployed app at anantha-sirius.vercel.app; its link is shown in the project drawer.

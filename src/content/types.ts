@@ -37,6 +37,10 @@ export type Publication = {
   summary: string;
   /** Slug of a research page this paper belongs to. */
   research?: string;
+  /** Public repository, only when one exists and may be shown. */
+  code?: string;
+  /** Preprint URL, only when one exists. */
+  preprint?: string;
 };
 
 /** Work that is not yet published. Kept strictly apart from Publication. */
@@ -109,6 +113,10 @@ export type Experience = {
   /** Omitted when dates are not confirmed. */
   period?: DateRange;
   group: ExperienceGroup;
+  /** Short mark for the logo tile, e.g. "DS". Replace with `logo` once an official file is added. */
+  mark?: string;
+  /** Path under /public/logos/ to an official logo file, when one has been supplied. */
+  logo?: string;
   /** Concise outcome for homepage scanning; full points remain available in the CV. */
   highlight?: string;
   points: string[];
@@ -144,6 +152,32 @@ export type Project = {
   points: string[];
   stack: string[];
   url?: string;
+  /** The problem in one plain sentence, from stated facts only. */
+  problem: string;
+  /** What it does now. Include a figure only if it is already published on the site. */
+  outcome: string;
+  /** Screenshot of the interface, only where a real one exists. */
+  image?: { src: string; alt: string; note: string };
+  /** Stages of the system, in order, naming only components already listed in points or stack. */
+  architecture: string[];
 };
 
 export type SkillGroup = { label: string; items: string[] };
+
+export type CredentialCategory = "letter" | "experience" | "technical" | "activity";
+
+/**
+ * A verifiable document. Letters of recommendation have no `file`: they are
+ * confidential, listed only, and sent to admissions on request.
+ */
+export type Credential = {
+  id: string;
+  category: CredentialCategory;
+  title: string;
+  /** Issuing institution, only where the document name states it. */
+  issuer?: string;
+  /** Omitted unless confirmed; never inferred from the PDF. */
+  date?: PartialDate;
+  /** Public path under /public, e.g. "/certificates/ROBOTICS.pdf". Absent for letters. */
+  file?: string;
+};

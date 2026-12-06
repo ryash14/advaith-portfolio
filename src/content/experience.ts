@@ -10,6 +10,8 @@ export const experience: Experience[] = [
   // Research
   {
     id: "isro-nrsc",
+    mark: "ISRO",
+    logo: "isro.png",
     org: "Indian Space Research Organisation",
     unit: "National Remote Sensing Centre (NRSC)",
     role: "Project Student, Atmospheric Science Division",
@@ -29,6 +31,8 @@ export const experience: Experience[] = [
   },
   {
     id: "csir-iict",
+    mark: "IICT",
+    logo: "iict.png",
     org: "CSIR-Indian Institute of Chemical Technology",
     role: "Project Intern",
     place: "Hyderabad",
@@ -43,6 +47,7 @@ export const experience: Experience[] = [
   },
   {
     id: "drdo",
+    mark: "DRDO",
     org: "Defence Research and Development Organisation",
     role: "Research Intern and Team Leader",
     place: "Hyderabad",
@@ -58,6 +63,8 @@ export const experience: Experience[] = [
   // Industry
   {
     id: "dhruva-space",
+    mark: "DS",
+    logo: "dhruva.png",
     org: "Dhruva Space",
     role: "Software Engineer, AI",
     place: "Hyderabad",
@@ -75,6 +82,7 @@ export const experience: Experience[] = [
   },
   {
     id: "rugved-soft",
+    mark: "RS",
     org: "Rugved Soft",
     role: "Software Engineering Intern, AI/ML and Full-Stack",
     place: "Hyderabad",
@@ -89,6 +97,8 @@ export const experience: Experience[] = [
   },
   {
     id: "hr-footprints",
+    mark: "HRF",
+    logo: "hrfp.png",
     org: "HR Footprints",
     role: "Applied AI Intern",
     place: "Hyderabad",
@@ -104,6 +114,8 @@ export const experience: Experience[] = [
   // Leadership and early work
   {
     id: "rnd-club",
+    mark: "R&D",
+    logo: "mvsr.jpg",
     org: "MVSR Engineering College R&D Club",
     role: "First Student President",
     place: "Hyderabad",
@@ -117,6 +129,8 @@ export const experience: Experience[] = [
   },
   {
     id: "mvsr-web",
+    mark: "MVSR",
+    logo: "mvsr.jpg",
     org: "MVSR Engineering College",
     role: "Web Developer and Team Lead",
     place: "Hyderabad",
@@ -130,6 +144,8 @@ export const experience: Experience[] = [
   },
   {
     id: "pranathi",
+    mark: "PJC",
+    logo: "pranathi.jpg",
     org: "Pranathi Junior College",
     role: "Intern, Web and Marketing",
     period: { start: "2023-10", end: "2024-03" },
@@ -139,6 +155,8 @@ export const experience: Experience[] = [
   },
   {
     id: "aim-academy",
+    mark: "AIM",
+    logo: "aim.jpg",
     org: "AIM Academy",
     role: "Intern, Web Development and Online Transition",
     period: { start: "2023-05", end: "2023-08" },

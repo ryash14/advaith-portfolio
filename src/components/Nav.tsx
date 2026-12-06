@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { links, profile } from "@/content/profile";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { profile } from "@/content/profile";
+import { toggleAsk, useAskOpen } from "@/lib/askStore";
+import { Icon, Mark, type IconName } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
-export const navItems = [
-  { id: "research", label: "Research" },
-  { id: "publications", label: "Publications" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
+export const navItems: { id: string; label: string; icon: IconName }[] = [
+  { id: "work", label: "Work", icon: "work" },
+  { id: "publications", label: "Publications", icon: "papers" },
+  { id: "experience", label: "Experience", icon: "experience" },
+  { id: "about", label: "About", icon: "about" },
+  { id: "credentials", label: "Credentials", icon: "vault" },
 ];
 
 const surname = profile.name.split(" ").at(-1);
@@ -22,28 +25,27 @@ export function Nav() {
   const onHome = pathname === "/";
   const [active, setActive] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [heroGone, setHeroGone] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+  const askOpen = useAskOpen();
 
-  // Hairline under the bar once the page has scrolled.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      // Slide away when reading down, return on the first upward scroll.
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 240);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // On the home page the name only appears once the large name has scrolled away.
-  useEffect(() => {
-    if (!onHome) return;
-    const h1 = document.getElementById("hero-name");
-    if (!h1) return;
-    const io = new IntersectionObserver(([e]) => setHeroGone(!e.isIntersecting && e.boundingClientRect.top < 0), {
-      rootMargin: "-56px 0px 0px 0px",
-    });
-    io.observe(h1);
-    return () => io.disconnect();
-  }, [onHome]);
 
   // Scroll-spy: the section whose top has most recently passed the upper third.
   useEffect(() => {
@@ -53,8 +55,6 @@ export function Nav() {
       const line = window.innerHeight * 0.33;
       let current: string | null = null;
       for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
-      // At the very bottom, the last section is current even if short.
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.at(-1)?.id ?? current;
       setActive(current);
     };
     update();
@@ -66,70 +66,73 @@ export function Nav() {
     };
   }, [onHome]);
 
+  // The pill rests under the current section and glides to whatever is hovered or focused.
+  const place = useCallback(() => {
+    const ul = list.current;
+    const el = pill.current;
+    if (!ul || !el) return;
+    const id = hover ?? active;
+    const target = id ? ul.querySelector<HTMLElement>(`[data-id="${id}"]`) : null;
+    if (!target) {
+      el.style.opacity = "0";
+      return;
+    }
+    el.style.opacity = "1";
+    el.style.width = `${target.offsetWidth}px`;
+    el.style.transform = `translateX(${target.offsetLeft}px)`;
+  }, [hover, active]);
+  useLayoutEffect(place, [place, onHome]);
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const current = onHome ? active : pathname.startsWith("/research") ? "research" : null;
-  const showName = !onHome || heroGone || open;
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [place]);
 
   return (
-    <header className={styles.bar} data-scrolled={scrolled || open || undefined}>
-      <nav className={`page ${styles.inner}`} aria-label="Main">
-        <Link href="/" className={styles.name} data-show={showName || undefined} aria-hidden={!showName || undefined} tabIndex={showName ? undefined : -1}>
-          {runningName}
+    <header className={styles.bar} data-scrolled={scrolled || undefined} data-hidden={(hidden && !askOpen) || undefined}>
+      <nav className={`page ${styles.inner}`} aria-label="Primary">
+        <Link href="/" className={styles.mark} aria-label={`${runningName}, home`}>
+          <Mark />
         </Link>
-
-        <ul className={styles.links}>
-          {navItems.map((i) => (
-            <li key={i.id}>
-              <Link href={`/#${i.id}`} className={styles.link} aria-current={current === i.id ? "true" : undefined}>
-                {i.label}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <a href={links.cv.href} className={`${styles.link} ext`}>
-              CV
-            </a>
-          </li>
-        </ul>
-
+        <span className={styles.divider} aria-hidden />
+        {onHome ? (
+          <div ref={list} className={styles.itemsWrap} onMouseLeave={() => setHover(null)} onBlur={() => setHover(null)}>
+          <span ref={pill} className={styles.pill} aria-hidden />
+          <ul className={styles.items}>
+            {navItems.map((i) => (
+              <li key={i.id} data-id={i.id} onMouseEnter={() => setHover(i.id)} onFocus={() => setHover(i.id)}>
+                <Link
+                  href={`/#${i.id}`}
+                  className={styles.link}
+                  aria-current={active === i.id ? "true" : undefined}
+                  aria-label={i.label}
+                >
+                  <Icon name={i.icon} />
+                  <span className={styles.text}>{i.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          </div>
+        ) : (
+          <Link href="/#work" className={styles.link}>
+            <Icon name="back" />
+            <span>Back</span>
+          </Link>
+        )}
         <div className={styles.end}>
-          <ThemeToggle />
           <button
             type="button"
-            className={styles.menuBtn}
-            aria-expanded={open}
-            aria-controls="menu-sheet"
-            onClick={() => setOpen((o) => !o)}
+            className={styles.ask}
+            onClick={toggleAsk}
+            aria-label={askOpen ? "Close assistant" : "Ask AI (Ctrl K)"}
+            aria-expanded={askOpen}
           >
-            {open ? "Close" : "Menu"}
+            <Icon name={askOpen ? "close" : "sparkle"} />
+            <span className={styles.text}>{askOpen ? "Close" : "Ask AI"}</span>
           </button>
+          <ThemeToggle />
         </div>
       </nav>
-
-      <div id="menu-sheet" className={styles.sheet} hidden={!open}>
-        <ul className="page">
-          {navItems.map((i, n) => (
-            <li key={i.id}>
-              <Link href={`/#${i.id}`} onClick={() => setOpen(false)}>
-                <span className="section-num">{n + 1}</span>
-                {i.label}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <a href={links.cv.href} className="ext" onClick={() => setOpen(false)}>
-              <span className="section-num">↓</span>
-              Curriculum vitae
-            </a>
-          </li>
-        </ul>
-      </div>
     </header>
   );
 }

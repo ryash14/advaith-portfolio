@@ -1,58 +1,44 @@
 import { honours } from "@/content/honours";
-import { groupByYear, statPhrase } from "@/lib/honours";
+import { formatDate } from "@/lib/format";
 import { Rich } from "../Rich";
-import { SectionHead } from "../SectionHead";
+import { Spot } from "../ui/Spot";
 import styles from "./Honours.module.css";
 
-/**
- * 4 Honours: a hairline list grouped by year, newest first, undated last.
- * The year sits once in the margin; the stat is said in prose, never as a numeral tile.
- * Featured honours carry a title; minor ones are set as run-in paragraphs.
- */
+/** Column spans (of 12) per honour, in the order of the content file. */
+const spans = [6, 6, 4, 4, 4, 4, 4, 4, 6, 6];
+
 export function Honours() {
   return (
     <section id="honours" className="page section" aria-labelledby="honours-title">
-      <SectionHead num="4" id="honours-title" title="Achievements" />
+      <h2 id="honours-title" className="section-title">
+        Achievements
+      </h2>
 
-      <ol className={styles.years}>
-        {groupByYear(honours).map(({ year, items }) => (
-          <li key={year ?? "undated"} className={`grid ${styles.year}`} data-undated={year ? undefined : ""}>
-            <p className={`g-margin meta ${styles.when}`}>
-              {year ? <time dateTime={String(year)}>{year}</time> : <span className="visually-hidden">Undated</span>}
-            </p>
-            <ol className={`g-main ${styles.items}`}>
-              {items.map((h) => {
-                const stat = statPhrase(h);
-                const said = (
-                  <>
-                    {stat && <span className={`lining ${styles.stat}`}>{stat}. </span>}
-                    <Rich>{h.detail}</Rich>
-                  </>
-                );
-                /* Featured honours get a title and a sentence; the rest are one
-                   run-in paragraph each, so the list stays short and scannable. */
-                return h.featured ? (
-                  <li key={h.id} id={`honour-${h.id}`} className={styles.item}>
-                    <h3 className="h3">
-                      <Rich>{h.title}</Rich>
-                    </h3>
-                    <p className={`small ink-2 ${styles.detail}`}>{said}</p>
-                  </li>
+      <ul className={styles.grid}>
+        {honours.map((h, i) => (
+          <li key={h.id} id={`honour-${h.id}`} className={styles.item} data-span={spans[i] ?? 4}>
+            <Spot padding="1.5rem" className={styles.card}>
+              <div className={styles.top}>
+                {h.stat ? (
+                  <p className={styles.stat}>
+                    <span className={styles.value}>{h.stat.value}</span>
+                    <span className={styles.statLabel}>{h.stat.label}</span>
+                  </p>
                 ) : (
-                  <li key={h.id} id={`honour-${h.id}`} className={`${styles.item} ${styles.minor}`}>
-                    <p className={`small ink-2 ${styles.detail}`}>
-                      <span className={styles.runin}>
-                        <Rich>{h.title}</Rich>.
-                      </span>{" "}
-                      {said}
-                    </p>
-                  </li>
-                );
-              })}
-            </ol>
+                  <span />
+                )}
+                {h.date && <span className="badge">{formatDate(h.date)}</span>}
+              </div>
+              <h3 className={styles.title}>
+                <Rich>{h.title}</Rich>
+              </h3>
+              <p className={styles.detail}>
+                <Rich>{h.detail}</Rich>
+              </p>
+            </Spot>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }
