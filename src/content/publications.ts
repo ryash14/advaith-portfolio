@@ -87,7 +87,7 @@ export const manuscripts: Manuscript[] = [
     title:
       "Satellite-based Surface CO₂ at Hourly Interval: Atmospheric Estimation Through Hybrid Ensemble Reconstruction of Surface CO₂ (AETHER-CO₂)",
     shortTitle: "AETHER-CO₂: hourly surface estimates from one overpass",
-    role: "Corresponding author",
+    role: "Author",
     status: "Approved",
     form: "Algorithm Theoretical Basis Document (ATBD)",
     summary:

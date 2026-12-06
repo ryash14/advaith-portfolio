@@ -89,3 +89,5 @@ The letters were used only as a factual source. Nothing is quoted from them, and
 40. **ACRS:** "47th" and "October 2026" were removed (no source). Add them back with a source.
 41. **Agent pages:** `/agents`, `/agents.md`, `/agents.json` and `/llms.txt` are generated from the content files by `src/lib/dossier.ts`. Everything in item 32 therefore also reaches crawlers; resolve the open items above first. They contain the email address and no letter content.
 42. **Certificates wording:** the vault says "20+ certificates and experience letters, and more on request" (counted from the files, rounded down to a multiple of five).
+43. **ATBD author role:** the entry now says "Author" (it said "Corresponding author", which the NRSC letter does not support). Set the exact position once confirmed.
+44. **Ask AI notice:** the sidebar intro already says questions and retrieved passages are sent to Groq. Keep it in step with any change of provider.
